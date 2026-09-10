@@ -6,20 +6,20 @@
 **Parella de contrast tècnic:** Francesc Colomina
 
 ## 2. Primer mapa del producte
-* **Producte:** Un sistema de reserves per a recursos, espais o material de l'institut.
-* **Usuari principal:** Alumnes o professors que necessiten assegurar la disponibilitat d'un recurs.
-* **Necessitat real:** Evitar conflictes d'ús, solapaments d'horaris i tindre control de qui té cada material.
-* **Primera acció útil:** Consultar la disponibilitat i crear una nova sol·licitud de reserva per a una franja concreta.
-* **Dades mínimes:** Recurs a reservar, data, hora d'inici, hora de finalització i usuari.
-* **Resposta del backend:** Confirmació de la reserva amb l'estat "confirmat" o "pendent" (HTTP 201).
-* **Error visible:** Missatge d'error indicant que la franja horària ja està ocupada o no està disponible (HTTP 409).
-* **Dubte o risc inicial:** Com programar la validació a la base de dades perquè no es solapen dues reserves fetes al mateix temps, i com gestionar els tokens de cancel·lació.
+* **Producte:** Un sistema de reserves per a un centre de rendiment ciclista (estudis biomecànics i fisioteràpia esportiva).
+* **Usuari principal:** Esportistes que necessiten reservar una sessió per ajustar la bicicleta o descarregar musculatura.
+* **Necessitat real:** Gestionar l'agenda dels especialistes i evitar solapaments a les sales de valoració.
+* **Primera acció útil:** Consultar els serveis disponibles i crear una reserva per a una data i hora concretes.
+* **Dades mínimes:** Servei sol·licitat (ex: estudi biomecànic), data, hora i dades del client.
+* **Resposta del backend:** Confirmació de la reserva amb l'estat "pendent" o "confirmada" (HTTP 201).
+* **Error visible:** Missatge d'error indicant que la franja horària o l'especialista ja estan ocupats (HTTP 409).
+* **Dubte o risc inicial:** Com gestionar correctament la validació de les franges horàries a la base de dades perquè no es solapen dues reserves.
 
 ## 3. Recorregut mínim
-* **L’usuari vol:** Reservar un portàtil o una sala d'estudi per a demà de 10:00 a 12:00.
-* **Introduïx o envia:** El recurs desitjat i la franja horària a través d'un formulari.
-* **El servidor comprova o processa:** Que el recurs existix i no té cap altra reserva confirmada en eixes hores.
-* **El sistema respon:** "Reserva confirmada" (i un possible token/enllaç per cancel·lar-la després).
+* **L’usuari vol:** Reservar un estudi biomecànic per a la setmana que ve.
+* **Introduïx o envia:** El servei, el dia i la franja horària a través d'un formulari.
+* **El servidor comprova o processa:** Que la sala i l'especialista estan lliures en eixa franja exacta.
+* **El sistema respon:** "Reserva confirmada correctament per al dia X a les Y hores".
 
 ## 4. Preparació per a R1S1
 - [x] Puc explicar el meu producte en una frase concreta.
@@ -33,9 +33,9 @@
 - [x] Sé quan hauré de registrar una ajuda rellevant d’IA en docs/ai-log.md.
 
 ## 5. Contrast final de dos minuts
-* **Pregunta que m’ha fet Francesc:** Què passa si algú fa una reserva i finalment no utilitza el recurs?
-* **Punt que he aclarit o que queda pendent:** Queda pendent si l'usuari podrà cancel·lar la reserva amb un token o si l'administrador haurà d'alliberar-la manualment.
-* **Decisió que mantinc o ajuste:** Mantinc la idea, però m'asseguraré de treballar bé els estats de la reserva (Pendent, Confirmada, Cancel·lada).
+* **Pregunta que m’ha fet Francesc:** Què passa si algú fa una reserva i finalment no es presenta?
+* **Punt que he aclarit o que queda pendent:** Queda pendent si l'usuari podrà cancel·lar la reserva amb un token des del seu correu perquè el buit quede lliure per a un altre ciclista.
+* **Decisió que mantinc o ajuste:** Mantinc la idea central, però afegiré un sistema d'estats per a la reserva (Pendent, Confirmada, Cancel·lada).
 
 ## Resultat que portes a R1S1
-Vull construir **un sistema de reserves** per a **alumnes i professors**. La primera acció útil serà **crear una reserva**. El servidor rebrà **el recurs i la franja horària** i respondrà **amb la confirmació si està disponible**.
+Vull construir **un sistema de reserves** per a **un centre de biomecànica**. La primera acció útil serà **crear una reserva d'un servei**. El servidor rebrà **el servei i la franja horària** i respondrà **amb la confirmació si està disponible**.
