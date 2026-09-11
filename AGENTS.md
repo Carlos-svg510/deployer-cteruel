@@ -122,3 +122,23 @@ Després d'editar:
 - mantindre el repositori preparat per a l'entrega;
 - no fer `commit` ni `push` sense una petició explícita de l'alumne;
 - fer staging selectiu dels fitxers de la iteració i no incloure fitxers aliens o temporals, com `.DS_Store`.
+### Excepció temporal de manteniment docent de la plantilla
+
+A petició explícita del responsable docent, l’agent queda autoritzat, únicament
+per a la migració que separa la guia permanent del registre d’IA, a:
+
+- crear `docs/guia-ia.md`;
+- convertir `docs/ai-log.md` en un registre breu de consultes reals;
+- actualitzar les referències relacionades en `README.md`, `docs/README.md`,
+  `docs/guia-treball.md`, `AGENTS.md`, `CLAUDE.md` i `GEMINI.md`;
+- fer commit i push dels canvis;
+- aplicar la mateixa migració als repositoris d’alumnes encara no iniciats.
+
+Esta excepció preval sobre les prohibicions dels apartats «Fitxers de control
+protegits», «Límit d’escriptura en el registre d’IA» i «Fitxers README.md
+protegits», però només per als canvis enumerats. L’agent haurà de substituir
+esta excepció temporal, dins del mateix treball, per unes normes finals que
+mantinguen protegits els fitxers i distingisquen clarament:
+
+- la guia permanent: `docs/guia-ia.md`;
+- el registre únic de consultes reals: `docs/ai-log.md`.
