@@ -1,86 +1,55 @@
-# Entrega del microrepte actual
+## Centre de Biomecànica Ciclista — R1M1
 
-Este és el fitxer que has d'actualitzar en cada entrega.
-
-Consulta la [guia d’ús de la IA](docs/guia-ia.md) i registra les consultes reals
-en el [registre únic d’ús d’IA](docs/ai-log.md). Pots conservar els aprenentatges
-reutilitzables en la [base de coneixement personal](docs/base-coneixement/index.md).
-
-En cada microrepte pots sobreescriure el contingut anterior d'este `README.md`. Ha de descriure l'entrega actual, no tot l'historial del curs. Si necessites conservar informació d'un microrepte anterior, guarda-la en un fitxer propi de `docs/`, per exemple `docs/r2m3.md`.
-
-No cal modificar els README de `docs/`, `evidence/` o `tests`: són guies de carpeta.
-
-Per a cada microrepte, usa el nom del repte en els fitxers o carpetes que crees:
-
-- `docs/r2m3.md`
-- `evidence/r2m3/`
-- `tests/r2m3.test.php`, `tests/r2m3.test.js` o un nom equivalent segons la tecnologia.
+El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a ciclistes.
+La primera acció útil prevista serà sol·licitar un servei per a una franja horària.
 
 ## Microrepte actual
 
 | Camp | Valor |
 |---|---|
-| Microrepte | `R?M?` |
-| Què he fet |  |
-| Com provar-ho |  |
-| Evidències principals | `docs/r?m?.md`, `evidence/r?m?/`, `tests/...` |
+| Microrepte | R1M1 — Model client/servidor i decisió tècnica inicial |
+| Què he fet | He explicat el flux del producte, comparat PHP base, Laravel i Node.js i proposat una base inicial per a R1M2. |
+| Com provar-ho | Llegir la fitxa i contrastar el flux i les decisions amb les preguntes de verificació d'este README. |
+| Evidències principals | [Fitxa del producte](docs/fitxa-r1s0-mapa-producte.md), [Fitxa d'exploració](docs/r1m1.md) i [registre d'ús d'IA](docs/ai-log.md). |
 
-Ompli la taula amb informació concreta. En `Evidències principals`, enllaça els fitxers o carpetes que demostren el treball, per exemple `docs/r2m3.md`, `evidence/r2m3/` o `tests/r2m3.test.js`.
+## Model client/servidor del producte
+
+El navegador (client) mostrarà els serveis disponibles amb HTML i CSS i enviarà peticions HTTP.
+El servidor web rebrà les peticions i PHP executarà la lògica del backend.
+El servidor retornarà HTML amb el resultat; el navegador no executarà PHP.
+
+Quan implementem les reserves, el backend haurà de validar la franja sol·licitada.
+No bastarà amb validar-la al navegador, perquè eixa comprovació es pot evitar.
+La base de dades es consultarà des del backend, no directament des del client per evitar solapaments d'hores.
 
 ## Com executar-lo
 
-Indica els passos mínims per arrancar el projecte o provar la funcionalitat.
-
-```bash
-# pendent d'adaptar segons la tecnologia usada
-```
+Esta entrega és documental: encara no inclou una aplicació per arrancar.
+Obri [docs/r1m1.md](docs/r1m1.md) en GitHub o en un editor de Markdown.
 
 ## Com verificar-lo
 
-Explica com comprovar que el treball funciona o que les evidències són revisables.
+1. Localitza en la fitxa què fa el navegador, què fa el servidor web i què executa PHP.
+2. Seguix l'exemple de petició de reserva: entrada, processament i resposta prevista.
+3. Revisa la comparació de tecnologies, l'alternativa descartada i les fonts consultades.
+4. Comprova que la decisió separa la base de R1M2 del framework ajornat a R3.
 
-Si hi ha tests automàtics, escriu l'ordre exacta per executar-los i què comproven. Si el microrepte encara no demana tests automàtics, deixa almenys una prova manual reproduïble: dades d'entrada, passos i resultat esperat.
-
-Pots incloure:
-
-- tests automàtics;
-- prova manual;
-- peticions HTTP;
-- captures textuals;
-- logs;
-- enllaços a documents dins de `docs/` o `evidence/`.
-
-## Tests
-
-Els tests han de comprovar comportament observable del teu codi, no només que un fitxer existeix.
-
-Un test acceptable ha d'incloure:
-
-- un cas correcte;
-- un cas d'error o límit quan el microrepte ho permeta;
-- una ordre d'execució documentada en este `README.md`;
-- un resultat esperat clar.
-
-Exemples d'ordres:
-
-```bash
-php vendor/bin/phpunit
-npm test
-node tests/r2m3.test.js
-bash tests/r2m3-flux.sh
-```
+Resultat esperat: poder explicar el flux sense confondre PHP amb el navegador o amb la base de dades.
+La defensa oral amb el professorat està pendent.
 
 ## Decisions tècniques
 
-- Decisió:
-- Motiu:
-- Alternatives descartades:
-- Dubtes pendents:
+- Decisió: començar R1M2 amb PHP base i Apache en Docker.
+- Motiu: entendre una petició i una resposta abans d'introduir un framework complet.
+- Alternativa descartada ara: Laravel i Node.js, perquè implicaria canviar la base del curs i afegir complexitat innecessària el primer dia.
+- Ajornat: valorar Laravel en R3, quan el projecte de reserves necessite més estructura.
+- Dubte pendent: com evitarem dues reserves simultànies del mateix especialista a la mateixa hora?
 
 ## Registre d'ús d'IA
 
-Si el microrepte ho demana, crea o actualitza també `docs/ai-log.md`.
+He usat IA per aclarir teòricament la diferència entre el processament al client i al servidor en aplicacions web.
+En [docs/ai-log.md](docs/ai-log.md) he registrat la pregunta literal, què he acceptat i com ho he contrastat.
 
-## Branques i historial
+## Pròxim pas
 
-Treballa en una branca per microrepte i integra-la directament en `main` amb `git merge`, sense PR. Conserva la branca del microrepte per consultar-la després. Consulta el [procediment complet](docs/guia-treball.md).
+En R1M2 muntaré l'entorn amb Docker i comprovaré una primera landing servida amb PHP.
