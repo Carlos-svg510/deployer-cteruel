@@ -4,43 +4,46 @@
 - Alumne: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Grup: `2DAW-A`
 - Autocorrecció: `r1-s01-model-client-servidor-stack`
-- Commit avaluat: `e706aa2c87590f147b9a945c78179a7ec2391055`
-- Motor: `mock`
-- Nota provisional: **7.8/10**
-- Confiança: **0.78**
-- Requereix revisió docent: **No**
+- Commit avaluat: `735a59351d1f64476c5adfa60bae5c0f9bcb13aa`
+- Motor: `openai`
+- Nota provisional: **9.1/10**
+- Confiança: **0.92**
+- Requereix revisió docent: **Sí**
 
 ## Feedback
 
-### Feedback provisional
-
-Autograding simulat sense OpenAI. La qualificacio es basa en les dimensions de la rubrica i ha de ser revisada abans de considerar-la definitiva.
+**Valoració provisional: 9,1/10.** La fitxa resol molt bé el model client/servidor aplicat al producte propi i tanca una decisió inicial coherent per a R1M2. La documentació és traçable, inclou dubtes reals i registra adequadament l'ús d'IA. Com a millora, es podria aprofundir en la comparació individual de Symfony, Laravel i NestJS i aportar evidències separades; queda pendent la defensa oral docent.
 
 ## Puntuació per dimensions
 
 | Dimensió | Punts | Comentari |
 |---|---:|---|
-| functional_resolution | 2.87/3.5 | Valor simulat a partir de la rubrica: La fitxa resol el model client/servidor del producte i formula una decisió tècnica orientativa coherent. |
-| verification | 1.48/2 | Valor simulat a partir de la rubrica: Inclou evidència revisable de la fitxa, fonts o contrast utilitzat, i punts que es poden defensar oralment. |
-| traceability | 0.82/1 | Valor simulat a partir de la rubrica: Els documents i decisions del microrepte són localitzables al repositori i no queden només en converses externes. |
-| documentation | 1.11/1.5 | Valor simulat a partir de la rubrica: README.md o la documentació enllaça la fitxa, resumeix la decisió i deixa clars els dubtes oberts. |
-| ai_usage | 0.41/0.5 | Valor simulat a partir de la rubrica: Si usa IA, el resultat mostra contrast i comprensió pròpia; les captures o respostes d'IA no substitueixen la fitxa. |
-| code_quality | 1.11/1.5 | Valor simulat a partir de la rubrica: La comparació de tecnologies és acotada, realista, orientada a R1M2 i deixa clar que el framework complet queda per a R3 o més avant. |
+| functional_resolution | 9.5/10 | La fitxa aplica clarament el model client/servidor al sistema de reserves i formula una decisió coherent per a R1M2. |
+| verification | 8.5/10 | README i la fitxa inclouen passos de verificació, fonts i preguntes defensables, encara que no hi ha evidències separades ni test executable. |
+| traceability | 9/10 | README enllaça docs/r1m1.md i docs/ai-log.md, i els documents estan identificats amb el microrepte actiu. |
+| documentation | 9.5/10 | README resumeix què s'ha fet, com revisar-ho, les decisions, els dubtes i el pròxim pas. |
+| ai_usage | 9/10 | L'ús d'IA està registrat amb consulta, contrast, decisions pròpies i explicació del que l'alumne pot defensar. |
+| code_quality | 8.5/10 | La comparació és acotada i orientada a R1M2; identifica PHP, Laravel, Symfony i NestJS, encara que algunes opcions es tracten conjuntament. |
 
 ## Puntuació per RA
 
 | RA | Nota | CA | Comentari |
 |---|---:|---|---|
-| RA1 | 7.8/10 | RA1.a, RA1.b, RA1.c, RA1.g | Nota simulada del microrepte associat a RA1. |
+| RA1 | 9.1/10 | RA1.a, RA1.b, RA1.c, RA1.g | La documentació diferencia navegador, servidor web, PHP, backend i base de dades; ho relaciona amb reserves, compara opcions i deixa una decisió inicial, una alternativa descartada, aspectes ajornats i dubtes oberts. |
 
 ## Punts forts
 
-- Payload d_avaluacio llegit correctament.
-- La rubrica permet generar una estimacio inicial coherent.
+- Model client/servidor explicat amb un cas concret de reserva de serveis.
+- Decisió orientativa clara: PHP base i Apache en Docker per a R1M2.
+- Inclou validació al backend i planteja el problema real de reserves simultànies.
+- README i fitxa són localitzables i ofereixen una comprovació manual reproduïble.
+- Registre d'IA amb contrast i comprensió pròpia.
 
 ## Millores recomanades
 
-- Resultat simulat: encara no revisa codi real ni executa proves del repositori de l_alumne.
+- No hi ha una evidència separada dins d'evidence/ ni un test executable, encara que el microrepte és principalment documental.
+- La comparació de Laravel, Symfony i NestJS podria justificar-se amb més detall individual.
+- La defensa oral encara està pendent.
 
 ---
 

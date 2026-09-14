@@ -1,0 +1,74 @@
+{
+  "challenge_id": "r1-s01-model-client-servidor-stack",
+  "student": "batoi-dwes-2026/microreptes-a-carlos-svg510",
+  "commit": "735a59351d1f64476c5adfa60bae5c0f9bcb13aa",
+  "final_score_over_10": 9.1,
+  "provisional": true,
+  "dimension_scores": [
+    {
+      "id": "functional_resolution",
+      "score": 9.5,
+      "max_score": 10,
+      "reason": "La fitxa aplica clarament el model client/servidor al sistema de reserves i formula una decisió coherent per a R1M2."
+    },
+    {
+      "id": "verification",
+      "score": 8.5,
+      "max_score": 10,
+      "reason": "README i la fitxa inclouen passos de verificació, fonts i preguntes defensables, encara que no hi ha evidències separades ni test executable."
+    },
+    {
+      "id": "traceability",
+      "score": 9,
+      "max_score": 10,
+      "reason": "README enllaça docs/r1m1.md i docs/ai-log.md, i els documents estan identificats amb el microrepte actiu."
+    },
+    {
+      "id": "documentation",
+      "score": 9.5,
+      "max_score": 10,
+      "reason": "README resumeix què s'ha fet, com revisar-ho, les decisions, els dubtes i el pròxim pas."
+    },
+    {
+      "id": "ai_usage",
+      "score": 9,
+      "max_score": 10,
+      "reason": "L'ús d'IA està registrat amb consulta, contrast, decisions pròpies i explicació del que l'alumne pot defensar."
+    },
+    {
+      "id": "code_quality",
+      "score": 8.5,
+      "max_score": 10,
+      "reason": "La comparació és acotada i orientada a R1M2; identifica PHP, Laravel, Symfony i NestJS, encara que algunes opcions es tracten conjuntament."
+    }
+  ],
+  "ra_scores": [
+    {
+      "ra_id": "RA1",
+      "score": 9.1,
+      "assessed_ca": [
+        "RA1.a",
+        "RA1.b",
+        "RA1.c",
+        "RA1.g"
+      ],
+      "reason": "La documentació diferencia navegador, servidor web, PHP, backend i base de dades; ho relaciona amb reserves, compara opcions i deixa una decisió inicial, una alternativa descartada, aspectes ajornats i dubtes oberts."
+    }
+  ],
+  "strengths": [
+    "Model client/servidor explicat amb un cas concret de reserva de serveis.",
+    "Decisió orientativa clara: PHP base i Apache en Docker per a R1M2.",
+    "Inclou validació al backend i planteja el problema real de reserves simultànies.",
+    "README i fitxa són localitzables i ofereixen una comprovació manual reproduïble.",
+    "Registre d'IA amb contrast i comprensió pròpia."
+  ],
+  "weaknesses": [
+    "No hi ha una evidència separada dins d'evidence/ ni un test executable, encara que el microrepte és principalment documental.",
+    "La comparació de Laravel, Symfony i NestJS podria justificar-se amb més detall individual.",
+    "La defensa oral encara està pendent."
+  ],
+  "blocking_flags": [],
+  "teacher_review_required": true,
+  "confidence": 0.92,
+  "short_feedback_md": "**Valoració provisional: 9,1/10.** La fitxa resol molt bé el model client/servidor aplicat al producte propi i tanca una decisió inicial coherent per a R1M2. La documentació és traçable, inclou dubtes reals i registra adequadament l'ús d'IA. Com a millora, es podria aprofundir en la comparació individual de Symfony, Laravel i NestJS i aportar evidències separades; queda pendent la defensa oral docent."
+}
