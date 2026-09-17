@@ -1,0 +1,20 @@
+services:
+  web:
+    image: php:8.2-apache
+    ports:
+      - "8115:80"
+    volumes:
+      - ./src:/var/www/html
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: biomecanica_db
+      MYSQL_USER: usuari_practiques
+      MYSQL_PASSWORD: password_practiques
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - "8215:80"
+    environment:
+      PMA_HOST: db
