@@ -3,47 +3,71 @@
 - Repositori: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Alumne: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Grup: `2DAW-A`
-- Autocorrecció: `r1-s01-model-client-servidor-stack`
-- Commit avaluat: `735a59351d1f64476c5adfa60bae5c0f9bcb13aa`
+- Autocorrecció: `r1-s02-entorn-executable`
+- Commit avaluat: `f8274cde4f3e382704c9a8a0bdc471ef1b4469c5`
 - Motor: `openai`
-- Nota provisional: **9.1/10**
-- Confiança: **0.92**
+- Nota provisional: **5.5/10**
+- Confiança: **0.62**
 - Requereix revisió docent: **Sí**
 
 ## Feedback
 
-**Valoració provisional: 9,1/10.** La fitxa resol molt bé el model client/servidor aplicat al producte propi i tanca una decisió inicial coherent per a R1M2. La documentació és traçable, inclou dubtes reals i registra adequadament l'ús d'IA. Com a millora, es podria aprofundir en la comparació individual de Symfony, Laravel i NestJS i aportar evidències separades; queda pendent la defensa oral docent.
+**Resultat provisional: 5,5/10.** El README presenta una proposta coherent per a R1M2, amb Docker, PHP, MySQL, phpMyAdmin, landing de producte i pas cap a R2. Tanmateix, les evidències disponibles no inclouen el compose, el codi font, captures, logs ni proves vinculades a R1M2. Cal aportar o revisar aquests fitxers per confirmar que el sistema arranca i que les rutes són realment servides pel backend. També falta un registre d'IA específic del microrepte.
+
+## Proposta d’ampliació del repte (pendent de validació docent)
+
+Proposta: **0/1**. No suma a la nota del microrepte.
+
+Proposta d’ampliació bloquejada: Una proposta positiva necessita nucli verificable i evidències. Proposta original: {"proposed_score":0.25,"core_ready":false,"reason":"La declaració descriu una segona ruta pròpia i navegació, però no hi ha fitxers referenciats ni proves funcionals que permeten verificar-la. A més, el nucli no queda plenament validat amb les evidències disponibles.","evidence":["docs/r1-ampliacio.md declara la ruta serveis.php, el menú de navegació i la preparació per a R2.","README.md documenta la URL de la landing i indica que es pot navegar a 'Els nostres serveis'."],"presentation_checks":["Comprovar executant el projecte que la landing i serveis.php responen des del backend.","Verificar la navegació entre les dues rutes i la coherència del CSS compartit.","Demanar una prova, captura o log amb les URLs concretes i el resultat observat.","Confirmar en defensa com es genera i serveix cada pàgina i quin flux de R2 prepara."]}. Cal revisió docent; no és una validació a zero.
+
+- docs/r1-ampliacio.md declara la ruta serveis.php, el menú de navegació i la preparació per a R2.
+- README.md documenta la URL de la landing i indica que es pot navegar a 'Els nostres serveis'.
+
+- Comprovar executant el projecte que la landing i serveis.php responen des del backend.
+- Verificar la navegació entre les dues rutes i la coherència del CSS compartit.
+- Demanar una prova, captura o log amb les URLs concretes i el resultat observat.
+- Confirmar en defensa com es genera i serveix cada pàgina i quin flux de R2 prepara.
+- Confirmar els mínims del nucli i les evidències abans de valorar l’ampliació.
+
 
 ## Puntuació per dimensions
 
 | Dimensió | Punts | Comentari |
 |---|---:|---|
-| functional_resolution | 9.5/10 | La fitxa aplica clarament el model client/servidor al sistema de reserves i formula una decisió coherent per a R1M2. |
-| verification | 8.5/10 | README i la fitxa inclouen passos de verificació, fonts i preguntes defensables, encara que no hi ha evidències separades ni test executable. |
-| traceability | 9/10 | README enllaça docs/r1m1.md i docs/ai-log.md, i els documents estan identificats amb el microrepte actiu. |
-| documentation | 9.5/10 | README resumeix què s'ha fet, com revisar-ho, les decisions, els dubtes i el pròxim pas. |
-| ai_usage | 9/10 | L'ús d'IA està registrat amb consulta, contrast, decisions pròpies i explicació del que l'alumne pot defensar. |
-| code_quality | 8.5/10 | La comparació és acotada i orientada a R1M2; identifica PHP, Laravel, Symfony i NestJS, encara que algunes opcions es tracten conjuntament. |
+| functional_resolution | 6/10 | El README declara Docker amb Apache, PHP, MySQL, phpMyAdmin i una landing navegable, però no s'aporta el docker-compose ni el codi font necessari per verificar-ho. |
+| verification | 4.5/10 | Hi ha passos manuals, URLs i una comprovació de l'hora generada per PHP, però no consten captures, logs, resultats d'arrencada ni una prova concreta de BBDD/phpMyAdmin. |
+| traceability | 5.5/10 | El commit i el README permeten identificar l'entrega, però no hi ha issue, microtasques ni un registre específic de canvis i incidències de R1M2. |
+| documentation | 7/10 | El README inclou microrepte, arrencada, parada, ports, URLs, decisions i pas cap a R2; falta una documentació específica R1M2 i la verificació no està enllaçada a evidències concretes. |
+| ai_usage | 2/10 | El README afirma ús d'IA per a CSS i Docker, però el registre disponible només mostra una entrada de R1M1 i no una consulta o verificació específica de R1M2. |
+| code_quality | 5.5/10 | La proposta descrita és simple i adaptada al centre de biomecànica, però no es pot revisar el codi PHP, CSS ni la configuració perquè no apareixen fitxers font en les evidències proporcionades. |
 
 ## Puntuació per RA
 
 | RA | Nota | CA | Comentari |
 |---|---:|---|---|
-| RA1 | 9.1/10 | RA1.a, RA1.b, RA1.c, RA1.g | La documentació diferencia navegador, servidor web, PHP, backend i base de dades; ho relaciona amb reserves, compara opcions i deixa una decisió inicial, una alternativa descartada, aspectes ajornats i dubtes oberts. |
+| RA1 | 5.5/10 | RA1.b, RA1.c, RA1.d, RA1.e, RA1.f, RA1.g | El README documenta una base tècnica i una landing relacionada amb el producte, però falten evidències directes del codi, de l'arrencada real, de les proves i del tancament traçable del microrepte actiu. |
 
 ## Punts forts
 
-- Model client/servidor explicat amb un cas concret de reserva de serveis.
-- Decisió orientativa clara: PHP base i Apache en Docker per a R1M2.
-- Inclou validació al backend i planteja el problema real de reserves simultànies.
-- README i fitxa són localitzables i ofereixen una comprovació manual reproduïble.
-- Registre d'IA amb contrast i comprensió pròpia.
+- El README identifica explícitament R1M2 i descriu una arquitectura amb web, PHP, MySQL i phpMyAdmin.
+- La landing declarada està vinculada a un sistema de reserves per a un centre de biomecànica ciclista.
+- S'indiquen ports, URLs, ordres d'arrencada i parada, i el següent pas cap a R2.
+- La documentació d'ampliació descriu una segona ruta pròpia i una navegació coherent.
 
 ## Millores recomanades
 
-- No hi ha una evidència separada dins d'evidence/ ni un test executable, encara que el microrepte és principalment documental.
-- La comparació de Laravel, Symfony i NestJS podria justificar-se amb més detall individual.
-- La defensa oral encara està pendent.
+- No es proporcionen el docker-compose.yml, els fitxers PHP/CSS ni cap prova executable del sistema.
+- No hi ha fitxers d'evidència ni tests vinculats a R1M2.
+- La documentació no inclou una prova reproduïble amb resultat observat, log o captura.
+- L'AI log disponible no conté una entrada específica de R1M2 malgrat declarar ús d'IA en aquest microrepte.
+
+## Bloquejos detectats
+
+- No es pot verificar directament l'arrencada de Docker, PHP, MySQL o phpMyAdmin amb les evidències disponibles.
+- No es pot verificar directament que la landing i serveis.php siguen servits pel backend.
+- Falten evidències actives vinculades a R1M2 en evidence/ i tests/.
+- Cal revisar la correspondència entre les afirmacions del README i els fitxers reals del commit.
+- Proposta d’ampliació bloquejada: Una proposta positiva necessita nucli verificable i evidències.
 
 ---
 
