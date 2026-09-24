@@ -4,70 +4,68 @@
 - Alumne: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Grup: `2DAW-A`
 - Autocorrecció: `r1-s02-entorn-executable`
-- Commit avaluat: `f8274cde4f3e382704c9a8a0bdc471ef1b4469c5`
+- Commit avaluat: `9121e5cd72ac80d354d0c50c4cd5bbc0e57944d4`
 - Motor: `openai`
-- Nota provisional: **5.5/10**
-- Confiança: **0.62**
+- Nota provisional: **6.75/10**
+- Confiança: **0.68**
 - Requereix revisió docent: **Sí**
 
 ## Feedback
 
-**Resultat provisional: 5,5/10.** El README presenta una proposta coherent per a R1M2, amb Docker, PHP, MySQL, phpMyAdmin, landing de producte i pas cap a R2. Tanmateix, les evidències disponibles no inclouen el compose, el codi font, captures, logs ni proves vinculades a R1M2. Cal aportar o revisar aquests fitxers per confirmar que el sistema arranca i que les rutes són realment servides pel backend. També falta un registre d'IA específic del microrepte.
+La proposta documenta prou bé l'entorn i el producte, però la correcció queda limitada perquè el resum no aporta els fitxers de codi, compose, tests ni evidències d'execució. Cal revisar docentment que Docker arranca, que `/` i `serveis.php` són servits per PHP i que l'AI log correspon realment a R1M2.
 
 ## Proposta d’ampliació del repte (pendent de validació docent)
 
-Proposta: **0/1**. No suma a la nota del microrepte.
+Proposta: **0.25/1**. No suma a la nota del microrepte.
 
-Proposta d’ampliació bloquejada: Una proposta positiva necessita nucli verificable i evidències. Proposta original: {"proposed_score":0.25,"core_ready":false,"reason":"La declaració descriu una segona ruta pròpia i navegació, però no hi ha fitxers referenciats ni proves funcionals que permeten verificar-la. A més, el nucli no queda plenament validat amb les evidències disponibles.","evidence":["docs/r1-ampliacio.md declara la ruta serveis.php, el menú de navegació i la preparació per a R2.","README.md documenta la URL de la landing i indica que es pot navegar a 'Els nostres serveis'."],"presentation_checks":["Comprovar executant el projecte que la landing i serveis.php responen des del backend.","Verificar la navegació entre les dues rutes i la coherència del CSS compartit.","Demanar una prova, captura o log amb les URLs concretes i el resultat observat.","Confirmar en defensa com es genera i serveix cada pàgina i quin flux de R2 prepara."]}. Cal revisió docent; no és una validació a zero.
+Hi ha una declaració específica d'una segona ruta (`serveis.php`), navegació coherent i preparació per a R2, però no hi ha fitxers referenciats ni proves concretes de les dues rutes en execució. La candidatura és parcial i requereix verificació docent del nucli abans de valorar el 9→10.
 
-- docs/r1-ampliacio.md declara la ruta serveis.php, el menú de navegació i la preparació per a R2.
-- README.md documenta la URL de la landing i indica que es pot navegar a 'Els nostres serveis'.
+- docs/r1-ampliacio.md declara la ruta pròpia `serveis.php` i la navegació entre landing i serveis.
+- README.md indica que la segona ruta és funcional i que es pot navegar des de la landing.
+- La declaració vincula la millora amb el producte de biomecànica i amb el flux de reserves de R2.
 
-- Comprovar executant el projecte que la landing i serveis.php responen des del backend.
-- Verificar la navegació entre les dues rutes i la coherència del CSS compartit.
-- Demanar una prova, captura o log amb les URLs concretes i el resultat observat.
-- Confirmar en defensa com es genera i serveix cada pàgina i quin flux de R2 prepara.
-- Confirmar els mínims del nucli i les evidències abans de valorar l’ampliació.
+- Comprovar docentment que `serveis.php` existeix i és servit pel backend, no obert com a fitxer estàtic.
+- Verificar la navegació entre `http://localhost:8115/` i la ruta de serveis amb Docker arrencat.
+- Confirmar que ambdues pàgines comparteixen CSS i que el contingut és específic del producte.
+- Confirmar el nucli funcional i la traça d'IA abans d'assignar qualsevol ampliació 9→10.
 
 
 ## Puntuació per dimensions
 
 | Dimensió | Punts | Comentari |
 |---|---:|---|
-| functional_resolution | 6/10 | El README declara Docker amb Apache, PHP, MySQL, phpMyAdmin i una landing navegable, però no s'aporta el docker-compose ni el codi font necessari per verificar-ho. |
-| verification | 4.5/10 | Hi ha passos manuals, URLs i una comprovació de l'hora generada per PHP, però no consten captures, logs, resultats d'arrencada ni una prova concreta de BBDD/phpMyAdmin. |
-| traceability | 5.5/10 | El commit i el README permeten identificar l'entrega, però no hi ha issue, microtasques ni un registre específic de canvis i incidències de R1M2. |
-| documentation | 7/10 | El README inclou microrepte, arrencada, parada, ports, URLs, decisions i pas cap a R2; falta una documentació específica R1M2 i la verificació no està enllaçada a evidències concretes. |
-| ai_usage | 2/10 | El README afirma ús d'IA per a CSS i Docker, però el registre disponible només mostra una entrada de R1M1 i no una consulta o verificació específica de R1M2. |
-| code_quality | 5.5/10 | La proposta descrita és simple i adaptada al centre de biomecànica, però no es pot revisar el codi PHP, CSS ni la configuració perquè no apareixen fitxers font en les evidències proporcionades. |
+| functional_resolution | 2.7/3.5 | El README descriu Docker, Apache/PHP/MySQL, phpMyAdmin i una landing amb hora generada en PHP, però no hi ha fitxers de codi o compose disponibles en l'evidència resumida per verificar-ho directament. |
+| verification | 1/2 | Hi ha passos, URL, ports i una comprovació manual al README, però no consta captura, log, resultat HTTP ni test reproduïble dins d'una evidència activa. |
+| traceability | 0.55/1 | El commit i les decisions tècniques estan identificats i es vinculen amb R1M2, però no apareix un registre específic d'incidències o microtasques del microrepte. |
+| documentation | 1.25/1.5 | El README identifica R1M2 i documenta arrencada, parada, serveis, ports, URL, verificació i pas a R2; falta una evidència tècnica activa millor enllaçada i verificable. |
+| ai_usage | 0.15/0.5 | El README declara ús d'IA per a CSS i consultes de Docker, però el resum de l'AI log no mostra una entrada específica de R1M2 que documente aquestes consultes i verificacions. |
+| code_quality | 1.1/1.5 | La proposta descrita és simple, coherent amb el producte de reserves i explica el stack, però l'absència del codi font en les evidències impedeix confirmar l'adaptació i l'explicabilitat real. |
 
 ## Puntuació per RA
 
 | RA | Nota | CA | Comentari |
 |---|---:|---|---|
-| RA1 | 5.5/10 | RA1.b, RA1.c, RA1.d, RA1.e, RA1.f, RA1.g | El README documenta una base tècnica i una landing relacionada amb el producte, però falten evidències directes del codi, de l'arrencada real, de les proves i del tancament traçable del microrepte actiu. |
+| RA1 | 6.75/10 | RA1.b, RA1.c, RA1.d, RA1.e, RA1.f, RA1.g | La documentació disponible presenta una base Docker amb PHP/Apache, serveis de BBDD, landing adaptada, verificació manual i tancament cap a R2. La nota queda limitada perquè no es poden verificar directament el compose, el backend, la landing en execució ni proves o evidències capturades. |
 
 ## Punts forts
 
-- El README identifica explícitament R1M2 i descriu una arquitectura amb web, PHP, MySQL i phpMyAdmin.
-- La landing declarada està vinculada a un sistema de reserves per a un centre de biomecànica ciclista.
-- S'indiquen ports, URLs, ordres d'arrencada i parada, i el següent pas cap a R2.
-- La documentació d'ampliació descriu una segona ruta pròpia i una navegació coherent.
+- README arrel clarament identificat amb el microrepte R1M2.
+- Descriu una arquitectura PHP/Apache/MySQL amb phpMyAdmin, ports i ordres d'arrencada i parada.
+- La landing i la segona ruta es presenten com a contingut adaptat al sistema de reserves de biomecànica ciclista.
+- Inclou una decisió tècnica inicial i un primer pas concret cap a R2.
 
 ## Millores recomanades
 
-- No es proporcionen el docker-compose.yml, els fitxers PHP/CSS ni cap prova executable del sistema.
-- No hi ha fitxers d'evidència ni tests vinculats a R1M2.
-- La documentació no inclou una prova reproduïble amb resultat observat, log o captura.
-- L'AI log disponible no conté una entrada específica de R1M2 malgrat declarar ús d'IA en aquest microrepte.
+- No hi ha fitxers de source, compose, tests ni evidències actives mostrats en el resum, així que el funcionament real no es pot confirmar.
+- La verificació és principalment declarativa: no consta captura, log, resposta HTTP o resultat de prova guardat.
+- No es veu un registre específic d'incidències o microtasques de R1M2.
+- L'AI log disponible mostra contingut de R1M1 i no una entrada clara de R1M2, tot i que el README declara ús d'IA en aquest microrepte.
 
 ## Bloquejos detectats
 
-- No es pot verificar directament l'arrencada de Docker, PHP, MySQL o phpMyAdmin amb les evidències disponibles.
-- No es pot verificar directament que la landing i serveis.php siguen servits pel backend.
-- Falten evidències actives vinculades a R1M2 en evidence/ i tests/.
-- Cal revisar la correspondència entre les afirmacions del README i els fitxers reals del commit.
-- Proposta d’ampliació bloquejada: Una proposta positiva necessita nucli verificable i evidències.
+- Falta evidència directa dels fitxers de backend, Docker Compose i landing en execució.
+- No consta una prova activa guardada de l'arrencada i de les rutes.
+- La declaració d'ús d'IA de R1M2 no queda reflectida clarament en l'AI log resumit.
 
 ---
 
