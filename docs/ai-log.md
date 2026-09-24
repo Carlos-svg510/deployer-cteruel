@@ -28,3 +28,16 @@ utilitzat IA en R?M?» i indica les fonts consultades, si n’hi ha.
 * **Com ho he comprovat:** Contrastant la resposta amb la secció "La frontera és important" de la teoria del curs.
 * **Què puc explicar o modificar sense IA:** Puc explicar perfectament per què mai hem de fiar-nos només de la validació del navegador.
 * **Dubtes pendents:** Cap sobre este concepte teòric.
+
+### Consulta — R2M1 — Validació en Servidor
+* **Data i ferramenta:** 24/09/2026, Gemini.
+* **Dubte o objectiu:** Com llegir un checkbox de forma defensiva si l'usuari no el marca i com assegurar que l'opció del `select` no és manipulada.
+* **Teoria o apunts consultats:** Apunts de R2M1 sobre recepció defensiva de dades i validació en servidor.
+* **Intent propi abans de preguntar:** Sabia que les dades viatgen per `$_POST`, però en enviar el formulari sense marcar el checkbox em saltava un avís de clau no definida en PHP, i volia blindar el desplegable per evitar atacs manipulant l'HTML.
+* **Pregunta principal literal:** "Com puc llegir un checkbox en PHP sense que done error si no està marcat i com valide que una opció d'un select no ha sigut canviada des del navegador per a una reserva de biomecànica?"
+* **Ajuda rebuda:** Gemini m'ha explicat l'ús de l'operador `??` (Null coalescing) per a assignar un valor per defecte si el camp no viatja, i la funció `in_array()` per verificar que l'opció triada pertany estrictament a la llista de valors permesos del servidor.
+* **Què he acceptat i què he descartat:** He acceptat els mètodes de validació defensiva (`??` i `in_array`). He descartat implementar un array acumulant tots els errors simultanis, ja que la rúbrica de R2M1 demana només una validació bàsica simple amb error visible.
+* **Què he decidit i implementat jo:** He dissenyat el formulari HTML complet, he adaptat les regles i els missatges d'error al meu domini (centre de ciclisme), i he fet la integració visual de la resposta d'èxit o error.
+* **Com ho he comprovat:** He enviat el formulari buit, he desmarcat el checkbox, i he canviat el valor del select a "prova_falsa" usant l'inspector del navegador. En tots els casos el servidor ha bloquejat l'enviament mostrant l'error correcte.
+* **Què puc explicar o modificar sense IA:** Puc justificar per què un *checkbox* no marcat no viatja en `$_POST` i la importància vital de no fiar-se mai dels valors `value` que envia l'HTML del client.
+* **Dubtes pendents:** Cap per ara.

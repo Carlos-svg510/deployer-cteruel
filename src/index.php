@@ -11,6 +11,7 @@
         <nav>
             <a href="index.php" class="actiu">Inici</a>
             <a href="serveis.php">Els nostres serveis</a>
+            <a href="reserva.php">Reservar</a>
         </nav>
     </header>
     <main>

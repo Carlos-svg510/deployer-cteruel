@@ -1,0 +1,19 @@
+# Verificació R2M1 - Sol·licitud de Reserva
+
+## Cas 1: Formulari buit (Error)
+- Acció: Clic en "Enviar sol·licitud" sense omplir res.
+- Resultat observat: El servidor detecta el nom buit i retorna el bloc d'error: "Error: El nom no pot estar buit."
+- Evidència visual: Veure captura `error-buit.png`
+
+## Cas 2: Checkbox desmarcat (Error)
+- Acció: Omplir nom, triar servei, però no marcar les condicions.
+- Resultat observat: El servidor detecta l'absència del camp en $_POST (lectura defensiva) i mostra "Error: Has d'acceptar les condicions del centre per sol·licitar la reserva."
+
+## Cas 3: Opció manipulada (Error de seguretat)
+- Acció: Modificar el value del select amb l'inspector de codi de Chrome a "servei_inventat" i enviar.
+- Resultat observat: El servidor no es fia de l'HTML del client, comprova l'array de valors permesos i bloqueja l'acció amb el missatge: "Error: El servei seleccionat no és vàlid."
+
+## Cas 4: Petició correcta (Èxit)
+- Acció: Omplir el nom, triar "Estudi Biomecànic Complet" i marcar les condicions.
+- Resultat observat: El servidor valida tot correctament i retorna el missatge d'èxit verd amb la dada escapada.
+- Evidència visual: Veure captura `reserva-ok.png`

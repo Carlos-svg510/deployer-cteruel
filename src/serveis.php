@@ -19,7 +19,9 @@
             <li><strong>Estudi Biomecànic Complet (2 hores):</strong> Ajustament de cales, anàlisi 3D i correcció postural al potro.</li>
             <li><strong>Sessió de Fisioteràpia (1 hora):</strong> Massatge de descàrrega i prevenció de lesions per a ciclistes.</li>
         </ul>
-        <p><em>En el pròxim repte, des d'ací podràs accedir al formulari per reservar la teua franja horària.</em></p>
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="reserva.php" style="background-color: #ffcc00; color: #1a1a1a; padding: 12px 24px; text-decoration: none; font-weight: bold; border-radius: 5px;">Sol·licitar Reserva Ara</a>
+        </div>
     </main>
 </body>
 </html>
