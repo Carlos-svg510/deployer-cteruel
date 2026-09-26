@@ -1,0 +1,93 @@
+{
+  "challenge_id": "r2-s01-entrada-validacio-basica",
+  "student": "batoi-dwes-2026/microreptes-a-carlos-svg510",
+  "commit": "03058d3ba9b4c25421db3eaa2e8a77a87c1d4372",
+  "final_score_over_10": 8.4,
+  "raw_score_over_10": 8.4,
+  "applied_cap": null,
+  "applied_hard_rules": [],
+  "provisional": true,
+  "dimension_scores": [
+    {
+      "id": "functional_resolution",
+      "score": 3.35,
+      "max_score": 3.5,
+      "reason": "Verificat en src/reserva.php i src/index.php: hi ha una reserva connectada amb la navegació, camp de text, select, checkbox i enviament POST a PHP amb lectura de $_POST."
+    },
+    {
+      "id": "verification",
+      "score": 1.65,
+      "max_score": 2,
+      "reason": "evidence/r2m1/verificacio.txt descriu casos buit, checkbox absent, opció manipulada i cas correcte; les captures error-buit.png i reserva-ok.png estan presents però no inspeccionades."
+    },
+    {
+      "id": "traceability",
+      "score": 0.7,
+      "max_score": 1,
+      "reason": "El commit dac41bd879efbe3507cba1f26aa5bd38dd7391e6 associa codi, README, evidències i registre d'IA; hi ha un segon commit actiu posterior, però és d'autocorrecció i no aporta canvis del formulari."
+    },
+    {
+      "id": "documentation",
+      "score": 1.4,
+      "max_score": 1.5,
+      "reason": "README.md identifica R2M1, explica l'execució i documenta passos per a casos correctes, buits, checkbox absent i select manipulat, amb enllaç a evidence/r2m1/verificacio.txt."
+    },
+    {
+      "id": "ai_usage",
+      "score": 0.5,
+      "max_score": 0.5,
+      "reason": "docs/ai-log.md registra la consulta de R2M1, què es va acceptar o descartar, decisions pròpies i comprovacions realitzades."
+    },
+    {
+      "id": "code_quality",
+      "score": 0.8,
+      "max_score": 1.5,
+      "reason": "src/reserva.php usa ?? per als camps absents, in_array() per al select, condicions de servidor i htmlspecialchars() en les eixides observables; es detecten credencials literals en docker-compose.yml i el checkbox només comprova presència."
+    }
+  ],
+  "ra_scores": [
+    {
+      "ra_id": "RA2",
+      "score": 8.4,
+      "assessed_ca": [
+        "RA2.a",
+        "RA2.b",
+        "RA2.c",
+        "RA2.d"
+      ],
+      "reason": "El nucli de recepció i validació bàsica queda verificat en src/reserva.php, amb documentació i registre de proves vinculats a R2M1; queda pendent revisar les captures i corregir les credencials literals de docker-compose.yml."
+    }
+  ],
+  "strengths": [
+    "Formulari de reserva contextualitzat amb una acció real del producte i accessible des de la navegació de src/index.php.",
+    "Validació en servidor clara amb lectura defensiva, rebuig de valors de select no permesos i errors visibles.",
+    "README.md i evidence/r2m1/verificacio.txt permeten reproduir casos incorrectes i el cas correcte.",
+    "Registre d'IA específic de R2M1 amb explicació de decisions i comprovacions."
+  ],
+  "weaknesses": [
+    "Les captures evidence/r2m1/error-buit.png i evidence/r2m1/reserva-ok.png estan presents però no han pogut ser inspeccionades en este payload.",
+    "docker-compose.yml conté MYSQL_ROOT_PASSWORD i MYSQL_PASSWORD literals en el repositori; cal retirar-les o substituir-les per secrets o variables d'entorn abans de la validació docent.",
+    "La traçabilitat del codi avaluable queda concentrada principalment en un únic commit de funcionalitat."
+  ],
+  "programming_practices": [
+    {
+      "priority": "alta",
+      "source": "docker-compose.yml:10-13",
+      "observation": "La configuració inclou les credencials literals root/root i password_practiques dins del repositori.",
+      "recommendation": "Substituir les contrasenyes per variables d'entorn i mantindre només valors d'exemple no sensibles en un fitxer .env.example."
+    },
+    {
+      "priority": "mitjana",
+      "source": "src/reserva.php:8-17",
+      "observation": "El checkbox es considera vàlid amb qualsevol valor present perquè només es comprova que $accepta_condicions no siga null.",
+      "recommendation": "Llegir-lo defensivament amb un valor esperat, per exemple comprovar estrictament que siga 'acceptat', i rebutjar valors manipulats."
+    }
+  ],
+  "blocking_flags": [
+    "Credencials de base de dades literals detectades en docker-compose.yml; requereix revisió docent i correcció abans de validar definitivament.",
+    "Les captures de prova estan presents però no inspeccionades."
+  ],
+  "teacher_review_required": true,
+  "confidence": 0.86,
+  "short_feedback_md": "**Valoració provisional: 8,4/10.** El nucli de R2M1 està ben resolt: `src/reserva.php` rep el POST, tracta camps absents amb `??`, valida el servei contra una llista permesa, mostra errors condicionals i escapa les dades que pinta. `README.md` i `evidence/r2m1/verificacio.txt` documenten proves correctes, incorrectes i manipulació del select.\\n\\nCal revisió docent perquè `docker-compose.yml` conté credencials literals en el repositori i perquè les captures estan presents però no inspeccionades. Abans de tancar l'entrega, retireu les credencials i valoreu validar també estrictament el valor del checkbox."
+}
