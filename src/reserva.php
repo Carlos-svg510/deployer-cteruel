@@ -1,4 +1,6 @@
 <?php
+date_default_timezone_set('Europe/Madrid');
+
 $error = '';
 $reserva_guardada = null;
 
@@ -29,17 +31,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $error = "Format no permés. Només s'accepten imatges (JPG, PNG) o documents PDF.";
             } elseif ($arxiu['error'] === UPLOAD_ERR_OK) {
                 $directori_pujades = __DIR__ . '/uploads';
-                if (!is_dir($directori_pujades)) {
-                    mkdir($directori_pujades, 0755, true);
+                
+                if (!is_dir($directori_pujades) && !@mkdir($directori_pujades, 0777, true)) {
+                    $error = "Error de permisos: El servidor no pot crear la carpeta d'arxius.";
+                } else {
+                    $nom_arxiu_pujat = time() . '_' . basename($arxiu['name']);
+                    
+                    if (!@move_uploaded_file($arxiu['tmp_name'], $directori_pujades . '/' . $nom_arxiu_pujat)) {
+                        $error = "Error de permisos: No s'ha pogut guardar el fitxer al servidor.";
+                    }
                 }
-                $nom_arxiu_pujat = time() . '_' . basename($arxiu['name']);
-                move_uploaded_file($arxiu['tmp_name'], $directori_pujades . '/' . $nom_arxiu_pujat);
             } else {
                 $error = "S'ha produït un error en pujar el fitxer.";
             }
         }
 
-        
         if (!$error) {
             $reserva_guardada = [
                 'nom' => $nom_ciclista,
