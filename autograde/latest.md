@@ -3,69 +3,57 @@
 - Repositori: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Alumne: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Grup: `2DAW-A`
-- Autocorrecció: `r1-s02-entorn-executable`
-- Commit avaluat: `9121e5cd72ac80d354d0c50c4cd5bbc0e57944d4`
+- Autocorrecció: `r2-s01-entrada-validacio-basica`
+- Commit avaluat: `03058d3ba9b4c25421db3eaa2e8a77a87c1d4372`
 - Motor: `openai`
-- Nota provisional: **6.75/10**
-- Confiança: **0.68**
+- Nota provisional: **8.4/10**
+- Suma de dimensions: **8.4/10**
+- Confiança: **0.86**
 - Requereix revisió docent: **Sí**
 
 ## Feedback
 
-La proposta documenta prou bé l'entorn i el producte, però la correcció queda limitada perquè el resum no aporta els fitxers de codi, compose, tests ni evidències d'execució. Cal revisar docentment que Docker arranca, que `/` i `serveis.php` són servits per PHP i que l'AI log correspon realment a R1M2.
-
-## Proposta d’ampliació del repte (pendent de validació docent)
-
-Proposta: **0.25/1**. No suma a la nota del microrepte.
-
-Hi ha una declaració específica d'una segona ruta (`serveis.php`), navegació coherent i preparació per a R2, però no hi ha fitxers referenciats ni proves concretes de les dues rutes en execució. La candidatura és parcial i requereix verificació docent del nucli abans de valorar el 9→10.
-
-- docs/r1-ampliacio.md declara la ruta pròpia `serveis.php` i la navegació entre landing i serveis.
-- README.md indica que la segona ruta és funcional i que es pot navegar des de la landing.
-- La declaració vincula la millora amb el producte de biomecànica i amb el flux de reserves de R2.
-
-- Comprovar docentment que `serveis.php` existeix i és servit pel backend, no obert com a fitxer estàtic.
-- Verificar la navegació entre `http://localhost:8115/` i la ruta de serveis amb Docker arrencat.
-- Confirmar que ambdues pàgines comparteixen CSS i que el contingut és específic del producte.
-- Confirmar el nucli funcional i la traça d'IA abans d'assignar qualsevol ampliació 9→10.
-
+**Valoració provisional: 8,4/10.** El nucli de R2M1 està ben resolt: `src/reserva.php` rep el POST, tracta camps absents amb `??`, valida el servei contra una llista permesa, mostra errors condicionals i escapa les dades que pinta. `README.md` i `evidence/r2m1/verificacio.txt` documenten proves correctes, incorrectes i manipulació del select.\n\nCal revisió docent perquè `docker-compose.yml` conté credencials literals en el repositori i perquè les captures estan presents però no inspeccionades. Abans de tancar l'entrega, retireu les credencials i valoreu validar també estrictament el valor del checkbox.
 
 ## Puntuació per dimensions
 
 | Dimensió | Punts | Comentari |
 |---|---:|---|
-| functional_resolution | 2.7/3.5 | El README descriu Docker, Apache/PHP/MySQL, phpMyAdmin i una landing amb hora generada en PHP, però no hi ha fitxers de codi o compose disponibles en l'evidència resumida per verificar-ho directament. |
-| verification | 1/2 | Hi ha passos, URL, ports i una comprovació manual al README, però no consta captura, log, resultat HTTP ni test reproduïble dins d'una evidència activa. |
-| traceability | 0.55/1 | El commit i les decisions tècniques estan identificats i es vinculen amb R1M2, però no apareix un registre específic d'incidències o microtasques del microrepte. |
-| documentation | 1.25/1.5 | El README identifica R1M2 i documenta arrencada, parada, serveis, ports, URL, verificació i pas a R2; falta una evidència tècnica activa millor enllaçada i verificable. |
-| ai_usage | 0.15/0.5 | El README declara ús d'IA per a CSS i consultes de Docker, però el resum de l'AI log no mostra una entrada específica de R1M2 que documente aquestes consultes i verificacions. |
-| code_quality | 1.1/1.5 | La proposta descrita és simple, coherent amb el producte de reserves i explica el stack, però l'absència del codi font en les evidències impedeix confirmar l'adaptació i l'explicabilitat real. |
+| functional_resolution | 3.35/3.5 | Verificat en src/reserva.php i src/index.php: hi ha una reserva connectada amb la navegació, camp de text, select, checkbox i enviament POST a PHP amb lectura de $_POST. |
+| verification | 1.65/2 | evidence/r2m1/verificacio.txt descriu casos buit, checkbox absent, opció manipulada i cas correcte; les captures error-buit.png i reserva-ok.png estan presents però no inspeccionades. |
+| traceability | 0.7/1 | El commit dac41bd879efbe3507cba1f26aa5bd38dd7391e6 associa codi, README, evidències i registre d'IA; hi ha un segon commit actiu posterior, però és d'autocorrecció i no aporta canvis del formulari. |
+| documentation | 1.4/1.5 | README.md identifica R2M1, explica l'execució i documenta passos per a casos correctes, buits, checkbox absent i select manipulat, amb enllaç a evidence/r2m1/verificacio.txt. |
+| ai_usage | 0.5/0.5 | docs/ai-log.md registra la consulta de R2M1, què es va acceptar o descartar, decisions pròpies i comprovacions realitzades. |
+| code_quality | 0.8/1.5 | src/reserva.php usa ?? per als camps absents, in_array() per al select, condicions de servidor i htmlspecialchars() en les eixides observables; es detecten credencials literals en docker-compose.yml i el checkbox només comprova presència. |
 
 ## Puntuació per RA
 
 | RA | Nota | CA | Comentari |
 |---|---:|---|---|
-| RA1 | 6.75/10 | RA1.b, RA1.c, RA1.d, RA1.e, RA1.f, RA1.g | La documentació disponible presenta una base Docker amb PHP/Apache, serveis de BBDD, landing adaptada, verificació manual i tancament cap a R2. La nota queda limitada perquè no es poden verificar directament el compose, el backend, la landing en execució ni proves o evidències capturades. |
+| RA2 | 8.4/10 | RA2.a, RA2.b, RA2.c, RA2.d | El nucli de recepció i validació bàsica queda verificat en src/reserva.php, amb documentació i registre de proves vinculats a R2M1; queda pendent revisar les captures i corregir les credencials literals de docker-compose.yml. |
 
 ## Punts forts
 
-- README arrel clarament identificat amb el microrepte R1M2.
-- Descriu una arquitectura PHP/Apache/MySQL amb phpMyAdmin, ports i ordres d'arrencada i parada.
-- La landing i la segona ruta es presenten com a contingut adaptat al sistema de reserves de biomecànica ciclista.
-- Inclou una decisió tècnica inicial i un primer pas concret cap a R2.
+- Formulari de reserva contextualitzat amb una acció real del producte i accessible des de la navegació de src/index.php.
+- Validació en servidor clara amb lectura defensiva, rebuig de valors de select no permesos i errors visibles.
+- README.md i evidence/r2m1/verificacio.txt permeten reproduir casos incorrectes i el cas correcte.
+- Registre d'IA específic de R2M1 amb explicació de decisions i comprovacions.
 
 ## Millores recomanades
 
-- No hi ha fitxers de source, compose, tests ni evidències actives mostrats en el resum, així que el funcionament real no es pot confirmar.
-- La verificació és principalment declarativa: no consta captura, log, resposta HTTP o resultat de prova guardat.
-- No es veu un registre específic d'incidències o microtasques de R1M2.
-- L'AI log disponible mostra contingut de R1M1 i no una entrada clara de R1M2, tot i que el README declara ús d'IA en aquest microrepte.
+- Les captures evidence/r2m1/error-buit.png i evidence/r2m1/reserva-ok.png estan presents però no han pogut ser inspeccionades en este payload.
+- docker-compose.yml conté MYSQL_ROOT_PASSWORD i MYSQL_PASSWORD literals en el repositori; cal retirar-les o substituir-les per secrets o variables d'entorn abans de la validació docent.
+- La traçabilitat del codi avaluable queda concentrada principalment en un únic commit de funcionalitat.
+
+## Com millorar les bones pràctiques de programació
+
+- **Prioritat alta — docker-compose.yml:10-13:** La configuració inclou les credencials literals root/root i password_practiques dins del repositori. Substituir les contrasenyes per variables d'entorn i mantindre només valors d'exemple no sensibles en un fitxer .env.example.
+- **Prioritat mitjana — src/reserva.php:8-17:** El checkbox es considera vàlid amb qualsevol valor present perquè només es comprova que $accepta_condicions no siga null. Llegir-lo defensivament amb un valor esperat, per exemple comprovar estrictament que siga 'acceptat', i rebutjar valors manipulats.
 
 ## Bloquejos detectats
 
-- Falta evidència directa dels fitxers de backend, Docker Compose i landing en execució.
-- No consta una prova activa guardada de l'arrencada i de les rutes.
-- La declaració d'ús d'IA de R1M2 no queda reflectida clarament en l'AI log resumit.
+- Credencials de base de dades literals detectades en docker-compose.yml; requereix revisió docent i correcció abans de validar definitivament.
+- Les captures de prova estan presents però no inspeccionades.
 
 ---
 
