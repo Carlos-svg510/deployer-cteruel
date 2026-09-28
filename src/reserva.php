@@ -2,7 +2,6 @@
 $error = '';
 $missatge_exit = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nom_ciclista = $_POST['nom'] ?? '';
     $tipus_servei = $_POST['servei'] ?? '';
     $accepta_condicions = $_POST['condicions'] ?? null;
@@ -10,14 +9,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty(trim($nom_ciclista))) {
         $error = "El nom no pot estar buit.";
-    } elseif (!in_array($tipus_servei, $serveis_permesos)) {
+    } elseif (!in_array($tipus_servei, $serveis_permesos, true)) {
         $error = "El servei seleccionat no és vàlid.";
-    } elseif ($accepta_condicions === null) {
+    } elseif ($accepta_condicions !== 'acceptat') {
         $error = "Has d'acceptar les condicions del centre per sol·licitar la reserva.";
     } else {
         $missatge_exit = "Petició inicial vàlida. Hem rebut la teua sol·licitud per a: " . htmlspecialchars($tipus_servei, ENT_QUOTES, 'UTF-8');
     }
-}
 ?>
 <!DOCTYPE html>
 <html lang="ca">
