@@ -110,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <option value="fisioterapia" <?= $tipus_servei === 'fisioterapia' ? 'selected' : '' ?>>Sessió de Fisioteràpia</option>
                 </select>
 
-                <label for="justificant">📎 Adjuntar informe mèdic o foto de la bici (Opcional):</label>
+                <label for="justificant">📎 Adjuntar informe mèdic o foto de la bici (Opcional) los formatos admitidos son: .jpg, .jpeg, .png, .pdf</label>
                 <input type="file" id="justificant" name="justificant" accept=".jpg,.jpeg,.png,.pdf">
                 
                 <div class="check-grup">

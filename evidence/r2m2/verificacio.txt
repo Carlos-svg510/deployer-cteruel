@@ -1,0 +1,15 @@
+# Verificació R2M2 - Reintent, Processament i Fitxers
+
+## Cas 1: Reintent conservant dades (Error de fitxer)
+- Acció: Omplic nom ("Carlos Teruel"), trie "Fisioteràpia", marque condicions, pero puge un fitxer d'imatge de més de 2MB.
+- Resultat observat: El servidor mostra l'error de mida. El camp de nom NO es buida i el select de servei continua marcat en "Fisioteràpia".
+- Evidència visual: Captura `error-conserva-dades.png`
+
+## Cas 2: Fitxer de format no permés (Error)
+- Acció: Puge un fitxer `.txt` o `.exe`.
+- Resultat observat: Mostra error "Format no permés. Només s'accepten imatges (JPG, PNG) o documents PDF."
+
+## Cas 3: Guardat funcional i Resum (Èxit)
+- Acció: Omplic totes les dades correctament i adjunte un `.jpg` vàlid de menys de 2MB.
+- Resultat observat: El servidor processa i guarda la informació en un array, desapareix el formulari i es mostra un Resum/Ticket confirmant el nom, el servei i el nom temporal segur del fitxer pujat.
+- Evidència visual: Captura `resum-correcte.png`

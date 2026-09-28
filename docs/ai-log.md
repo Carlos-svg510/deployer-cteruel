@@ -41,3 +41,15 @@ utilitzat IA en R?M?» i indica les fonts consultades, si n’hi ha.
 * **Com ho he comprovat:** He enviat el formulari buit, he desmarcat el checkbox, i he canviat el valor del select a "prova_falsa" usant l'inspector del navegador. En tots els casos el servidor ha bloquejat l'enviament mostrant l'error correcte.
 * **Què puc explicar o modificar sense IA:** Puc justificar per què un *checkbox* no marcat no viatja en `$_POST` i la importància vital de no fiar-se mai dels valors `value` que envia l'HTML del client.
 * **Dubtes pendents:** Cap per ara.
+
+### Consulta — R2M2 — Reintent i Pujada de Fitxers
+* **Data i ferramenta:** 28/09/2026, Gemini.
+* **Dubte o objectiu:** Com mantindre les dades al formulari si hi ha un error de validació i com validar l'extensió d'un fitxer adjunt de forma segura.
+* **Teoria o apunts consultats:** Apunts de R2M2 sobre reintent, value, selected i checked, i teoria de `$_FILES`.
+* **Intent propi abans de preguntar:** Intentava tornar a imprimir el `$_POST` directament a l'HTML, però vaig adonar-me que necessitava el `htmlspecialchars` i l'operador ternari per als desplegables.
+* **Pregunta principal literal:** "Com faig per conservar les dades del formulari si l'usuari s'equivoca, i com afegisc la pujada d'una foto de la bicicleta validant que siga format imatge i ocupe poc?"
+* **Ajuda rebuda:** Gemini m'ha explicat l'ús d'operadors ternaris (`$var === 'opcio' ? 'selected' : ''`) dins l'HTML per repoblar. M'ha recordat l'atribut `enctype="multipart/form-data"` i les funcions `pathinfo()` i `move_uploaded_file()`.
+* **Què he acceptat i què he descartat:** He acceptat la lògica de comprovació d'extensions i mides al servidor. He decidit dissenyar personalment el requadre de confirmació final ("ticket") amb les meues pròpies variables.
+* **Com ho he comprovat:** He forçat un error pujant un document pesat per veure com el camp "Nom" es mantenia escrit. Després he enviat un cas vàlid per comprovar que apareixia el resum d'èxit.
+* **Què puc explicar o modificar sense IA:** Puc justificar per què s'usa `checked` i no `value` en una casella de selecció, i on es guarden temporalment els fitxers abans de moure'ls amb PHP.
+* **Dubtes pendents:** Cap per ara.
