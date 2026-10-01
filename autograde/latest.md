@@ -4,52 +4,52 @@
 - Alumne: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Grup: `2DAW-A`
 - Autocorrecció: `r2-s02-processament-reintent-conservacio-dades`
-- Commit avaluat: `b6b0b7740557ad3f363af1b57a506262bdc1eb4b`
+- Commit avaluat: `467325964423bb43cc50baf7471373a2e20258dc`
 - Motor: `openai`
 - Nota provisional: **8.4/10**
 - Suma de dimensions: **8.4/10**
-- Confiança: **0.87**
+- Confiança: **0.84**
 - Requereix revisió docent: **No**
 
 ## Feedback
 
-**Resultat provisional: 8,4/10.** El nucli de R2M2 està ben resolt: el formulari manté les dades després d'un error, permet el processament correcte i mostra un resum, amb validació de servidor i una pujada bàsica de fitxer. La documentació i la traçabilitat són localitzables en `README.md`, `evidence/r2m2/verificacio.txt` i els commits de R2M2. Per millorar, separa millor la lògica de la presentació, genera noms de fitxer no predictibles i valida també el MIME; afegir una prova executable o un pas explícit de reenviament corregit reforçaria la verificació.
+**Resultat provisional: 8,4/10.** El flux R2M2 està implementat i documentat: l'error es genera al servidor, les dades es conserven, es pot reenviar el formulari corregit i es mostra una confirmació. La pujada de fitxers cobreix el mínim funcional i té proves manuals, però baixa la puntuació perquè el nom creat amb `time()` és predictible, es conserva `basename()` del client i no es comprova el MIME real. Com a millora formativa prioritària, reforça el nom i la validació del fitxer.
 
 ## Puntuació per dimensions
 
 | Dimensió | Punts | Comentari |
 |---|---:|---|
-| functional_resolution | 2.25/2.5 | Verificat en `src/reserva.php`: rep dades amb `$_POST`, valida en servidor, regenera el formulari amb valors conservats i mostra un resum quan `$reserva_guardada` és vàlida. |
-| verification | 1.65/2 | `evidence/r2m2/verificacio.txt` descriu errors de mida i extensió, conservació de nom i servei i un cas correcte amb resum; no hi ha test executable i el reenviament corregit està documentat però no separat com a pas propi. |
-| traceability | 0.85/1 | Els commits actius `e68db7b` i `3a5e4a` localitzen implementació i evidències de R2M2, amb missatges descriptius; la seqüència té dos commits útils, no tres fases diferenciades. |
-| documentation | 1.35/1.5 | `README.md` identifica R2M2, explica com provocar errors i el cas correcte, i enllaça `src/reserva.php`, `docs/ai-log.md` i `evidence/r2m2/verificacio.txt`. |
-| ai_usage | 0.45/0.5 | `docs/ai-log.md` és present i el `README.md` declara l'ajuda rebuda i la verificació del flux; la documentació específica de R2M2 no es veu completa en l'extracte disponible. |
-| code_quality | 1.15/1.5 | `src/reserva.php` diferencia dades rebudes, validació, guardat i resum, i usa `htmlspecialchars()` segons el README; el fitxer concentra processament i presentació en 134 línies. |
-| file_handling | 0.7/1 | Verificat en `src/reserva.php` i `evidence/r2m2/verificacio.txt`: camp relacionat, `$_FILES`, límit de 2 MB, extensió permesa, error de pujada i intent de guardat. No es comprova MIME realment i el nom `time() . '_' . basename(...)` és predictible i conserva part del nom del client. |
+| functional_resolution | 4.5/5 | Verificat en src/reserva.php i evidence/r2m2/verificacio.txt: la mateixa reserva rep dades per POST, mostra error de servidor, conserva nom, servei i checkbox, permet reenviar i mostra un resum correcte. |
+| verification | 0.8/1 | README.md i evidence/r2m2/verificacio.txt descriuen casos d'error de fitxer, conservació de dades i confirmació; la prova és manual i les captures no han sigut inspeccionades directament. |
+| traceability | 0.45/0.5 | La seqüència inclou commits de funcionalitat, documentació/evidències i correcció de permisos, amb missatges relacionats amb R2M2 i fitxers localitzables. |
+| documentation | 0.9/1 | README.md identifica R2M2, explica l'execució, els casos d'error, el reintent, la confirmació i enllaça src/reserva.php i evidence/r2m2/verificacio.txt. |
+| ai_usage | 0.5/0.5 | docs/ai-log.md registra consultes d'IA relacionades amb la sintaxi de repoblació i la pujada de fitxers, així com decisions pròpies i comprovacions. |
+| code_quality | 0.8/1 | src/reserva.php diferencia dades rebudes, validació, error i resum, usa htmlspecialchars per a la sortida i prepara value, selected i checked; manté, però, presentació i processament en el mateix fitxer. |
+| file_handling | 0.45/1 | Hi ha intent funcional connectat al formulari amb $_FILES, límit de 2MB, extensió permesa, comprovació d'error i move_uploaded_file, documentat amb casos acceptat i rebutjat; el nom generat continua incorporant basename del client i és predictible amb time(), i no es verifica MIME. |
 
 ## Puntuació per RA
 
 | RA | Nota | CA | Comentari |
 |---|---:|---|---|
-| RA2 | 8.4/10 | RA2.a, RA2.b, RA2.c, RA2.d, RA2.e, RA2.f, RA2.g, RA2.h | El codi i les evidències de R2M2 mostren recepció i validació en servidor, reintent amb conservació de dades, processament del cas correcte, confirmació i pujada bàsica de fitxer. Queden limitacions en la verificació automatitzada i en la robustesa del nom i tipus del fitxer. |
+| RA2 | 8.4/10 | RA2.a, RA2.b, RA2.c, RA2.d, RA2.e, RA2.f, RA2.g, RA2.h | El nucli de RA2 està ben cobert en src/reserva.php: recepció i validació de dades, tractament de l'error, conservació per al reintent, processament correcte, confirmació i intent bàsic de pujada de fitxer. |
 
 ## Punts forts
 
-- Manté la continuïtat amb `src/reserva.php` i l'acció de reserva existent, en lloc de crear un formulari nou desconnectat.
-- Conserva dades rebudes per `$_POST` i mostra una confirmació diferenciada mitjançant `$reserva_guardada`.
-- Inclou evidències específiques en `evidence/r2m2/` i un README de l'entrega actual amb passos de prova.
-- La pujada està vinculada al formulari i incorpora comprovacions bàsiques de mida, extensió i error.
+- Manté la continuïtat amb el formulari de reserva de R2M1 mitjançant src/reserva.php i l'enllaç des de src/index.php.
+- Conserva dades reals de $_POST en el reintent, incloent el text, el select i el checkbox, en lloc d'usar literals fixos.
+- Inclou documentació i evidències específiques de R2M2, amb commits diferenciats d'implementació, verificació i documentació.
 
 ## Millores recomanades
 
-- La verificació és manual i no hi ha cap fitxer de test executable; el reenviament després de corregir la dada errònia queda explicat però no demostrat amb un cas separat.
-- La validació del fitxer es basa en l'extensió i no en el MIME real.
-- El nom generat amb `time()` és predictible i combina el temps amb el nom original del client.
+- La pujada només valida l'extensió i no el MIME, i el nom time().'_'.basename($arxiu['name']) és predictible i depén del nom del client.
+- La prova aportada és manual i el test_files del payload està buit; no hi ha una prova executable automatitzada.
+- El codi barreja processament PHP, HTML i CSS inline dins de src/reserva.php, cosa que dificulta mantenir responsabilitats curtes.
 
 ## Com millorar les bones pràctiques de programació
 
-- **Prioritat alta — src/reserva.php: aproximadament el bloc inicial de processament i el HTML del formulari en el mateix fitxer:** La recepció, la validació, el guardat i la presentació HTML estan concentrats en un únic fitxer de 134 línies, cosa que dificulta localitzar cada responsabilitat. Separar com a mínim la preparació/validació de dades en un bloc curt i deixar la plantilla de presentació després, amb noms de variables i seccions clarament delimitats.
-- **Prioritat alta — src/reserva.php: `$nom_arxiu_pujat = time() . '_' . basename($arxiu['name']);`:** El nom generat és predictible i depén parcialment del nom aportat pel client; el codi també valida una extensió però no el MIME real. Generar un nom aleatori amb `random_bytes` o `bin2hex`, conservar només una extensió permesa i afegir una comprovació MIME amb `finfo_file` abans de moure el fitxer.
+- **Prioritat alta — src/reserva.php: `$nom_arxiu_pujat = time() . '_' . basename($arxiu['name']);`:** El nom de guardat és predictible i conserva part del nom proporcionat pel client. Genera un identificador aleatori amb una extensió derivada d'una validació del servidor i guarda'l sense reutilitzar el nom original.
+- **Prioritat mitjana — src/reserva.php: bloc d'upload amb `pathinfo($arxiu['name'], PATHINFO_EXTENSION)` i `in_array($extensio, $extensions_permeses, true)`:** La validació del fitxer es basa només en l'extensió declarada pel nom, sense comprovar el MIME real. Afig una comprovació MIME assumible, per exemple amb `finfo_file`, mantenint també el límit de mida i el tractament explícit de l'error de pujada.
+- **Prioritat baixa — src/reserva.php: bloc `<style>` i plantilla HTML en el mateix fitxer que el processament POST:** La lògica de servidor, la presentació i els estils estan concentrats en un únic fitxer extens. En una iteració posterior, mou els estils a src/style.css i deixa en reserva.php només la preparació de dades i la plantilla mínima del formulari.
 
 ---
 
