@@ -53,3 +53,14 @@ utilitzat IA en R?M?» i indica les fonts consultades, si n’hi ha.
 * **Com ho he comprovat:** He forçat un error pujant un document pesat per veure com el camp "Nom" es mantenia escrit. Després he enviat un cas vàlid per comprovar que apareixia el resum d'èxit.
 * **Què puc explicar o modificar sense IA:** Puc justificar per què s'usa `checked` i no `value` en una casella de selecció, i on es guarden temporalment els fitxers abans de moure'ls amb PHP.
 * **Dubtes pendents:** Cap per ara.
+
+### Consulta — R2M3 — Taules de Decisions i Lògica Separada
+* **Data i ferramenta:** 01/10/2026, Gemini.
+* **Dubte o objectiu:** Com dissenyar una taula de decisions amb arrays per no tindre un bloc llarguíssim d'IFs dins del formulari.
+* **Teoria o apunts consultats:** Apunts de R2M3 sobre funcions i fitxers separats amb `require_once`.
+* **Intent propi abans de preguntar:** Tenia la intenció d'afegir condicions directament dins de `reserva.php` i assignar manualment strings per a durada i consells.
+* **Pregunta principal literal:** "Com puc organitzar els temps i les recomanacions de cada servei en un array en un altre fitxer PHP que no siga el HTML de reserva?"
+* **Ajuda rebuda:** Gemini m'ha mostrat l'ús d'un array associatiu multidimensional (taula de decisions) exportat a través d'una funció externa.
+* **Què he acceptat i què he descartat:** He acceptat separar-ho a `src/regles.php`. He adaptat exclusivament les dades i normes del meu projecte ciclista (temps i estats de prioritat).
+* **Com ho he comprovat:** Importat amb `require_once` a `reserva.php`, cridant la funció en el moment de generar el resum d'èxit. Les captures del canvi d'estat estan documentades.
+* **Què puc explicar o modificar sense IA:** Tinc clar com modificar la taula de decisions afegint nous serveis al diccionari de `regles.php` sense haver de tocar gens de codi HTML o de validació d'errors.

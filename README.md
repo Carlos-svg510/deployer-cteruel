@@ -1,4 +1,4 @@
-# Centre de Biomecànica Ciclista — R2M2
+# Centre de Biomecànica Ciclista — R2M3
 
 El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a ciclistes.
 
@@ -6,14 +6,12 @@ El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a
 
 | Camp | Valor |
 |---|---|
-| Microrepte | R2M2 — Processament, reintent i confirmació |
-| Què he fet | He implementat la conservació de dades (`value`, `selected`, `checked`) perquè l'usuari no perda la informació introduïda si s'equivoca. He afegit la validació de fitxers (`$_FILES`, limitant mida i extensió) i una pantalla de resum/confirmació quan la reserva és correcta. |
-| Com provar-ho | Arrancar Docker Compose, obrir `http://localhost:8115/reserva.php`, forçar un error per veure com es mantenen els valors, i després fer-ho bé per veure la pantalla de resum. |
-| Evidències principals | Codi a `src/reserva.php`, [AI log](docs/ai-log.md), i [Log de proves i captures](evidence/r2m2/verificacio.txt). |
+| Microrepte | R2M3 — Lògica del flux i regles del projecte |
+| Què he fet | He creat una llibreria pròpia (`src/regles.php`) cridada amb `require_once`. Utilitza una taula de decisions basada en arrays per assignar durada, consells i calcular un estat (Pendent/Confirmat) depenent de la prioritat del servei i la presència d'arxius adjunts. El disseny s'ha netejat centralitzant el CSS. |
+| Com provar-ho | Arrancar Docker, anar a `http://localhost:8115/reserva.php`. Cursar un Estudi Biomecànic Complet (sense fitxer) per provocar la regla d'estat "Pendent". Cursar una Fisioteràpia per obtenir l'estat "Confirmat". |
+| Evidències i fitxers a revisar | Lògica a `src/regles.php`, integració al formulari a `src/reserva.php`, estils a `src/style.css`, [AI log](docs/ai-log.md), i [Log de proves visuals](evidence/r2m3/verificacio.txt). |
 
 ## Com executar-lo
-
-Des de l'arrel del projecte, assegura't de tindre els ports lliures i executa:
 
 ```bash
 docker compose up -d
@@ -33,22 +31,21 @@ Obri http://localhost:8115/reserva.php al navegador i realitza les següents com
 
 | Cas de prova | Acció / Entrada | Resultat esperat pel Servidor |
 |---|---|---|
-| **Error amb reintent** | Introduir nom, triar servei, NO acceptar condicions i enviar. | Mostra l'error. El nom i el servei s'han mantingut escrits gràcies a la reconstrucció del formulari. |
-| **Error de fitxer** | Pujar un document `.txt` o un PDF de més de 2MB. | El servidor rebutja la petició, validant l'extensió i la mida de l'arxiu. |
-| **Confirmació (Cas vàlid)** | Omplir els 3 camps correctament i pujar un JPG/PDF vàlid. | El formulari desapareix i es mostra un ticket blau resumint les dades processades i guardades funcionalment. |
+| **Regla de Prioritat (Estat Pendent)** | Triar "Estudi Biomecànic Complet" (que requerix alta prioritat) i no pujar fitxer. | La lògica a `regles.php` avalua el cas i força l'estat "Pendent de revisió (Manca adjuntar documentació prèvia)". |
+| **Regla Normal (Estat Confirmat)** | Triar "Sessió de Fisioteràpia" o pujar un arxiu amb l'Estudi Complet. | La funció retorna l'estat "Confirmada automàticament" al ticket final. |
 
-Les evidències d'estos casos i les captures es troben a la carpeta `evidence/r2m2/`.
+Tots els temps estimats i recomanacions s'extrauen de la taula de decisions vinculada al servei. Les evidències estan a la carpeta `evidence/r2m3/`.
 
 ## Decisions tècniques i traçabilitat
 
-- **Decisió:** Ús de `htmlspecialchars()` combinat amb condicions ternàries per repoblar `value`, `selected` i `checked`.
-- **Motiu:** Millorar l'experiència de l'usuari evitant que perda dades per un error simple, evitant sempre imprimir variables no escapades per seguretat.
-- **Decisió fitxers:** Afegir l'atribut `enctype="multipart/form-data"` i comprovar l'extensió i el codi d'error en servidor, emmagatzemant l'arxiu en un directori `uploads/` amb un nom segur (`time()`).
+- **Separació Responsabilitats:** En lloc d'acumular blocs d'`if` en l'arxiu principal, la funció `obtenirInfoServei` actua com un diccionari que mapeja cada ID de servei amb les seues propietats.
+- **Neteja d'Estils:** El CSS *inline* del formulari s'ha migrat a `src/style.css` proporcionant un disseny molt més polit i escalable per a pantalles d'ordinador.
+- **MIME segur:** En els commits previs s'ha arreglat l'avís de `finfo_close` i implementat la comprovació directa de MIME en la pujada d'arxius, amb generació d'ID segur (`bin2hex`).
 
 ## Registre d'ús d'IA
 
-Registrat a `docs/ai-log.md`. Usada estrictament per consultar l'ús d'operadors ternaris en plantilles HTML incrustades amb PHP i per recordar la sintaxi bàsica de pujada segura de fitxers (`$_FILES` i `move_uploaded_file`).
+Registrat a `docs/ai-log.md`. Consulta de teoria sobre taules de decisions amb arrays associatius en PHP i estructures de funcions tipades.
 
 ## Pròxim pas
 
-En R2M3 aplicarem lògica de programació addicional (arrays, funcions i regles de negoci específiques) per treballar amb les dades que ja som capaços de recollir i guardar.
+En R2M4 aplicarem el concepte d'estat a la memòria del servidor (`$_SESSION`) o de client (`cookies`) per mantenir i passar informació d'un costat a l'altre del sistema sense que es perda al recarregar.

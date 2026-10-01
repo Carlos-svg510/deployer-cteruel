@@ -1,0 +1,11 @@
+# Verificació R2M3 - Regles de Domini
+
+## Cas 1: Servei d'alta prioritat sense justificant
+- Acció: Es tria "Estudi Biomecànic Complet" (que segons la taula a `regles.php` té prioritat Alta) i no s'adjunta cap fitxer.
+- Resultat observat: La regla determina que la reserva no pot estar completa i el backend mostra l'estat: "Pendent de revisió (Manca adjuntar documentació prèvia)".
+- Evidència visual: Captura `cas-pendent.png`
+
+## Cas 2: Servei de prioritat normal
+- Acció: Es tria "Sessió de Fisioteràpia" (prioritat Normal).
+- Resultat observat: La regla avalua que no cal justificant previ i retorna l'estat "Confirmada automàticament". El resum també mostra la durada i recomanacions concretes aplicades des de la llibreria separada.
+- Evidència visual: Captura `cas-confirmat.png`
