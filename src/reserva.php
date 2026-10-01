@@ -30,21 +30,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif (!in_array($extensio, $extensions_permeses, true)) {
                 $error = "Format no permés. Només s'accepten imatges (JPG, PNG) o documents PDF.";
             } elseif ($arxiu['error'] === UPLOAD_ERR_OK) {
-                $directori_pujades = __DIR__ . '/uploads';
                 
-                if (!is_dir($directori_pujades) && !@mkdir($directori_pujades, 0777, true)) {
-                    $error = "Error de permisos: El servidor no pot crear la carpeta d'arxius.";
+                $finfo = finfo_open(FILEINFO_MIME_TYPE);
+                $mime_real = finfo_file($finfo, $arxiu['tmp_name']);
+                
+                
+                $mimes_permesos = ['image/jpeg', 'image/png', 'application/pdf'];
+                
+                if (!in_array($mime_real, $mimes_permesos, true)) {
+                    $error = "El contingut del fitxer no es correspon amb una imatge o PDF vàlid.";
                 } else {
-                    $nom_arxiu_pujat = time() . '_' . basename($arxiu['name']);
-                    
-                    if (!@move_uploaded_file($arxiu['tmp_name'], $directori_pujades . '/' . $nom_arxiu_pujat)) {
-                        $error = "Error de permisos: No s'ha pogut guardar el fitxer al servidor.";
+                    $directori_pujades = __DIR__ . '/uploads';
+                    if (!is_dir($directori_pujades) && !@mkdir($directori_pujades, 0777, true)) {
+                        $error = "Error de permisos: El servidor no pot crear la carpeta d'arxius.";
+                    } else {
+                        
+                        $nom_arxiu_pujat = bin2hex(random_bytes(8)) . '.' . $extensio;
+                        
+                        if (!@move_uploaded_file($arxiu['tmp_name'], $directori_pujades . '/' . $nom_arxiu_pujat)) {
+                            $error = "Error de permisos: No s'ha pogut guardar el fitxer al servidor.";
+                        }
                     }
                 }
             } else {
                 $error = "S'ha produït un error en pujar el fitxer.";
             }
-        }
 
         if (!$error) {
             $reserva_guardada = [
