@@ -40,4 +40,53 @@ function calcularEstatReserva(string $prioritat, string $nom_fitxer): string {
     
     return 'Confirmada automàticament';
 }
+function processarFitxerAdjunt(?array $arxiu): array {
+    $resultat = ['error' => '', 'nom_fitxer' => ''];
+    
+    if (!$arxiu || $arxiu['error'] === UPLOAD_ERR_NO_FILE) {
+        return $resultat;
+    }
+
+    $mida_maxima = 2 * 1024 * 1024;
+    $extensions_permeses = ['jpg', 'jpeg', 'png', 'pdf'];
+    $extensio = strtolower(pathinfo($arxiu['name'], PATHINFO_EXTENSION));
+
+    if ($arxiu['size'] > $mida_maxima) {
+        $resultat['error'] = "El fitxer és massa gran. El límit és 2MB.";
+        return $resultat;
+    }
+
+    if (!in_array($extensio, $extensions_permeses, true)) {
+        $resultat['error'] = "Format no permés. Només s'accepten imatges (JPG, PNG) o documents PDF.";
+        return $resultat;
+    }
+
+    if ($arxiu['error'] === UPLOAD_ERR_OK) {
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        $mime_real = finfo_file($finfo, $arxiu['tmp_name']);
+        $mimes_permesos = ['image/jpeg', 'image/png', 'application/pdf'];
+        
+        if (!in_array($mime_real, $mimes_permesos, true)) {
+            $resultat['error'] = "El contingut del fitxer no es correspon amb un format vàlid.";
+            return $resultat;
+        }
+        
+        $directori_pujades = BASE_PATH . '/uploads';
+        if (!is_dir($directori_pujades) && !@mkdir($directori_pujades, 0777, true)) {
+            $resultat['error'] = "Error de permisos al servidor.";
+            return $resultat;
+        }
+        
+        $nom_arxiu_pujat = bin2hex(random_bytes(8)) . '.' . $extensio;
+        if (!@move_uploaded_file($arxiu['tmp_name'], $directori_pujades . '/' . $nom_arxiu_pujat)) {
+            $resultat['error'] = "Error de permisos: No s'ha pogut guardar el fitxer.";
+        } else {
+            $resultat['nom_fitxer'] = $nom_arxiu_pujat;
+        }
+    } else {
+        $resultat['error'] = "S'ha produït un error en pujar el fitxer.";
+    }
+
+    return $resultat;
+}
 ?>
