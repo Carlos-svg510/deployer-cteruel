@@ -1,60 +1,50 @@
 <?php
-date_default_timezone_set('Europe/Madrid');
-require_once __DIR__ . '/regles.php';
+
+require_once __DIR__ . '/bootstrap.php';
 
 $error = '';
 $reserva_guardada = null;
 
-$nom_ciclista = $_POST['nom'] ?? '';
-$tipus_servei = $_POST['servei'] ?? '';
+
+if (isset($_POST['netejar_esborrany'])) {
+    unset($_SESSION['esborrany_reserva']);
+    header("Location: reserva.php");
+    exit;
+}
+
+
+$user_agent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+$dispositiu = (strpos(strtolower($user_agent), 'mobi') !== false) ? 'Mòbil' : 'Escriptori';
+
+
+$nom_ciclista = $_POST['nom'] ?? $_SESSION['esborrany_reserva']['nom'] ?? '';
+$tipus_servei = $_POST['servei'] ?? $_SESSION['esborrany_reserva']['servei'] ?? '';
 $accepta_condicions = $_POST['condicions'] ?? null;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['netejar_esborrany'])) {
+    
+  
+    $_SESSION['esborrany_reserva'] = [
+        'nom' => $nom_ciclista,
+        'servei' => $tipus_servei
+    ];
+
     $serveis_permesos = ['estudi_complet', 'ajust_cales', 'fisioterapia'];
-    $arxiu = $_FILES['justificant'] ?? null;
-    $nom_arxiu_pujat = '';
 
     if (empty(trim($nom_ciclista))) {
         $error = "El nom no pot estar buit.";
     } elseif (!in_array($tipus_servei, $serveis_permesos, true)) {
         $error = "El servei seleccionat no és vàlid.";
     } elseif ($accepta_condicions !== 'acceptat') {
-        $error = "Has d'acceptar les condicions del centre per sol·licitar la reserva.";
+        $error = "Has d'acceptar les condicions del centre.";
     } else {
-        if ($arxiu && $arxiu['error'] !== UPLOAD_ERR_NO_FILE) {
-            $mida_maxima = 2 * 1024 * 1024;
-            $extensions_permeses = ['jpg', 'jpeg', 'png', 'pdf'];
-            $extensio = strtolower(pathinfo($arxiu['name'], PATHINFO_EXTENSION));
-
-            if ($arxiu['size'] > $mida_maxima) {
-                $error = "El fitxer és massa gran. El límit és 2MB.";
-            } elseif (!in_array($extensio, $extensions_permeses, true)) {
-                $error = "Format no permés. Només s'accepten imatges (JPG, PNG) o documents PDF.";
-            } elseif ($arxiu['error'] === UPLOAD_ERR_OK) {
-                $finfo = finfo_open(FILEINFO_MIME_TYPE);
-                $mime_real = finfo_file($finfo, $arxiu['tmp_name']);
-                
-                $mimes_permesos = ['image/jpeg', 'image/png', 'application/pdf'];
-                
-                if (!in_array($mime_real, $mimes_permesos, true)) {
-                    $error = "El contingut del fitxer no es correspon amb una imatge o PDF vàlid.";
-                } else {
-                    $directori_pujades = __DIR__ . '/uploads';
-                    if (!is_dir($directori_pujades) && !@mkdir($directori_pujades, 0777, true)) {
-                        $error = "Error de permisos: El servidor no pot crear la carpeta d'arxius.";
-                    } else {
-                        $nom_arxiu_pujat = bin2hex(random_bytes(8)) . '.' . $extensio;
-                        if (!@move_uploaded_file($arxiu['tmp_name'], $directori_pujades . '/' . $nom_arxiu_pujat)) {
-                            $error = "Error de permisos: No s'ha pogut guardar el fitxer.";
-                        }
-                    }
-                }
-            } else {
-                $error = "S'ha produït un error en pujar el fitxer.";
-            }
-        }
-
-        if (!$error) {
+       
+        $resultat_fitxer = processarFitxerAdjunt($_FILES['justificant'] ?? null);
+        
+        if (!empty($resultat_fitxer['error'])) {
+            $error = $resultat_fitxer['error'];
+        } else {
+            $nom_arxiu_pujat = $resultat_fitxer['nom_fitxer'];
             $info_servei = obtenirInfoServei($tipus_servei);
             $estat_calculat = calcularEstatReserva($info_servei['prioritat'], $nom_arxiu_pujat);
 
@@ -67,6 +57,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'fitxer_adjunt' => $nom_arxiu_pujat ?: 'Sense adjunt',
                 'data_registre' => date('d/m/Y H:i:s')
             ];
+
+            unset($_SESSION['esborrany_reserva']);
+
+
+            setcookie('preferencia_servei', $info_servei['nom_format'], time() + (86400 * 30), '/');
         }
     }
 }
@@ -83,15 +78,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h1>Centre de Biomecànica Ciclista</h1>
         <nav>
             <a href="index.php">Inici</a>
-            <a href="serveis.php">🛠️ Els nostres serveis</a>
+            <a href="serveis.php">Els nostres serveis</a>
             <a href="reserva.php" class="actiu">Reservar</a>
         </nav>
     </header>
     <main>
         <div class="capcalera-form">
             <h2>Sol·licitud de servei</h2>
-            <p>Ompli les dades per iniciar el procés de reserva.</p>
+            <p>Processant petició des d'un dispositiu de tipus: <strong><?= $dispositiu ?></strong></p>
         </div>
+
+
+        <?php if (isset($_SESSION['esborrany_reserva']) && !$reserva_guardada && !$error): ?>
+            <div class="alerta" style="background-color: rgba(16, 185, 129, 0.1); border-left: 5px solid var(--accent); padding: 15px; margin-bottom: 20px; border-radius: 8px;">
+                <span style="color: var(--accent);">📝 Hem recuperat el teu esborrany de sessió anterior.</span>
+                <form method="POST" style="display:inline; margin-left: 10px;">
+                    <button type="submit" name="netejar_esborrany" style="background:none; border:none; color:var(--text-main); font-weight:bold; cursor:pointer; text-decoration:underline;">Netejar formulari</button>
+                </form>
+            </div>
+        <?php endif; ?>
 
         <?php if ($error): ?>
             <div class="alerta-error">
@@ -103,26 +108,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="resum-reserva">
                 <h3>✅ Ticket de Reserva</h3>
                 <div class="ticket-detalls">
-                    <p><strong>Nom de l'esportista:</strong> <?= htmlspecialchars($reserva_guardada['nom'], ENT_QUOTES, 'UTF-8') ?></p>
-                    <p><strong>Servei Sol·licitat:</strong> <?= htmlspecialchars($reserva_guardada['servei_detall'], ENT_QUOTES, 'UTF-8') ?></p>
-                    <p><strong>Durada estimada:</strong> <?= htmlspecialchars($reserva_guardada['durada'], ENT_QUOTES, 'UTF-8') ?></p>
-                    <p><strong>Estat de la reserva:</strong> <span class="badge"><?= htmlspecialchars($reserva_guardada['estat'], ENT_QUOTES, 'UTF-8') ?></span></p>
-                    <p><strong>Important:</strong> <?= htmlspecialchars($reserva_guardada['recomanacions'], ENT_QUOTES, 'UTF-8') ?></p>
-                    <hr>
-                    <p class="ticket-meta">Sol·licitat el <?= $reserva_guardada['data_registre'] ?> | Fitxer: <?= htmlspecialchars($reserva_guardada['fitxer_adjunt'], ENT_QUOTES, 'UTF-8') ?></p>
+                    <p><strong>Nom:</strong> <?= htmlspecialchars($reserva_guardada['nom'], ENT_QUOTES, 'UTF-8') ?></p>
+                    <p><strong>Servei:</strong> <?= htmlspecialchars($reserva_guardada['servei_detall'], ENT_QUOTES, 'UTF-8') ?></p>
+                    <p><strong>Estat:</strong> <span class="badge"><?= htmlspecialchars($reserva_guardada['estat'], ENT_QUOTES, 'UTF-8') ?></span></p>
+                    <hr style="border: 0; border-top: 1px dashed #334155; margin: 15px 0;">
+                    <p class="ticket-meta">Registrat el <?= $reserva_guardada['data_registre'] ?></p>
                 </div>
-                <a href="reserva.php" class="btn-secundari">Fer una altra reserva</a>
+                <a href="reserva.php" class="btn-secundari">Nova reserva</a>
             </div>
         <?php else: ?>
             <form action="reserva.php" method="POST" enctype="multipart/form-data" class="form-modern">
                 <div class="form-grup">
                     <input type="text" id="nom" name="nom" placeholder=" " value="<?= htmlspecialchars($nom_ciclista, ENT_QUOTES, 'UTF-8') ?>">
-                    <label for="nom" class="flotant">👤 Nom i cognoms de l'esportista</label>
+                    <label for="nom" class="flotant">👤 Nom i cognoms</label>
                 </div>
                 
                 <div class="form-grup">
                     <select id="servei" name="servei">
-                        <option value="">-- Selecciona una opció --</option>
+                        <option value="">-- Selecciona un servei --</option>
                         <option value="estudi_complet" <?= $tipus_servei === 'estudi_complet' ? 'selected' : '' ?>>Estudi Biomecànic Complet</option>
                         <option value="ajust_cales" <?= $tipus_servei === 'ajust_cales' ? 'selected' : '' ?>>Ajust de cales ràpid</option>
                         <option value="fisioterapia" <?= $tipus_servei === 'fisioterapia' ? 'selected' : '' ?>>Sessió de Fisioteràpia</option>
@@ -130,15 +133,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <div class="form-grup pujada-fitxer">
-                    <label for="justificant">📎 Adjuntar informe mèdic o foto (Opcional)</label>
+                    <label for="justificant">📎 Adjuntar informe (Opcional)</label>
                     <input type="file" id="justificant" name="justificant" accept=".jpg,.jpeg,.png,.pdf">
-                    <span class="ajuda-text">Formats admesos: JPG, PNG, PDF (Màx 2MB)</span>
                 </div>
                 
                 <div class="check-grup">
                     <label class="checkbox-container">
                         <input type="checkbox" id="condicions" name="condicions" value="acceptat" <?= $accepta_condicions === 'acceptat' ? 'checked' : '' ?>>
-                        He llegit i accepte les condicions de cancel·lació.
+                        Accepte les condicions de cancel·lació.
                     </label>
                 </div>
                 
@@ -147,4 +149,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
     </main>
 </body>
-</html
+</html>
