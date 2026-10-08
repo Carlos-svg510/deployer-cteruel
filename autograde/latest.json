@@ -1,105 +1,93 @@
 {
-  "challenge_id": "r2-s02-processament-reintent-conservacio-dades",
+  "challenge_id": "r2-s03-logica-flux-regles-projecte",
   "student": "batoi-dwes-2026/microreptes-a-carlos-svg510",
-  "commit": "467325964423bb43cc50baf7471373a2e20258dc",
-  "final_score_over_10": 8.4,
-  "raw_score_over_10": 8.4,
+  "commit": "ac32a48c0cf1496a23b73e2737d9e6170db9181f",
+  "final_score_over_10": 8.8,
+  "raw_score_over_10": 8.8,
   "applied_cap": null,
   "applied_hard_rules": [],
   "provisional": true,
   "dimension_scores": [
     {
       "id": "functional_resolution",
-      "score": 4.5,
+      "score": 4.6,
       "max_score": 5,
-      "reason": "Verificat en src/reserva.php i evidence/r2m2/verificacio.txt: la mateixa reserva rep dades per POST, mostra error de servidor, conserva nom, servei i checkbox, permet reenviar i mostra un resum correcte."
+      "reason": "Verificat en src/reserva.php i src/regles.php: el formulari anterior arriba per POST, es valida, s'importa la llibreria amb require_once, es consulta la taula de serveis i calcularEstatReserva produeix estats diferents segons dades reals."
     },
     {
       "id": "verification",
-      "score": 0.8,
+      "score": 0.75,
       "max_score": 1,
-      "reason": "README.md i evidence/r2m2/verificacio.txt descriuen casos d'error de fitxer, conservació de dades i confirmació; la prova és manual i les captures no han sigut inspeccionades directament."
+      "reason": "README.md i evidence/r2m3/verificacio.txt documenten dos casos reproduïbles amb resultats diferents i el flux conserva la validació i el reintent; les captures citades estan presents però no inspeccionades en el payload."
     },
     {
       "id": "traceability",
-      "score": 0.45,
+      "score": 0.4,
       "max_score": 0.5,
-      "reason": "La seqüència inclou commits de funcionalitat, documentació/evidències i correcció de permisos, amb missatges relacionats amb R2M2 i fitxers localitzables."
+      "reason": "Els commits 27470af8 i ac32a48c són candidats R2M3 i cobreixen la llibreria, la integració, la documentació i la verificació, encara que la seqüència és curta i concentra els canvis en 44 minuts."
     },
     {
       "id": "documentation",
       "score": 0.9,
       "max_score": 1,
-      "reason": "README.md identifica R2M2, explica l'execució, els casos d'error, el reintent, la confirmació i enllaça src/reserva.php i evidence/r2m2/verificacio.txt."
+      "reason": "README.md identifica R2M3, explica la regla, els fitxers implicats, l'import, les dades utilitzades i els dos casos; evidence/r2m3/verificacio.txt amplia els passos i resultats esperats."
     },
     {
       "id": "ai_usage",
-      "score": 0.5,
+      "score": 0.45,
       "max_score": 0.5,
-      "reason": "docs/ai-log.md registra consultes d'IA relacionades amb la sintaxi de repoblació i la pujada de fitxers, així com decisions pròpies i comprovacions."
+      "reason": "docs/ai-log.md registra consultes relacionades amb R2M3, decisions acceptades o descartades i comprovacions pròpies; no es veu delegació del backend en el registre aportat."
     },
     {
       "id": "code_quality",
-      "score": 0.8,
-      "max_score": 1,
-      "reason": "src/reserva.php diferencia dades rebudes, validació, error i resum, usa htmlspecialchars per a la sortida i prepara value, selected i checked; manté, però, presentació i processament en el mateix fitxer."
-    },
-    {
-      "id": "file_handling",
-      "score": 0.45,
-      "max_score": 1,
-      "reason": "Hi ha intent funcional connectat al formulari amb $_FILES, límit de 2MB, extensió permesa, comprovació d'error i move_uploaded_file, documentat amb casos acceptat i rebutjat; el nom generat continua incorporant basename del client i és predictible amb time(), i no es verifica MIME."
+      "score": 1.7,
+      "max_score": 2,
+      "reason": "src/regles.php separa funcions amb responsabilitats recognoscibles i usa una taula associativa del domini; src/reserva.php l'integra amb dades POST reals i mostra el resultat al resum. La responsabilitat de validació, pujada i processament continua concentrada en un fitxer llarg."
     }
   ],
   "ra_scores": [
     {
-      "ra_id": "RA2",
-      "score": 8.4,
+      "ra_id": "RA3",
+      "score": 8.8,
       "assessed_ca": [
-        "RA2.a",
-        "RA2.b",
-        "RA2.c",
-        "RA2.d",
-        "RA2.e",
-        "RA2.f",
-        "RA2.g",
-        "RA2.h"
+        "RA3.a",
+        "RA3.b",
+        "RA3.c",
+        "RA3.d"
       ],
-      "reason": "El nucli de RA2 està ben cobert en src/reserva.php: recepció i validació de dades, tractament de l'error, conservació per al reintent, processament correcte, confirmació i intent bàsic de pujada de fitxer."
+      "reason": "El codi mostra una implementació funcional de la lògica de servidor, una estructura de dades útil, una llibreria pròpia importada i dos resultats del domini documentats. La verificació visual no es pot confirmar directament perquè les captures citades no formen part dels fitxers inspeccionats."
     }
   ],
   "strengths": [
-    "Manté la continuïtat amb el formulari de reserva de R2M1 mitjançant src/reserva.php i l'enllaç des de src/index.php.",
-    "Conserva dades reals de $_POST en el reintent, incloent el text, el select i el checkbox, en lloc d'usar literals fixos.",
-    "Inclou documentació i evidències específiques de R2M2, amb commits diferenciats d'implementació, verificació i documentació."
+    "La regla és coherent amb el domini del centre de biomecànica i usa el servei i l'adjunt reals del formulari.",
+    "src/regles.php està separat, s'importa amb require_once i les funcions obtenirInfoServei i calcularEstatReserva s'utilitzen realment.",
+    "La resposta del servidor mostra estats diferents: pendent de revisió o confirmada automàticament.",
+    "README.md i evidence/r2m3/verificacio.txt permeten repetir dos casos concrets.",
+    "La traçabilitat inclou un commit específic per a la llibreria i un altre per a la integració i el tancament."
   ],
   "weaknesses": [
-    "La pujada només valida l'extensió i no el MIME, i el nom time().'_'.basename($arxiu['name']) és predictible i depén del nom del client.",
-    "La prova aportada és manual i el test_files del payload està buit; no hi ha una prova executable automatitzada.",
-    "El codi barreja processament PHP, HTML i CSS inline dins de src/reserva.php, cosa que dificulta mantenir responsabilitats curtes."
+    "Les captures cas-pendent.png i cas-confirmat.png són citades en evidence/r2m3/verificacio.txt però estan presents però no inspeccionades en el payload; cal confirmar-les en revisió docent.",
+    "La traça activa té dos commits candidats, no una seqüència completa d'inici, progrés i prova separada.",
+    "La verificació aportada és manual i textual; no hi ha cap test executable inclòs."
   ],
   "programming_practices": [
     {
-      "priority": "alta",
-      "source": "src/reserva.php: `$nom_arxiu_pujat = time() . '_' . basename($arxiu['name']);`",
-      "observation": "El nom de guardat és predictible i conserva part del nom proporcionat pel client.",
-      "recommendation": "Genera un identificador aleatori amb una extensió derivada d'una validació del servidor i guarda'l sense reutilitzar el nom original."
-    },
-    {
       "priority": "mitjana",
-      "source": "src/reserva.php: bloc d'upload amb `pathinfo($arxiu['name'], PATHINFO_EXTENSION)` i `in_array($extensio, $extensions_permeses, true)`",
-      "observation": "La validació del fitxer es basa només en l'extensió declarada pel nom, sense comprovar el MIME real.",
-      "recommendation": "Afig una comprovació MIME assumible, per exemple amb `finfo_file`, mantenint també el límit de mida i el tractament explícit de l'error de pujada."
+      "source": "src/reserva.php, bloc de processament POST i pujada de fitxers",
+      "observation": "El mateix fitxer concentra lectura de POST, validació, processament de pujades, guardat de dades i preparació de la resposta.",
+      "recommendation": "Extraure en una funció pròpia la validació/procés de l'adjunt o el processament de la reserva, mantenint en reserva.php només la coordinació del flux."
     },
     {
       "priority": "baixa",
-      "source": "src/reserva.php: bloc `<style>` i plantilla HTML en el mateix fitxer que el processament POST",
-      "observation": "La lògica de servidor, la presentació i els estils estan concentrats en un únic fitxer extens.",
-      "recommendation": "En una iteració posterior, mou els estils a src/style.css i deixa en reserva.php només la preparació de dades i la plantilla mínima del formulari."
+      "source": "README.md, secció \"Decisions tècniques i traçabilitat\"",
+      "observation": "La documentació explica la integració però no enllaça un fitxer específic docs/r2m3.md ni aporta una comprovació executable dels casos.",
+      "recommendation": "Afegir, si es manté aquesta estructura, un registre r2m3 amb passos exactes o un test manual executable que confirme els dos estats."
     }
   ],
-  "blocking_flags": [],
-  "teacher_review_required": false,
-  "confidence": 0.84,
-  "short_feedback_md": "**Resultat provisional: 8,4/10.** El flux R2M2 està implementat i documentat: l'error es genera al servidor, les dades es conserven, es pot reenviar el formulari corregit i es mostra una confirmació. La pujada de fitxers cobreix el mínim funcional i té proves manuals, però baixa la puntuació perquè el nom creat amb `time()` és predictible, es conserva `basename()` del client i no es comprova el MIME real. Com a millora formativa prioritària, reforça el nom i la validació del fitxer."
+  "blocking_flags": [
+    "Les evidències visuals citades en evidence/r2m3/verificacio.txt no han estat inspeccionades; cal revisió docent del resultat observable."
+  ],
+  "teacher_review_required": true,
+  "confidence": 0.86,
+  "short_feedback_md": "**Valoració provisional: 8,8/10.** El nucli de R2M3 està ben resolt: hi ha una regla de domini basada en dades reals, una taula associativa útil, funcions en `src/regles.php`, importació amb `require_once` i dos resultats visibles documentats. La nota queda lleugerament limitada perquè les captures citades no s'han pogut inspeccionar i perquè la traçabilitat activa només mostra dos commits candidats. Cal confirmació docent del funcionament visual."
 }
