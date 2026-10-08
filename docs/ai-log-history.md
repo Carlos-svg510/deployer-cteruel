@@ -1,0 +1,81 @@
+# Registre d’ús d’IA
+
+Consulta la [guia d’ús i emplenament](guia-ia.md).
+
+Conserva les entrades anteriors i registra només les consultes rellevants. Fes
+una entrada breu per cada objectiu, encara que la conversa haja necessitat
+diverses preguntes. Conserva cada pregunta de l’alumne literalment i en el
+mateix ordre, sense corregir-la, resumir-la ni parafrasejar-la. Resumeix només
+l’ajuda rebuda i la resta de camps. No copies respostes completes ni fragments
+grans de codi.
+
+Si no has usat IA en un microrepte que demana el registre, escriu «No he
+utilitzat IA en R?M?» i indica les fonts consultades, si n’hi ha.
+
+## R?M?
+
+## El meu registre
+
+### Consulta — R1M1 — Diferència Client/Servidor
+* **Data i ferramenta:** 10/09/2026, ChatGPT.
+* **Dubte o objectiu:** Entendre exactament la frontera entre el que fa el client i el servidor abans d'omplir la fitxa.
+* **Teoria o apunts consultats:** Apunts de R1M1 sobre Model d'execució.
+* **Intent propi abans de preguntar:** Sabia que HTML anava al navegador i PHP al servidor, però no tenia clar on es feien les validacions de seguretat.
+* **Pregunta principal literal:** "En una aplicación web de reserves, ¿la validacio de si una hora está lliure es fa en el client en JavaScript o en el servidor en PHP?"
+* **Ajuda rebuda:** La IA em va explicar que la validació visual es pot fer al client (per a experiència d'usuari), però la validació real i segura s'ha de fer obligatòriament al servidor (Backend/PHP) consultant la base de dades per evitar hackejos o dobles reserves.
+* **Què he acceptat i què he descartat:** He acceptat l'explicació teòrica perquè quadra amb els apunts. No he generat codi.
+* **Què he decidit i implementat jo:** He redactat la fitxa d'exploració amb les meues paraules aplicant este concepte al meu sistema de reserves de biomecànica.
+* **Com ho he comprovat:** Contrastant la resposta amb la secció "La frontera és important" de la teoria del curs.
+* **Què puc explicar o modificar sense IA:** Puc explicar perfectament per què mai hem de fiar-nos només de la validació del navegador.
+* **Dubtes pendents:** Cap sobre este concepte teòric.
+
+### Consulta — R2M1 — Validació en Servidor
+* **Data i ferramenta:** 24/09/2026, Gemini.
+* **Dubte o objectiu:** Com llegir un checkbox de forma defensiva si l'usuari no el marca i com assegurar que l'opció del `select` no és manipulada.
+* **Teoria o apunts consultats:** Apunts de R2M1 sobre recepció defensiva de dades i validació en servidor.
+* **Intent propi abans de preguntar:** Sabia que les dades viatgen per `$_POST`, però en enviar el formulari sense marcar el checkbox em saltava un avís de clau no definida en PHP, i volia blindar el desplegable per evitar atacs manipulant l'HTML.
+* **Pregunta principal literal:** "Com puc llegir un checkbox en PHP sense que done error si no està marcat i com valide que una opció d'un select no ha sigut canviada des del navegador per a una reserva de biomecànica?"
+* **Ajuda rebuda:** Gemini m'ha explicat l'ús de l'operador `??` (Null coalescing) per a assignar un valor per defecte si el camp no viatja, i la funció `in_array()` per verificar que l'opció triada pertany estrictament a la llista de valors permesos del servidor.
+* **Què he acceptat i què he descartat:** He acceptat els mètodes de validació defensiva (`??` i `in_array`). He descartat implementar un array acumulant tots els errors simultanis, ja que la rúbrica de R2M1 demana només una validació bàsica simple amb error visible.
+* **Què he decidit i implementat jo:** He dissenyat el formulari HTML complet, he adaptat les regles i els missatges d'error al meu domini (centre de ciclisme), i he fet la integració visual de la resposta d'èxit o error.
+* **Com ho he comprovat:** He enviat el formulari buit, he desmarcat el checkbox, i he canviat el valor del select a "prova_falsa" usant l'inspector del navegador. En tots els casos el servidor ha bloquejat l'enviament mostrant l'error correcte.
+* **Què puc explicar o modificar sense IA:** Puc justificar per què un *checkbox* no marcat no viatja en `$_POST` i la importància vital de no fiar-se mai dels valors `value` que envia l'HTML del client.
+* **Dubtes pendents:** Cap per ara.
+
+### Consulta — R2M2 — Reintent i Pujada de Fitxers
+* **Data i ferramenta:** 28/09/2026, Gemini.
+* **Dubte o objectiu:** Com mantindre les dades al formulari si hi ha un error de validació i com validar l'extensió d'un fitxer adjunt de forma segura.
+* **Teoria o apunts consultats:** Apunts de R2M2 sobre reintent, value, selected i checked, i teoria de `$_FILES`.
+* **Intent propi abans de preguntar:** Intentava tornar a imprimir el `$_POST` directament a l'HTML, però vaig adonar-me que necessitava el `htmlspecialchars` i l'operador ternari per als desplegables.
+* **Pregunta principal literal:** "Com faig per conservar les dades del formulari si l'usuari s'equivoca, i com afegisc la pujada d'una foto de la bicicleta validant que siga format imatge i ocupe poc?"
+* **Ajuda rebuda:** Gemini m'ha explicat l'ús d'operadors ternaris (`$var === 'opcio' ? 'selected' : ''`) dins l'HTML per repoblar. M'ha recordat l'atribut `enctype="multipart/form-data"` i les funcions `pathinfo()` i `move_uploaded_file()`.
+* **Què he acceptat i què he descartat:** He acceptat la lògica de comprovació d'extensions i mides al servidor. He decidit dissenyar personalment el requadre de confirmació final ("ticket") amb les meues pròpies variables.
+* **Com ho he comprovat:** He forçat un error pujant un document pesat per veure com el camp "Nom" es mantenia escrit. Després he enviat un cas vàlid per comprovar que apareixia el resum d'èxit.
+* **Què puc explicar o modificar sense IA:** Puc justificar per què s'usa `checked` i no `value` en una casella de selecció, i on es guarden temporalment els fitxers abans de moure'ls amb PHP.
+* **Dubtes pendents:** Cap per ara.
+
+### Consulta — R2M3 — Taules de Decisions i Lògica Separada
+* **Data i ferramenta:** 01/10/2026, Gemini.
+* **Dubte o objectiu:** Com dissenyar una taula de decisions amb arrays per no tindre un bloc llarguíssim d'IFs dins del formulari.
+* **Teoria o apunts consultats:** Apunts de R2M3 sobre funcions i fitxers separats amb `require_once`.
+* **Intent propi abans de preguntar:** Tenia la intenció d'afegir condicions directament dins de `reserva.php` i assignar manualment strings per a durada i consells.
+* **Pregunta principal literal:** "Com puc organitzar els temps i les recomanacions de cada servei en un array en un altre fitxer PHP que no siga el HTML de reserva?"
+* **Ajuda rebuda:** Gemini m'ha mostrat l'ús d'un array associatiu multidimensional (taula de decisions) exportat a través d'una funció externa.
+* **Què he acceptat i què he descartat:** He acceptat separar-ho a `src/regles.php`. He adaptat exclusivament les dades i normes del meu projecte ciclista (temps i estats de prioritat).
+* **Com ho he comprovat:** Importat amb `require_once` a `reserva.php`, cridant la funció en el moment de generar el resum d'èxit. Les captures del canvi d'estat estan documentades.
+* **Què puc explicar o modificar sense IA:** Tinc clar com modificar la taula de decisions afegint nous serveis al diccionari de `regles.php` sense haver de tocar gens de codi HTML o de validació d'errors.
+# Registre d’ús d’IA
+
+Consulta la [guia d’ús i emplenament](guia-ia.md). 
+L'historial de consultes anteriors s'ha mogut a `docs/ai-log-history.md` per millorar la lectura i no saturar l'avaluador.
+
+### Consulta — R2M4 — Sessions, Cookies i $_SERVER
+* **Data i ferramenta:** 08/10/2026, Gemini.
+* **Dubte o objectiu:** Com aplicar l'estat temporal al projecte i no confondre sessions amb cookies.
+* **Teoria o apunts consultats:** Teoria de R2 sobre HTTP Stateless, `$_SESSION`, `setcookie()` i `$_SERVER`.
+* **Intent propi abans de preguntar:** Coneixia `session_start()` però no sabia on guardar exactament el "bootstrap" per tenir rutes absolutes que no es trencaren.
+* **Pregunta principal literal:** "Com separe la validació d'arxius en un altre fitxer, com faig un bootstrap de la sessió i com marque l'últim servei visitat amb una cookie?"
+* **Ajuda rebuda:** S'ha estructurat un `bootstrap.php` global per la sessió i la constant `BASE_PATH`. He après a diferenciar la recuperació d'estat a `reserva.php` (amb botó d'invalidació) respecte a l'assignació de galetes no sensibles a `index.php`.
+* **Què he acceptat i què he descartat:** He acceptat la detecció del dispositiu via `HTTP_USER_AGENT` mostrant-ho per pantalla, però no ho utilitze per a control de seguretat.
+* **Com ho he comprovat:** Recarregant la pàgina a la meitat d'una reserva he comprovat l'aparició de l'avís "Hem recuperat l'esborrany". Després d'enviar-ho, la pàgina d'inici em suggeria la meua elecció guardada a la galeta.
+* **Dubtes pendents:** Cap per ara.

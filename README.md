@@ -1,4 +1,4 @@
-# Centre de Biomecànica Ciclista — R2M3
+# Centre de Biomecànica Ciclista — R2M4
 
 El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a ciclistes.
 
@@ -6,10 +6,10 @@ El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a
 
 | Camp | Valor |
 |---|---|
-| Microrepte | R2M3 — Lògica del flux i regles del projecte |
-| Què he fet | He creat una llibreria pròpia (`src/regles.php`) cridada amb `require_once`. Utilitza una taula de decisions basada en arrays per assignar durada, consells i calcular un estat (Pendent/Confirmat) depenent de la prioritat del servei i la presència d'arxius adjunts. El disseny s'ha netejat centralitzant el CSS. |
-| Com provar-ho | Arrancar Docker, anar a `http://localhost:8115/reserva.php`. Cursar un Estudi Biomecànic Complet (sense fitxer) per provocar la regla d'estat "Pendent". Cursar una Fisioteràpia per obtenir l'estat "Confirmat". |
-| Evidències i fitxers a revisar | Lògica a `src/regles.php`, integració al formulari a `src/reserva.php`, estils a `src/style.css`, [AI log](docs/ai-log.md), i [Log de proves visuals](evidence/r2m3/verificacio.txt). |
+| Microrepte | R2M4 — Estat, sessió i cookies |
+| Què he fet | He implementat un `bootstrap.php` per iniciar la sessió de forma segura. Ara es guarda un esborrany del formulari en `$_SESSION` per no perdre les dades si es navega a una altra pàgina. S'ha habilitat la invalidació d'eixe esborrany (neteja) i l'ús de `setcookie()` per recordar l'últim servei processat i recomanar-lo a la portada. També es llig `$_SERVER` per detectar el dispositiu. |
+| Com provar-ho | Anar a `http://localhost:8115/reserva.php`. Omplir un camp, anar a una altra pestanya i tornar (avís d'esborrany). Acabar una reserva correctament i anar a "Inici" (recomanació per galeta). |
+| Evidències i fitxers a revisar | Bootstrap a `src/bootstrap.php`, formulari i sessió a `src/reserva.php`, cookies a `src/index.php`, lògica a `src/regles.php`, [AI log actual](docs/ai-log.md), i [Log de proves](evidence/r2m4/verificacio.txt). |
 
 ## Com executar-lo
 
@@ -31,21 +31,22 @@ Obri http://localhost:8115/reserva.php al navegador i realitza les següents com
 
 | Cas de prova | Acció / Entrada | Resultat esperat pel Servidor |
 |---|---|---|
-| **Regla de Prioritat (Estat Pendent)** | Triar "Estudi Biomecànic Complet" (que requerix alta prioritat) i no pujar fitxer. | La lògica a `regles.php` avalua el cas i força l'estat "Pendent de revisió (Manca adjuntar documentació prèvia)". |
-| **Regla Normal (Estat Confirmat)** | Triar "Sessió de Fisioteràpia" o pujar un arxiu amb l'Estudi Complet. | La funció retorna l'estat "Confirmada automàticament" al ticket final. |
+| **Conservació en Sessió** | Escriure el nom a "Reservar", canviar a la pàgina d'"Inici" i tornar a "Reservar" sense enviar el formulari. | Es recuperen les dades escrites mitjançant `$_SESSION` i apareix un cartell verd avisant de l'esborrany. |
+| **Invalidació (Neteja)** | Fer clic al botó "Netejar formulari" de l'avís d'esborrany. | S'executa un `unset()` de la sessió i el formulari torna a estar completament buit. |
+| **Recuperació per Cookie** | Completar una reserva amb èxit i anar a la pàgina d'Inici (`index.php`). | El sistema llig la galeta no sensible i mostra un requadre recomanant repetir l'últim servei reservat. |
 
-Tots els temps estimats i recomanacions s'extrauen de la taula de decisions vinculada al servei. Les evidències estan a la carpeta `evidence/r2m3/`.
+Les evidències d'estos casos i les captures es troben a la carpeta `evidence/r2m4/`.
 
 ## Decisions tècniques i traçabilitat
 
-- **Separació Responsabilitats:** En lloc d'acumular blocs d'`if` en l'arxiu principal, la funció `obtenirInfoServei` actua com un diccionari que mapeja cada ID de servei amb les seues propietats.
-- **Neteja d'Estils:** El CSS *inline* del formulari s'ha migrat a `src/style.css` proporcionant un disseny molt més polit i escalable per a pantalles d'ordinador.
-- **MIME segur:** En els commits previs s'ha arreglat l'avís de `finfo_close` i implementat la comprovació directa de MIME en la pujada d'arxius, amb generació d'ID segur (`bin2hex`).
+- **Ruta Absoluta (Bootstrap):** S'ha definit una constant `BASE_PATH` a `src/bootstrap.php`. Açò centralitza l'inici de sessió i evita errors d'inclusió de rutes si els fitxers es mouen en un futur.
+- **Diferenciació d'Estat:** S'utilitza l'estat temporal segur en servidor (`$_SESSION`) per a dades a mig omplir (esborrany de reserva), i memòria en client (`$_COOKIE`) exclusivament per a preferències no sensibles (recordar quin servei t'agrada).
+- **Extracció de Lògica:** Seguint la recomanació docent, tota la validació de la pujada de fitxers s'ha desplaçat a `processarFitxerAdjunt()` dins de `src/regles.php`, netejant substancialment el controlador principal de `reserva.php`.
 
 ## Registre d'ús d'IA
 
-Registrat a `docs/ai-log.md`. Consulta de teoria sobre taules de decisions amb arrays associatius en PHP i estructures de funcions tipades.
+Registrat a `docs/ai-log.md`. Per tal de no sobrepassar els límits de lectura de l'avaluador automàtic, l'històric de consultes dels microreptes anteriors s'ha mogut a `docs/ai-log-history.md`.
 
 ## Pròxim pas
 
-En R2M4 aplicarem el concepte d'estat a la memòria del servidor (`$_SESSION`) o de client (`cookies`) per mantenir i passar informació d'un costat a l'altre del sistema sense que es perda al recarregar.
+En R2M5 connectarem l'aplicació amb una operació d'autenticació real. Protegirem una operació del domini verificant una identitat mitjançant la comprovació de *hashes* de contrasenyes.

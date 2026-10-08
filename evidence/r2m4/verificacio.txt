@@ -1,0 +1,13 @@
+# Verificació R2M4 - Estat, Sessió i Cookies
+
+## Cas 1: Conservació temporal en Sessió
+- Acció: A `reserva.php`, introduïsc el nom i el servei, però m'equivoque a propòsit (ex: no marque les condicions) i polse enviar. Després, canvie a la pestanya d'Inici i torne a la de Reserves.
+- Resultat observat: El servidor ha guardat l'intent en `$_SESSION`. En tornar a la pàgina, apareix el cartell verd informant "Hem recuperat el teu esborrany" amb el botó "Netejar formulari", i els camps estan preomplits.
+
+## Cas 2: Invalidació i Neteja
+- Acció: Polse el botó "Netejar formulari" de l'avís d'esborrany.
+- Resultat observat: S'executa `unset($_SESSION['esborrany_reserva'])` i la pàgina es recarrega completament neta.
+
+## Cas 3: Recuperació per Cookie
+- Acció: Complete una reserva d'Estudi Biomecànic amb èxit. Vaig a `index.php`.
+- Resultat observat: La pàgina detecta `$_COOKIE['preferencia_servei']` i mostra un requadre animant-me a tornar a reservar el darrer servei.
