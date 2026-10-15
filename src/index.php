@@ -1,6 +1,10 @@
 <?php
 require_once __DIR__ . '/bootstrap.php';
-$servei_recomanat = $_COOKIE['preferencia_servei'] ?? null;
+
+
+$serveis_valids = ['Estudi Biomecànic Complet', 'Ajust de cales ràpid', 'Sessió de Fisioteràpia'];
+$cookie_bruta = $_COOKIE['preferencia_servei'] ?? null;
+$servei_recomanat = in_array($cookie_bruta, $serveis_valids, true) ? $cookie_bruta : null;
 ?>
 <!DOCTYPE html>
 <html lang="ca">
@@ -16,6 +20,13 @@ $servei_recomanat = $_COOKIE['preferencia_servei'] ?? null;
             <a href="index.php" class="actiu">Inici</a>
             <a href="serveis.php">Els nostres serveis</a>
             <a href="reserva.php">Reservar</a>
+            <?php if (isset($_SESSION['user_id'])): ?>
+                <span style="color:var(--accent); margin-left:15px; font-weight:bold;">👋 Hola, <?= htmlspecialchars($_SESSION['user_nom'], ENT_QUOTES, 'UTF-8') ?></span>
+                <a href="logout.php" style="color:#ef4444; border: 1px solid #ef4444;">Eixir</a>
+            <?php else: ?>
+                <a href="login.php" style="margin-left:15px;">Accedir</a>
+                <a href="registre.php">Registre</a>
+            <?php endif; ?>
         </nav>
     </header>
     <main>
