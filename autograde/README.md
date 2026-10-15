@@ -8,6 +8,7 @@
 
 | Data | Microrepte | Nota | Revisió docent | Commit | Resultat | JSON |
 |---|---|---:|---|---|---|---|
+| 2026-10-15 12:20:32.025Z | `r2-s04-estat-sessio-cookies` | 9.25/10 | Sí | `0398c35e92bd` | [Markdown](history/2026-10-15T12-20-32-025Z__r2-s04-estat-sessio-cookies__0398c35e92bd__openai.md) | [JSON](history/2026-10-15T12-20-32-025Z__r2-s04-estat-sessio-cookies__0398c35e92bd__openai.json) |
 | 2026-10-14 13:15:19.255Z | `r2-s02-processament-reintent-conservacio-dades` | 8.1/10 | Sí | `109e9bf75ee2` | [Markdown](history/2026-10-14T13-15-19-255Z__r2-s02-processament-reintent-conservacio-dades__109e9bf75ee2__openai.md) | [JSON](history/2026-10-14T13-15-19-255Z__r2-s02-processament-reintent-conservacio-dades__109e9bf75ee2__openai.json) |
 | 2026-10-08 10:20:25.484Z | `r2-s03-logica-flux-regles-projecte` | 8.8/10 | Sí | `ac32a48c0cf1` | [Markdown](history/2026-10-08T10-20-25-484Z__r2-s03-logica-flux-regles-projecte__ac32a48c0cf1__openai.md) | [JSON](history/2026-10-08T10-20-25-484Z__r2-s03-logica-flux-regles-projecte__ac32a48c0cf1__openai.json) |
 | 2026-09-26 06:29:39.423Z | `r2-s01-entrada-validacio-basica` | 8.4/10 | Sí | `03058d3ba9b4` | [Markdown](history/2026-09-26T06-29-39-423Z__r2-s01-entrada-validacio-basica__03058d3ba9b4__openai.md) | [JSON](history/2026-09-26T06-29-39-423Z__r2-s01-entrada-validacio-basica__03058d3ba9b4__openai.json) |

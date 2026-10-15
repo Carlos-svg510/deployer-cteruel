@@ -3,60 +3,57 @@
 - Repositori: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Alumne: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Grup: `2DAW-A`
-- Autocorrecció: `r2-s02-processament-reintent-conservacio-dades`
-- Commit avaluat: `109e9bf75ee257a04359e2c7ec83a26e8f35f02b`
+- Autocorrecció: `r2-s04-estat-sessio-cookies`
+- Commit avaluat: `0398c35e92bd4bde1f896bdcd706857319ae637d`
 - Motor: `openai`
-- Nota provisional: **8.1/10**
-- Suma de dimensions: **8.1/10**
-- Confiança: **0.78**
+- Nota provisional: **9.25/10**
+- Suma de dimensions: **9.25/10**
+- Confiança: **0.88**
 - Requereix revisió docent: **Sí**
 
 ## Feedback
 
-**Valoració provisional: 8,1/10.** El nucli funcional de R2M2 està ben resolt: hi ha validació en servidor, reintent amb nom i servei conservats, pujada de fitxer amb controls bàsics i confirmació final. La principal incidència d'entrega és que `README.md` encara descriu R2M4. Completa també la prova del reenviament corregit i deixa explícita la conservació del checkbox després d'un error.
+**Resultat provisional: 9,25/10.** El codi implementa el nucli de R2M4: esborrany temporal en sessió, cookie funcional no sensible, lectura prudent de `HTTP_USER_AGENT`, bootstrap amb ruta estable i invalidació. La principal reserva és que la verificació és manual i declarada, sense tests executables ni captures, i el README descriu un pas sense enviament que no concorda amb el codi: la sessió es guarda en el POST. Cal confirmació docent del flux executat.
 
 ## Puntuació per dimensions
 
 | Dimensió | Punts | Comentari |
 |---|---:|---|
-| functional_resolution | 4.5/5 | src/reserva.php rep POST, valida en servidor, conserva nom i servei després d'errors, permet corregir el fitxer i mostra un resum correcte; no queda completament verificat en el fragment si el checkbox es conserva després del reintent. |
-| verification | 0.8/1 | evidence/r2m2/verificacio.txt i les captures mostren errors de mida/format, dades conservades i confirmació; falta documentar explícitament el reenviament corregit pas a pas. |
-| traceability | 0.5/0.5 | La història inclou commits R2M2 diferenciats d'implementació, verificació/documentació i correcció de pujada, amb fitxers localitzables com src/reserva.php i evidence/r2m2/verificacio.txt. |
-| documentation | 0.4/1 | evidence/r2m2/verificacio.txt explica els casos d'error, conservació i èxit, però README.md identifica R2M4 i no enllaça ni descriu el microrepte R2M2 actual. |
-| ai_usage | 0/0.5 | No s'ha aportat un registre d'IA específic de R2M2 en l'evidència activa; docs/ai-log.md només documenta R2M4 i l'històric no acredita el microrepte actiu. |
-| code_quality | 0.9/1 | src/reserva.php diferencia recepció, validació, processament i confirmació, i src/regles.php separa la validació del fitxer; hi ha escapament en errors i dades mostrades, amb la reserva de verificar millor la conservació del checkbox. |
-| file_handling | 1/1 | src/regles.php comprova error, mida màxima, extensió i MIME, genera un nom aleatori i mou el fitxer només després de validar el formulari; evidence/r2m2/verificacio.txt documenta casos rebutjat i acceptat. |
+| functional_resolution | 5/5 | Verificat en codi: src/reserva.php guarda l'esborrany en $_SESSION i el recupera en una petició posterior, invalida amb unset(), llig HTTP_USER_AGENT i crea una cookie funcional; src/bootstrap.php defineix BASE_PATH i fa require_once estable. |
+| verification | 0.75/1 | evidence/r2m4/verificacio.txt descriu recuperació, invalidació i lectura posterior de la cookie, però no hi ha test executable ni captures actives i l'execució real no s'ha pogut comprovar. |
+| traceability | 0.5/0.5 | Hi ha tres commits actius útils i descriptius per a R2M4, amb canvis separats de bootstrap, implementació i documentació/evidència. |
+| documentation | 0.75/1 | README.md i evidence/r2m4/verificacio.txt expliquen la sessió, la cookie, la neteja i el flux client-servidor; tanmateix, el README indica provar la recuperació sense enviar el formulari, mentre que el codi només guarda la sessió en un POST. |
+| ai_usage | 0.5/0.5 | docs/ai-log.md registra la consulta R2M4, l'ajuda acceptada, les decisions descartades i les comprovacions realitzades. |
+| code_quality | 1.75/2 | El codi diferencia l'esborrany de sessió de la preferència en cookie, escapa la cookie en la sortida i centralitza la inclusió en bootstrap.php; queda marge perquè src/reserva.php combina processament i presentació i perquè la cookie llegida a src/index.php no es valida contra una llista de valors esperats. |
 
 ## Puntuació per RA
 
 | RA | Nota | CA | Comentari |
 |---|---:|---|---|
-| RA2 | 8.1/10 | RA2.a, RA2.b, RA2.c, RA2.d, RA2.e, RA2.f, RA2.g, RA2.h | El codi i les evidències actives acrediten recepció, validació de servidor, reintent amb dades conservades, processament, pujada bàsica de fitxer i confirmació. La documentació arrel està desactualitzada respecte de R2M2 i falta un registre d'IA actiu específic. |
+| RA4 | 9.25/10 | RA4.a, RA4.b, RA4.c | El nucli funcional d'estat temporal, sessió, cookie, context de petició, bootstrap i invalidació està verificat per codi i documentació del microrepte actiu, amb una reserva sobre la verificació executable i la discrepància del pas de prova del README. |
 
 ## Punts forts
 
-- El flux continua usant src/reserva.php, connectat amb la navegació del projecte, i no crea un formulari nou desconnectat.
-- Les dades de nom i servei provenen de la petició i es conserven quan falla la pujada.
-- La pujada inclou comprovació de mida, extensió, MIME real i nom aleatori abans de guardar.
-- Les captures i evidence/r2m2/verificacio.txt mostren errors visibles i un resum de confirmació.
+- La sessió conserva un esborrany significatiu i el recupera en una petició posterior mitjançant $_SESSION['esborrany_reserva'].
+- La cookie preferencia_servei és funcional, no sensible, observable en el client i es recupera des de src/index.php.
+- src/bootstrap.php centralitza session_start(), BASE_PATH i require_once BASE_PATH . '/regles.php'.
+- La invalidació modifica el comportament posterior amb unset($_SESSION['esborrany_reserva']) i redirecció.
+- La traçabilitat de R2M4 inclou commits separats, README, evidència i registre d'IA.
 
 ## Millores recomanades
 
-- README.md presenta R2M4 com a microrepte actual i no orienta la correcció de R2M2.
-- No queda acreditat en el codi inspeccionat que el checkbox es reompliga després de tots els reintents amb error.
-- No hi ha un registre d'IA específic de R2M2 en l'evidència activa.
-- La prova escrita no descriu de manera completa el reenviament corregit després de l'error.
+- La prova documentada del README diu que es pot recuperar l'esborrany sense enviar el formulari, però src/reserva.php només el guarda durant una petició POST amb error.
+- No s'ha aportat un test executable ni captura activa; cal confirmar docentment l'execució real del flux i de la invalidació.
+- La presentació HTML i el processament de la petició comparteixen responsabilitat principalment en src/reserva.php.
 
 ## Com millorar les bones pràctiques de programació
 
-- **Prioritat alta — README.md, secció «Microrepte actual»:** El README identifica R2M4 i enllaça evidence/r2m4, mentre que l'entrega activa és R2M2 i el codi/evidència rellevant és src/reserva.php i evidence/r2m2/. Actualitzar el README arrel perquè identifique R2M2, descriga l'error, el reintent i la confirmació, i enllace directament evidence/r2m2/verificacio.txt i els fitxers de codi.
-- **Prioritat mitjana — src/reserva.php, variables $accepta_condicions i $_SESSION['esborrany_reserva']:** La sessió de dades conserva nom i servei, però no inclou el checkbox; el fragment inspeccionat tampoc mostra una assignació explícita de checked basada en la petició. Definir un valor booleà de checkbox a partir de $_POST i usar-lo en l'atribut checked quan es regenere el formulari després d'un error, comprovant-ho amb una prova manual.
-- **Prioritat baixa — src/regles.php, línia de mkdir dins de processarFitxerAdjunt():** El directori de pujades es crea amb permisos 0777, una configuració més oberta del necessari per a l'emmagatzematge del fitxer. Usar permisos mínims assumibles per al directori i documentar la ubicació i els permisos esperats, sense canviar el flux funcional del microrepte.
+- **Prioritat alta — src/reserva.php, bloc de processament POST i HTML de la mateixa pàgina:** El mateix fitxer gestiona lectura de la petició, validació, sessió, cookie i una part extensa de la presentació HTML. Extreure el tractament de POST i les operacions de sessió/cookie a funcions curtes o un mòdul de flux, deixant al fitxer de vista només la preparació de dades i la presentació.
+- **Prioritat mitjana — src/index.php, $servei_recomanat = $_COOKIE['preferencia_servei'] ?? null:** La cookie és controlada pel client i es mostra directament després d'escapar-la, però no es comprova si el valor correspon a un servei conegut. Validar el valor contra una llista o funció compartida de serveis abans de mostrar la recomanació, i ignorar valors desconeguts.
 
 ## Bloquejos detectats
 
-- README.md està desalineat amb el microrepte actiu: presenta R2M4, no R2M2.
-- La conservació del checkbox i el reenviament corregit no estan completament demostrats en la documentació textual.
+- Revisió docent necessària: no s'ha pogut executar el projecte ni verificar directament la recuperació entre peticions i l'efecte posterior de la invalidació.
 
 ---
 
