@@ -1,0 +1,16 @@
+# Verificació R2M5 - Autenticació i Protecció
+
+## Cas 1: Accés Denegat (Sense autenticar)
+- Acció: S'intenta accedir directament a l'operació principal (`reserva.php`) sense tenir la sessió iniciada.
+- Resultat observat: La funció `requereixLogin()` ho detecta, atura el codi amb un codi d'estat 403 i mostra un missatge bloquejant l'accés.
+- Evidència visual: Captura `cas-denegat.png`
+
+## Cas 2: Registre i Hash de Contrasenya
+- Acció: Es crea un compte de prova a `registre.php`.
+- Resultat observat: El sistema crea l'usuari i emmagatzema la contrasenya únicament com a Hash irreversible (fent servir `password_hash`) dins l'estructura `usuaris.json`.
+- Evidència visual: Captura `cas-registre.png`
+
+## Cas 3: Accés Permés i Logout
+- Acció: L'usuari introdueix les credencials, el servidor les valida amb `password_verify` i assigna el `user_id` a la `$_SESSION`.
+- Resultat observat: Es desbloqueja l'accés a `reserva.php` i la navegació canvia per mostrar "Hola, [Nom]". Si es clica a "Eixir", la sessió es destrueix (`session_destroy`) i l'accés torna a quedar bloquejat.
+- Evidència visual: Captura `cas-permes.png`

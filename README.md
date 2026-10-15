@@ -1,4 +1,4 @@
-# Centre de Biomecànica Ciclista — R2M4
+# Centre de Biomecànica Ciclista — R2M5
 
 El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a ciclistes.
 
@@ -6,10 +6,10 @@ El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a
 
 | Camp | Valor |
 |---|---|
-| Microrepte | R2M4 — Estat, sessió i cookies |
-| Què he fet | He implementat un `bootstrap.php` per iniciar la sessió de forma segura. Ara es guarda un esborrany del formulari en `$_SESSION` per no perdre les dades si es navega a una altra pàgina. S'ha habilitat la invalidació d'eixe esborrany (neteja) i l'ús de `setcookie()` per recordar l'últim servei processat i recomanar-lo a la portada. També es llig `$_SERVER` per detectar el dispositiu. |
-| Com provar-ho | Anar a `http://localhost:8115/reserva.php`. Omplir un camp, anar a una altra pestanya i tornar (avís d'esborrany). Acabar una reserva correctament i anar a "Inici" (recomanació per galeta). |
-| Evidències i fitxers a revisar | Bootstrap a `src/bootstrap.php`, formulari i sessió a `src/reserva.php`, cookies a `src/index.php`, lògica a `src/regles.php`, [AI log actual](docs/ai-log.md), i [Log de proves](evidence/r2m4/verificacio.txt). |
+| Microrepte | R2M5 — Autenticació i funcionalitat protegida |
+| Què he fet | He implementat un sistema complet d'autenticació: registre d'usuaris (guardant contrasenyes exclusivament com a hash), login amb verificació d'eixe hash en servidor i logout. S'ha protegit l'operació principal (el formulari de reserves) de manera que el servidor bloqueja l'accés amb un error HTTP 403 si l'usuari no té la sessió iniciada. |
+| Com provar-ho | Intentar entrar directament a `http://localhost:8115/reserva.php` (s'hauria de denegar). Després, crear un compte a `registre.php`, fer login a `login.php` i veure com ara sí es pot entrar a fer la reserva. |
+| Evidències i fitxers a revisar | Nucli d'autenticació a `src/auth.php`, login i registre a `src/login.php` i `src/registre.php`, protecció aplicada a `src/reserva.php`, [AI log actual](docs/ai-log.md), i [Log de proves](evidence/r2m5/verificacio.txt). |
 
 ## Com executar-lo
 
@@ -27,26 +27,26 @@ Per parar els serveis: `docker compose down`
 
 ## Com verificar-lo
 
-Obri http://localhost:8115/reserva.php al navegador i realitza les següents comprovacions:
+Obri el navegador i realitza les següents comprovacions:
 
 | Cas de prova | Acció / Entrada | Resultat esperat pel Servidor |
 |---|---|---|
-| **Conservació en Sessió** | Escriure el nom a "Reservar", canviar a la pàgina d'"Inici" i tornar a "Reservar" sense enviar el formulari. | Es recuperen les dades escrites mitjançant `$_SESSION` i apareix un cartell verd avisant de l'esborrany. |
-| **Invalidació (Neteja)** | Fer clic al botó "Netejar formulari" de l'avís d'esborrany. | S'executa un `unset()` de la sessió i el formulari torna a estar completament buit. |
-| **Recuperació per Cookie** | Completar una reserva amb èxit i anar a la pàgina d'Inici (`index.php`). | El sistema llig la galeta no sensible i mostra un requadre recomanant repetir l'últim servei reservat. |
+| **Accés Denegat (Sense auth)** | Intentar anar directament a l'URL de `reserva.php` sense haver iniciat sessió. | La funció `requereixLogin()` atura l'execució, retorna un codi d'estat 403 i mostra un missatge bloquejant la pantalla. |
+| **Registre i Hash segur** | Anar a la pestanya de Registre i crear un usuari nou (correu, nom i contrasenya). | El sistema crea l'usuari i guarda la contrasenya únicament com a Hash irreversible (`password_hash`) dins l'estructura temporal `usuaris.json`. |
+| **Accés Permés i Logout** | Iniciar sessió a `login.php` amb les credencials correctes i intentar reservar. | El servidor valida el login (`password_verify`), la navegació et saluda i es desbloqueja la ruta `reserva.php`. En polsar "Eixir", la sessió es destrueix i l'accés es bloqueja de nou. |
 
-Les evidències d'estos casos i les captures es troben a la carpeta `evidence/r2m4/`.
+Les evidències d'estos casos i les captures es troben a la carpeta `evidence/r2m5/`.
 
 ## Decisions tècniques i traçabilitat
 
-- **Ruta Absoluta (Bootstrap):** S'ha definit una constant `BASE_PATH` a `src/bootstrap.php`. Açò centralitza l'inici de sessió i evita errors d'inclusió de rutes si els fitxers es mouen en un futur.
-- **Diferenciació d'Estat:** S'utilitza l'estat temporal segur en servidor (`$_SESSION`) per a dades a mig omplir (esborrany de reserva), i memòria en client (`$_COOKIE`) exclusivament per a preferències no sensibles (recordar quin servei t'agrada).
-- **Extracció de Lògica:** Seguint la recomanació docent, tota la validació de la pujada de fitxers s'ha desplaçat a `processarFitxerAdjunt()` dins de `src/regles.php`, netejant substancialment el controlador principal de `reserva.php`.
+- **Autorització Reial (Backend):** La protecció de la reserva s'aplica cridant la funció `requereixLogin()` just a l'inici del controlador `reserva.php`, aturant l'execució d'arrel. Així garantim que la seguretat resideix al servidor i no simplement ocultant un botó en el frontend HTML.
+- **Emmagatzematge Segur:** No es guarden contrasenyes en text pla enlloc. S'ha establert un fitxer `usuaris.json` (com a estructura de dades sol·licitada pel microrepte) on s'emmagatzemen exclusivament els hashes.
+- **Sessió Mínima:** Només es desen en `$_SESSION` l'identificador necessari (`user_id`) i el nom per poder saludar l'usuari, mai dades sensibles globals.
 
 ## Registre d'ús d'IA
 
-Registrat a `docs/ai-log.md`. Per tal de no sobrepassar els límits de lectura de l'avaluador automàtic, l'històric de consultes dels microreptes anteriors s'ha mogut a `docs/ai-log-history.md`.
+Registrat a `docs/ai-log.md`. Per tal de no sobrepassar els límits de lectura de l'avaluador automàtic, l'històric de consultes dels microreptes anteriors es manté arxivat a `docs/ai-log-history.md`.
 
 ## Pròxim pas
 
-En R2M5 connectarem l'aplicació amb una operació d'autenticació real. Protegirem una operació del domini verificant una identitat mitjançant la comprovació de *hashes* de contrasenyes.
+En R2M6 ampliarem l'autenticació creant una mini API perquè clients externs (DWEC) puguen validar les credencials i rebre respostes en format JSON.

@@ -1,15 +1,15 @@
 # Registre d’ús d’IA
 
 Consulta la [guia d’ús i emplenament](guia-ia.md). 
-L'historial de consultes anteriors s'ha mogut a `docs/ai-log-history.md` per millorar la lectura i no saturar l'avaluador.
+L'historial de consultes anteriors s'ha mogut a `docs/ai-log-history.md` per millorar la lectura.
 
-### Consulta — R2M4 — Sessions, Cookies i $_SERVER
-* **Data i ferramenta:** 08/10/2026, Gemini.
-* **Dubte o objectiu:** Com aplicar l'estat temporal al projecte i no confondre sessions amb cookies.
-* **Teoria o apunts consultats:** Teoria de R2 sobre HTTP Stateless, `$_SESSION`, `setcookie()` i `$_SERVER`.
-* **Intent propi abans de preguntar:** Coneixia `session_start()` però no sabia on guardar exactament el "bootstrap" per tenir rutes absolutes que no es trencaren.
-* **Pregunta principal literal:** "Com separe la validació d'arxius en un altre fitxer, com faig un bootstrap de la sessió i com marque l'últim servei visitat amb una cookie?"
-* **Ajuda rebuda:** S'ha estructurat un `bootstrap.php` global per la sessió i la constant `BASE_PATH`. He après a diferenciar la recuperació d'estat a `reserva.php` (amb botó d'invalidació) respecte a l'assignació de galetes no sensibles a `index.php`.
-* **Què he acceptat i què he descartat:** He acceptat la detecció del dispositiu via `HTTP_USER_AGENT` mostrant-ho per pantalla, però no ho utilitze per a control de seguretat.
-* **Com ho he comprovat:** Recarregant la pàgina a la meitat d'una reserva he comprovat l'aparició de l'avís "Hem recuperat l'esborrany". Després d'enviar-ho, la pàgina d'inici em suggeria la meua elecció guardada a la galeta.
+### Consulta — R2M5 — Autenticació i Funcionalitat Protegida
+* **Data i ferramenta:** 15/10/2026, Gemini.
+* **Dubte o objectiu:** Com estructurar un sistema d'usuaris amb fitxers JSON temporals, protegir rutes i encriptar contrasenyes.
+* **Teoria o apunts consultats:** Ús de `password_hash`, `password_verify` i protecció de controladors aturant l'execució amb HTTP 403.
+* **Intent propi abans de preguntar:** Tenia previst només ocultar el botó de "Reservar" a la portada si l'usuari no estava loguejat.
+* **Pregunta principal literal:** "Com puc protegir l'operació real de reserva perquè retorne un error si algú intenta entrar per URL directa sense login, i com guarde contrasenyes de forma segura en un fitxer JSON?"
+* **Ajuda rebuda:** Gemini m'ha mostrat com aplicar `password_hash` en el registre. M'ha explicat la vulnerabilitat d'ocultar només HTML i m'ha ensenyat a protegir directament l'arxiu PHP del servidor bloquejant la pàgina i retornant un 403 amb `requereixLogin()`.
+* **Què he acceptat i què he descartat:** He acceptat la creació de l'arxiu auxiliar `auth.php` i la protecció contundent de la reserva.
+* **Com ho he comprovat:** Intentant entrar a `reserva.php` per URL (rep un 403 contundent). També he obert `usuaris.json` per comprovar visualment que no hi ha contrasenyes planes, només el Hash.
 * **Dubtes pendents:** Cap per ara.
