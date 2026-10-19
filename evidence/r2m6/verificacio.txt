@@ -1,0 +1,32 @@
+# Verificació R2M6 - Mini API d'Autenticació
+
+## Prerequisit
+Hi ha un usuari creat al sistema web: `demo@batoi.com` amb password `123456`.
+
+## Cas 1: Login Incorrecte (API)
+- Ordre executada al terminal:
+  `curl -X POST http://localhost:8115/api/login.php -H "Content-Type: application/json" -d '{"email":"demo@batoi.com", "password":"fals"}'`
+- Resultat observat:
+  `HTTP 401 Unauthorized`
+  `{"error":"Credencials incorrectes"}`
+
+## Cas 2: Login Correcte (API)
+- Ordre executada:
+  `curl -X POST http://localhost:8115/api/login.php -H "Content-Type: application/json" -d '{"email":"demo@batoi.com", "password":"123456"}'`
+- Resultat observat:
+  `HTTP 200 OK`
+  `{"missatge":"Login correcte","token":"d4f5g6h7j8k9l0..."}`
+
+## Cas 3: Accés Denegat a Ruta Protegida (Sense Token)
+- Ordre executada:
+  `curl -X GET http://localhost:8115/api/me.php`
+- Resultat observat:
+  `HTTP 401 Unauthorized`
+  `{"error":"Accés denegat. Falta el token Bearer."}`
+
+## Cas 4: Accés Permés a Ruta Protegida (Amb Token Vàlid)
+- Ordre executada:
+  `curl -X GET http://localhost:8115/api/me.php -H "Authorization: Bearer <TOKEN_REBUT_AL_CAS_2>"`
+- Resultat observat:
+  `HTTP 200 OK`
+  `{"email":"demo@batoi.com","nom":"Usuari Demo","rol":"ciclista"}` (No s'exposa el hash de la contrasenya).

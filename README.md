@@ -1,4 +1,4 @@
-# Centre de Biomecànica Ciclista — R2M5
+# Centre de Biomecànica Ciclista — R2M6
 
 El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a ciclistes.
 
@@ -6,10 +6,10 @@ El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a
 
 | Camp | Valor |
 |---|---|
-| Microrepte | R2M5 — Autenticació i funcionalitat protegida |
-| Què he fet | He implementat un sistema complet d'autenticació: registre d'usuaris (guardant contrasenyes exclusivament com a hash), login amb verificació d'eixe hash en servidor i logout. S'ha protegit l'operació principal (el formulari de reserves) de manera que el servidor bloqueja l'accés amb un error HTTP 403 si l'usuari no té la sessió iniciada. |
-| Com provar-ho | Intentar entrar directament a `http://localhost:8115/reserva.php` (s'hauria de denegar). Després, crear un compte a `registre.php`, fer login a `login.php` i veure com ara sí es pot entrar a fer la reserva. |
-| Evidències i fitxers a revisar | Nucli d'autenticació a `src/auth.php`, login i registre a `src/login.php` i `src/registre.php`, protecció aplicada a `src/reserva.php`, [AI log actual](docs/ai-log.md), i [Log de proves](evidence/r2m5/verificacio.txt). |
+| Microrepte | R2M6 — Mini API d'autenticació per a client |
+| Què he fet | He creat una subcarpeta `/api` amb dos endpoints que parlen exclusivament en JSON per facilitar el pont amb DWEC. `/api/login.php` rep credencials, les valida contra el backend ja existent i retorna un token. `/api/me.php` requereix eixe token per Bearer per retornar les dades del perfil segur. |
+| Com provar-ho | Amb eines externes (CURL/Postman). Fes un POST a `login.php` amb el teu usuari per rebre el token. Després fes un GET a `me.php` passant el token a la capçalera `Authorization`. |
+| Evidències i fitxers a revisar | Nucli API a `src/api/login.php` i `src/api/me.php`, millores d'auth a `src/auth.php`, vista separada a `src/403.php`, [AI log actual](docs/ai-log.md), i [Log de proves curl](evidence/r2m6/verificacio.txt). |
 
 ## Com executar-lo
 
@@ -19,7 +19,7 @@ docker compose up -d
 
 | Servei | Funció | Accés |
 |---|---|---|
-| **web** | Apache executa PHP i servix la web | http://localhost:8115/ |
+| **web** | Apache executa PHP i servix l'API | http://localhost:8115/api/ |
 | **db** | Base de dades MySQL | Interna (xarxa Docker) |
 | **phpmyadmin** | Gestió visual de la BD | http://localhost:8215/ |
 
@@ -27,21 +27,39 @@ Per parar els serveis: `docker compose down`
 
 ## Com verificar-lo
 
-Obri el navegador i realitza les següents comprovacions:
+Executa eines externes (com `curl` des de la terminal) i realitza les següents comprovacions:
 
 | Cas de prova | Acció / Entrada | Resultat esperat pel Servidor |
 |---|---|---|
-| **Accés Denegat (Sense auth)** | Intentar anar directament a l'URL de `reserva.php` sense haver iniciat sessió. | La funció `requereixLogin()` atura l'execució, retorna un codi d'estat 403 i mostra un missatge bloquejant la pantalla. |
-| **Registre i Hash segur** | Anar a la pestanya de Registre i crear un usuari nou (correu, nom i contrasenya). | El sistema crea l'usuari i guarda la contrasenya únicament com a Hash irreversible (`password_hash`) dins l'estructura temporal `usuaris.json`. |
-| **Accés Permés i Logout** | Iniciar sessió a `login.php` amb les credencials correctes i intentar reservar. | El servidor valida el login (`password_verify`), la navegació et saluda i es desbloqueja la ruta `reserva.php`. En polsar "Eixir", la sessió es destrueix i l'accés es bloqueja de nou. |
+| **Login Incorrecte** | POST a `login.php` amb usuari o contrasenya erronis. | Retorna HTTP 401 i un JSON amb l'error `{"error": "Credencials incorrectes"}`. |
+| **Login Correcte** | POST a `login.php` amb les credencials correctes de l'usuari. | Retorna HTTP 200 i el JSON `{"missatge": "...", "token": "..."}`. El token es guarda al servidor. |
+| **Ruta Protegida Denegada** | GET a `me.php` sense enviar token o amb un token fals. | Retorna HTTP 401 i l'error de falta de token Bearer. No mostra dades. |
+| **Ruta Protegida Permesa** | GET a `me.php` afegint la capçalera `Authorization: Bearer <TOKEN>`. | El servidor valida el token i retorna HTTP 200 amb el JSON de l'usuari `{"email": "...", "nom": "...", "rol": "ciclista"}` (sense exposar mai la contrasenya o hash). |
 
-Les evidències d'estos casos i les captures es troben a la carpeta `evidence/r2m5/`.
+Les evidències d'estos casos i les captures del terminal es troben a la carpeta `evidence/r2m6/`.
+
+## Contracte per a DWEC (Documentació de l'API)
+
+**URL Base:** `http://localhost:8115/api`
+**Usuari Demo:** Registrat prèviament per la web (`registre.php`) com a `demo@batoi.com` amb password `123456`.
+
+1. **POST /login.php**
+   - **Body esperat (JSON):** `{"email": "demo@batoi.com", "password": "..."}`
+   - **Resposta 200 OK:** `{"missatge": "Login correcte", "token": "abc123..."}`
+   - **Resposta 401 Unauthorized:** `{"error": "Credencials incorrectes"}`
+
+2. **GET /me.php**
+   - **Headers requerits:** `Authorization: Bearer <token>`
+   - **Resposta 200 OK:** `{"email": "demo@batoi.com", "nom": "Usuari Demo", "rol": "ciclista"}`
+   - **Resposta 401 Unauthorized:** `{"error": "Accés denegat..."}`
+
+**Limitacions conegudes:** El token és una cadena simple del servidor, no un JWT autònom. Encara no s'han definit regles estrictes de CORS per a dominis externs.
 
 ## Decisions tècniques i traçabilitat
 
-- **Autorització Reial (Backend):** La protecció de la reserva s'aplica cridant la funció `requereixLogin()` just a l'inici del controlador `reserva.php`, aturant l'execució d'arrel. Així garantim que la seguretat resideix al servidor i no simplement ocultant un botó en el frontend HTML.
-- **Emmagatzematge Segur:** No es guarden contrasenyes en text pla enlloc. S'ha establert un fitxer `usuaris.json` (com a estructura de dades sol·licitada pel microrepte) on s'emmagatzemen exclusivament els hashes.
-- **Sessió Mínima:** Només es desen en `$_SESSION` l'identificador necessari (`user_id`) i el nom per poder saludar l'usuari, mai dades sensibles globals.
+- **Respostes JSON Estrictes:** Els endpoints estableixen forçosament la capçalera `Content-Type: application/json` i empren `http_response_code()` per dialogar amb els estàndards esperats per un client JavaScript.
+- **Seguretat de Dades:** L'API de perfil (`me.php`) filtra estrictament la informació que retorna, assegurant-se de no exposar sota cap concepte l'atribut `hash` de l'estructura d'usuaris.
+- **Refactorització de Deute Tècnic (R2M5):** S'han resolt els avisos de bones pràctiques del microrepte anterior: ara el registre valida el format de l'email i la longitud de la contrasenya abans de generar el hash, i el missatge 403 s'ha extret a una plantilla independent (`src/403.php`) per netejar la lògica de `auth.php`.
 
 ## Registre d'ús d'IA
 
@@ -49,4 +67,4 @@ Registrat a `docs/ai-log.md`. Per tal de no sobrepassar els límits de lectura d
 
 ## Pròxim pas
 
-En R2M6 ampliarem l'autenticació creant una mini API perquè clients externs (DWEC) puguen validar les credencials i rebre respostes en format JSON.
+En R2M7 aplicarem tècniques de prova, depuració i construirem un checkpoint tècnic sòlid provant tot el flux automatitzat.
