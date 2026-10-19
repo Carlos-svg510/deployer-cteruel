@@ -1,10 +1,13 @@
 <?php
-
 require_once __DIR__ . '/bootstrap.php';
 require_once __DIR__ . '/auth.php';
 
 
-requereixLogin();
+if (!estaAutenticat()) {
+    http_response_code(403);
+    require __DIR__ . '/403.php';
+    exit;
+}
 
 $error = '';
 $reserva_guardada = null;
