@@ -3,57 +3,52 @@
 - Repositori: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Alumne: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Grup: `2DAW-A`
-- Autocorrecció: `r2-s04-estat-sessio-cookies`
-- Commit avaluat: `0398c35e92bd4bde1f896bdcd706857319ae637d`
+- Autocorrecció: `r2-s05-autenticacio-funcionalitat-protegida`
+- Commit avaluat: `18f35952b0b0c48b64651ca9ed86ce205cb84422`
 - Motor: `openai`
-- Nota provisional: **9.25/10**
-- Suma de dimensions: **9.25/10**
-- Confiança: **0.88**
-- Requereix revisió docent: **Sí**
+- Nota provisional: **9.8/10**
+- Suma de dimensions: **9.8/10**
+- Confiança: **0.94**
+- Requereix revisió docent: **No**
 
 ## Feedback
 
-**Resultat provisional: 9,25/10.** El codi implementa el nucli de R2M4: esborrany temporal en sessió, cookie funcional no sensible, lectura prudent de `HTTP_USER_AGENT`, bootstrap amb ruta estable i invalidació. La principal reserva és que la verificació és manual i declarada, sense tests executables ni captures, i el README descriu un pas sense enviament que no concorda amb el codi: la sessió es guarda en el POST. Cal confirmació docent del flux executat.
+**Resultat provisional: 9,8/10.**
+
+El microrepte està funcionalment resolt: el registre guarda hashes, el login verifica amb `password_verify`, la sessió identifica l'usuari, el logout la destrueix i `src/reserva.php` bloqueja l'accés directe no autenticat amb 403. La documentació, el registre d'IA i la traçabilitat són sòlids. Per completar la verificació, afegiu una prova explícita amb credencial incorrecta i el resultat esperat.
 
 ## Puntuació per dimensions
 
 | Dimensió | Punts | Comentari |
 |---|---:|---|
-| functional_resolution | 5/5 | Verificat en codi: src/reserva.php guarda l'esborrany en $_SESSION i el recupera en una petició posterior, invalida amb unset(), llig HTTP_USER_AGENT i crea una cookie funcional; src/bootstrap.php defineix BASE_PATH i fa require_once estable. |
-| verification | 0.75/1 | evidence/r2m4/verificacio.txt descriu recuperació, invalidació i lectura posterior de la cookie, però no hi ha test executable ni captures actives i l'execució real no s'ha pogut comprovar. |
-| traceability | 0.5/0.5 | Hi ha tres commits actius útils i descriptius per a R2M4, amb canvis separats de bootstrap, implementació i documentació/evidència. |
-| documentation | 0.75/1 | README.md i evidence/r2m4/verificacio.txt expliquen la sessió, la cookie, la neteja i el flux client-servidor; tanmateix, el README indica provar la recuperació sense enviar el formulari, mentre que el codi només guarda la sessió en un POST. |
-| ai_usage | 0.5/0.5 | docs/ai-log.md registra la consulta R2M4, l'ajuda acceptada, les decisions descartades i les comprovacions realitzades. |
-| code_quality | 1.75/2 | El codi diferencia l'esborrany de sessió de la preferència en cookie, escapa la cookie en la sortida i centralitza la inclusió en bootstrap.php; queda marge perquè src/reserva.php combina processament i presentació i perquè la cookie llegida a src/index.php no es valida contra una llista de valors esperats. |
+| functional_resolution | 5/5 | Verificat a src/auth.php, src/registre.php, src/login.php, src/logout.php i src/reserva.php: registre amb password_hash, login amb password_verify, sessió, logout i reserva protegida amb requereixLogin(). |
+| verification | 0.8/1 | README.md i evidence/r2m5/verificacio.txt documenten registre, hash, accés directe denegat amb 403, accés autenticat i logout; no queda documentat de forma explícita un cas reproduïble de credencial incorrecta. |
+| traceability | 0.5/0.5 | commit_evidence.history mostra quatre commits actius útils i descriptius per a implementació, protecció, documentació i evidències, entre les 16:22 i les 17:07. |
+| documentation | 1/1 | README.md identifica R2M5, enllaça fitxers concrets, descriu usuaris/hash, passos de prova i casos denegat i permés; evidence/r2m5/verificacio.txt amplia la comprovació. |
+| ai_usage | 0.5/0.5 | docs/ai-log.md conté el registre específic de R2M5 amb eina, dubte, ajuda acceptada, decisions i comprovacions realitzades. |
+| code_quality | 2/2 | El control és de servidor: src/reserva.php crida requereixLogin() abans de processar la reserva; src/auth.php usa password_hash/password_verify, regenera la sessió i src/logout.php invalida la sessió. |
 
 ## Puntuació per RA
 
 | RA | Nota | CA | Comentari |
 |---|---:|---|---|
-| RA4 | 9.25/10 | RA4.a, RA4.b, RA4.c | El nucli funcional d'estat temporal, sessió, cookie, context de petició, bootstrap i invalidació està verificat per codi i documentació del microrepte actiu, amb una reserva sobre la verificació executable i la discrepància del pas de prova del README. |
+| RA4 | 9.8/10 | RA4.d, RA4.e | El nucli d'autenticació i autorització funcional està verificat en el codi i en les evidències del microrepte; només falta explicitar una prova separada de credencial incorrecta. |
 
 ## Punts forts
 
-- La sessió conserva un esborrany significatiu i el recupera en una petició posterior mitjançant $_SESSION['esborrany_reserva'].
-- La cookie preferencia_servei és funcional, no sensible, observable en el client i es recupera des de src/index.php.
-- src/bootstrap.php centralitza session_start(), BASE_PATH i require_once BASE_PATH . '/regles.php'.
-- La invalidació modifica el comportament posterior amb unset($_SESSION['esborrany_reserva']) i redirecció.
-- La traçabilitat de R2M4 inclou commits separats, README, evidència i registre d'IA.
+- Protecció real de la ruta src/reserva.php amb HTTP 403 abans d'executar l'operació.
+- Ús coherent de password_hash i password_verify amb identificador d'usuari en sessió.
+- Traçabilitat activa clara amb commits separats per implementació, protecció, documentació i evidències.
 
 ## Millores recomanades
 
-- La prova documentada del README diu que es pot recuperar l'esborrany sense enviar el formulari, però src/reserva.php només el guarda durant una petició POST amb error.
-- No s'ha aportat un test executable ni captura activa; cal confirmar docentment l'execució real del flux i de la invalidació.
-- La presentació HTML i el processament de la petició comparteixen responsabilitat principalment en src/reserva.php.
+- No hi ha una prova documentada específicament per a un login amb contrasenya incorrecta.
+- No s'han aportat tests executables; la verificació és manual i documental, encara que és reproduïble.
 
 ## Com millorar les bones pràctiques de programació
 
-- **Prioritat alta — src/reserva.php, bloc de processament POST i HTML de la mateixa pàgina:** El mateix fitxer gestiona lectura de la petició, validació, sessió, cookie i una part extensa de la presentació HTML. Extreure el tractament de POST i les operacions de sessió/cookie a funcions curtes o un mòdul de flux, deixant al fitxer de vista només la preparació de dades i la presentació.
-- **Prioritat mitjana — src/index.php, $servei_recomanat = $_COOKIE['preferencia_servei'] ?? null:** La cookie és controlada pel client i es mostra directament després d'escapar-la, però no es comprova si el valor correspon a un servei conegut. Validar el valor contra una llista o funció compartida de serveis abans de mostrar la recomanació, i ignorar valors desconeguts.
-
-## Bloquejos detectats
-
-- Revisió docent necessària: no s'ha pogut executar el projecte ni verificar directament la recuperació entre peticions i l'efecte posterior de la invalidació.
+- **Prioritat mitjana — src/auth.php: funció requereixLogin():** La funció de control d'accés construeix directament una resposta HTML extensa dins de la lògica d'autenticació. Separar la decisió d'autorització de la presentació: retornar o establir el codi 403 en una funció curta i delegar el missatge HTML a una plantilla o resposta específica.
+- **Prioritat baixa — src/registre.php: processament POST:** El registre només comprova que els camps no estiguen buits abans de cridar registrarUsuari(). Afegir validacions concretes i assumibles per a l'email i una longitud mínima de contrasenya abans de generar el hash, mantenint els errors visibles al formulari.
 
 ---
 

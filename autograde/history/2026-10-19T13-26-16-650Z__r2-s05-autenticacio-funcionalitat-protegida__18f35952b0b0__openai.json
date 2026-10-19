@@ -1,0 +1,86 @@
+{
+  "challenge_id": "r2-s05-autenticacio-funcionalitat-protegida",
+  "student": "batoi-dwes-2026/microreptes-a-carlos-svg510",
+  "commit": "18f35952b0b0c48b64651ca9ed86ce205cb84422",
+  "final_score_over_10": 9.8,
+  "raw_score_over_10": 9.8,
+  "applied_cap": null,
+  "applied_hard_rules": [],
+  "provisional": true,
+  "dimension_scores": [
+    {
+      "id": "functional_resolution",
+      "score": 5,
+      "max_score": 5,
+      "reason": "Verificat a src/auth.php, src/registre.php, src/login.php, src/logout.php i src/reserva.php: registre amb password_hash, login amb password_verify, sessió, logout i reserva protegida amb requereixLogin()."
+    },
+    {
+      "id": "verification",
+      "score": 0.8,
+      "max_score": 1,
+      "reason": "README.md i evidence/r2m5/verificacio.txt documenten registre, hash, accés directe denegat amb 403, accés autenticat i logout; no queda documentat de forma explícita un cas reproduïble de credencial incorrecta."
+    },
+    {
+      "id": "traceability",
+      "score": 0.5,
+      "max_score": 0.5,
+      "reason": "commit_evidence.history mostra quatre commits actius útils i descriptius per a implementació, protecció, documentació i evidències, entre les 16:22 i les 17:07."
+    },
+    {
+      "id": "documentation",
+      "score": 1,
+      "max_score": 1,
+      "reason": "README.md identifica R2M5, enllaça fitxers concrets, descriu usuaris/hash, passos de prova i casos denegat i permés; evidence/r2m5/verificacio.txt amplia la comprovació."
+    },
+    {
+      "id": "ai_usage",
+      "score": 0.5,
+      "max_score": 0.5,
+      "reason": "docs/ai-log.md conté el registre específic de R2M5 amb eina, dubte, ajuda acceptada, decisions i comprovacions realitzades."
+    },
+    {
+      "id": "code_quality",
+      "score": 2,
+      "max_score": 2,
+      "reason": "El control és de servidor: src/reserva.php crida requereixLogin() abans de processar la reserva; src/auth.php usa password_hash/password_verify, regenera la sessió i src/logout.php invalida la sessió."
+    }
+  ],
+  "ra_scores": [
+    {
+      "ra_id": "RA4",
+      "score": 9.8,
+      "assessed_ca": [
+        "RA4.d",
+        "RA4.e"
+      ],
+      "reason": "El nucli d'autenticació i autorització funcional està verificat en el codi i en les evidències del microrepte; només falta explicitar una prova separada de credencial incorrecta."
+    }
+  ],
+  "strengths": [
+    "Protecció real de la ruta src/reserva.php amb HTTP 403 abans d'executar l'operació.",
+    "Ús coherent de password_hash i password_verify amb identificador d'usuari en sessió.",
+    "Traçabilitat activa clara amb commits separats per implementació, protecció, documentació i evidències."
+  ],
+  "weaknesses": [
+    "No hi ha una prova documentada específicament per a un login amb contrasenya incorrecta.",
+    "No s'han aportat tests executables; la verificació és manual i documental, encara que és reproduïble."
+  ],
+  "programming_practices": [
+    {
+      "priority": "mitjana",
+      "source": "src/auth.php: funció requereixLogin()",
+      "observation": "La funció de control d'accés construeix directament una resposta HTML extensa dins de la lògica d'autenticació.",
+      "recommendation": "Separar la decisió d'autorització de la presentació: retornar o establir el codi 403 en una funció curta i delegar el missatge HTML a una plantilla o resposta específica."
+    },
+    {
+      "priority": "baixa",
+      "source": "src/registre.php: processament POST",
+      "observation": "El registre només comprova que els camps no estiguen buits abans de cridar registrarUsuari().",
+      "recommendation": "Afegir validacions concretes i assumibles per a l'email i una longitud mínima de contrasenya abans de generar el hash, mantenint els errors visibles al formulari."
+    }
+  ],
+  "blocking_flags": [],
+  "teacher_review_required": false,
+  "confidence": 0.94,
+  "short_feedback_md": "**Resultat provisional: 9,8/10.**\n\nEl microrepte està funcionalment resolt: el registre guarda hashes, el login verifica amb `password_verify`, la sessió identifica l'usuari, el logout la destrueix i `src/reserva.php` bloqueja l'accés directe no autenticat amb 403. La documentació, el registre d'IA i la traçabilitat són sòlids. Per completar la verificació, afegiu una prova explícita amb credencial incorrecta i el resultat esperat."
+}
