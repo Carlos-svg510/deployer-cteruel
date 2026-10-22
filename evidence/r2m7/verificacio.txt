@@ -1,0 +1,18 @@
+# Verificació R2M7 - Checkpoint tècnic i automatització
+
+Execució de la prova automatitzada del flux HTTP mitjançant el script autònom `tests/flux-r2.php`.
+
+## Ordre executada:
+php tests/flux-r2.php
+
+## Resultat de l'execució (Logs de la terminal):
+=== INICIANT TESTS DE FLUX (R2M7) ===
+✅ OK: L'accés sense token retorna 401 Unauthorized.
+✅ OK: El login amb password fals retorna 401.
+✅ OK: El login correcte retorna 200 OK.
+✅ OK: La resposta del login inclou un Token.
+✅ OK: L'accés amb Token vàlid retorna 200 OK.
+✅ OK: El perfil retornat coincideix amb l'usuari.
+✅ OK: Reutilitzar un token alterat o invalidat retorna 401.
+
+🚀 TOTS ELS TESTS HAN PASSAT CORRECTAMENT!

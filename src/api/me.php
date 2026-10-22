@@ -6,6 +6,12 @@ header('Content-Type: application/json; charset=utf-8');
 
 $auth_header = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
 
+
+if (empty($auth_header) && function_exists('apache_request_headers')) {
+    $headers = apache_request_headers();
+    $auth_header = $headers['Authorization'] ?? $headers['authorization'] ?? '';
+}
+
 if (!str_starts_with($auth_header, 'Bearer ')) {
     http_response_code(401);
     echo json_encode(['error' => 'Accés denegat. Falta el token Bearer.']);
@@ -13,7 +19,6 @@ if (!str_starts_with($auth_header, 'Bearer ')) {
 }
 
 $token_rebut = substr($auth_header, 7);
-
 
 $usuari_autenticat = buscarUsuariPerToken($token_rebut);
 
