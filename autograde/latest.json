@@ -1,9 +1,9 @@
 {
-  "challenge_id": "r2-s05-autenticacio-funcionalitat-protegida",
+  "challenge_id": "r2-s06-mini-api-autenticacio-client",
   "student": "batoi-dwes-2026/microreptes-a-carlos-svg510",
-  "commit": "18f35952b0b0c48b64651ca9ed86ce205cb84422",
-  "final_score_over_10": 9.8,
-  "raw_score_over_10": 9.8,
+  "commit": "8b0f74cf24cc2de867df5d25701f54daa587067d",
+  "final_score_over_10": 10,
+  "raw_score_over_10": 10,
   "applied_cap": null,
   "applied_hard_rules": [],
   "provisional": true,
@@ -12,75 +12,82 @@
       "id": "functional_resolution",
       "score": 5,
       "max_score": 5,
-      "reason": "Verificat a src/auth.php, src/registre.php, src/login.php, src/logout.php i src/reserva.php: registre amb password_hash, login amb password_verify, sessió, logout i reserva protegida amb requereixLogin()."
+      "reason": "src/api/login.php rep JSON, valida les credencials amb verificarLogin(), genera i guarda un token; src/api/me.php comprova el Bearer contra els usuaris i retorna 401 si falta o és invàlid."
     },
     {
       "id": "verification",
-      "score": 0.8,
+      "score": 1,
       "max_score": 1,
-      "reason": "README.md i evidence/r2m5/verificacio.txt documenten registre, hash, accés directe denegat amb 403, accés autenticat i logout; no queda documentat de forma explícita un cas reproduïble de credencial incorrecta."
+      "reason": "evidence/r2m6/verificacio.txt aporta proves manuals reproduïbles amb curl per als casos 200 i 401 de login i de la ruta protegida, amb respostes JSON."
     },
     {
       "id": "traceability",
       "score": 0.5,
       "max_score": 0.5,
-      "reason": "commit_evidence.history mostra quatre commits actius útils i descriptius per a implementació, protecció, documentació i evidències, entre les 16:22 i les 17:07."
+      "reason": "Els commits b965990a i 8b0f74c estan vinculats a R2M6 i mostren, respectivament, la implementació dels endpoints i la documentació/prova amb curl."
     },
     {
       "id": "documentation",
       "score": 1,
       "max_score": 1,
-      "reason": "README.md identifica R2M5, enllaça fitxers concrets, descriu usuaris/hash, passos de prova i casos denegat i permés; evidence/r2m5/verificacio.txt amplia la comprovació."
+      "reason": "README.md documenta la URL base, mètodes, headers, body JSON, exemples 200/401, usuari demo, proves i limitacions conegudes del token i CORS."
     },
     {
       "id": "ai_usage",
       "score": 0.5,
       "max_score": 0.5,
-      "reason": "docs/ai-log.md conté el registre específic de R2M5 amb eina, dubte, ajuda acceptada, decisions i comprovacions realitzades."
+      "reason": "docs/ai-log.md registra la consulta de R2M6, l'intent propi, l'ajuda rebuda, les decisions acceptades o descartades i la verificació posterior."
     },
     {
       "id": "code_quality",
       "score": 2,
       "max_score": 2,
-      "reason": "El control és de servidor: src/reserva.php crida requereixLogin() abans de processar la reserva; src/auth.php usa password_hash/password_verify, regenera la sessió i src/logout.php invalida la sessió."
+      "reason": "Les respostes de login i perfil només exposen dades de perfil i token, no contrasenyes ni hashes; auth.php usa password_verify() i la proposta es manté dins de l'abast d'una mini API."
     }
   ],
   "ra_scores": [
     {
       "ra_id": "RA4",
-      "score": 9.8,
+      "score": 10,
       "assessed_ca": [
         "RA4.d",
         "RA4.e"
       ],
-      "reason": "El nucli d'autenticació i autorització funcional està verificat en el codi i en les evidències del microrepte; només falta explicitar una prova separada de credencial incorrecta."
+      "reason": "El lliurament demostra una API consumible des de client amb JSON, codis HTTP diferenciables, token comprovat en una ruta protegida, contracte documentat i proves externes."
     }
   ],
   "strengths": [
-    "Protecció real de la ruta src/reserva.php amb HTTP 403 abans d'executar l'operació.",
-    "Ús coherent de password_hash i password_verify amb identificador d'usuari en sessió.",
-    "Traçabilitat activa clara amb commits separats per implementació, protecció, documentació i evidències."
+    "Implementació clara del flux POST de login i GET de perfil protegit.",
+    "El token no és decoratiu: me.php el busca realment entre els usuaris i rebutja tokens absents o invàlids.",
+    "Contracte per a DWEC i evidències amb curl ben localitzats a README.md i evidence/r2m6/verificacio.txt.",
+    "No s'exposen contrasenyes ni hashes en les respostes."
   ],
   "weaknesses": [
-    "No hi ha una prova documentada específicament per a un login amb contrasenya incorrecta.",
-    "No s'han aportat tests executables; la verificació és manual i documental, encara que és reproduïble."
+    "La comprovació es basa en evidències textuals i no en un test executable automatitzat; per a este microrepte la prova manual reproduïble és acceptable.",
+    "El token es guarda en clar dins de l'estructura d'usuaris, una limitació coherent amb el mecanisme simple però que convindria revisar en una evolució posterior."
   ],
   "programming_practices": [
     {
       "priority": "mitjana",
-      "source": "src/auth.php: funció requereixLogin()",
-      "observation": "La funció de control d'accés construeix directament una resposta HTML extensa dins de la lògica d'autenticació.",
-      "recommendation": "Separar la decisió d'autorització de la presentació: retornar o establir el codi 403 en una funció curta i delegar el missatge HTML a una plantilla o resposta específica."
+      "source": "src/api/login.php, línies de lectura de l'entrada JSON",
+      "observation": "Es fa json_decode() i s'accedeix directament a $input['email'] i $input['password'] sense comprovar explícitament si el JSON és vàlid ni si $input és un array.",
+      "recommendation": "Validar el resultat de json_decode() i retornar un 401 o 400 JSON controlat quan el body estiga buit o siga invàlid, evitant avisos i comportaments implícits."
+    },
+    {
+      "priority": "mitjana",
+      "source": "src/api/login.php, file_put_contents(BASE_PATH . '/usuaris.json', ...)",
+      "observation": "La lectura i escriptura del fitxer d'usuaris no incorpora bloqueig, de manera que dos logins simultanis podrien sobreescriure canvis de token.",
+      "recommendation": "Afegir LOCK_EX en l'escriptura i, si el projecte creix, encapsular la persistència dels usuaris en una funció responsable de lectura/escriptura."
     },
     {
       "priority": "baixa",
-      "source": "src/registre.php: processament POST",
-      "observation": "El registre només comprova que els camps no estiguen buits abans de cridar registrarUsuari().",
-      "recommendation": "Afegir validacions concretes i assumibles per a l'email i una longitud mínima de contrasenya abans de generar el hash, mantenint els errors visibles al formulari."
+      "source": "src/api/me.php, comparació $dades['api_token'] === $token_rebut",
+      "observation": "La ruta protegida funciona, però la comparació del token està implementada directament dins del recorregut dels usuaris i barreja la cerca amb la resposta HTTP.",
+      "recommendation": "Extraure una funció com buscarUsuariPerToken() que centralitze la comprovació i deixe el controlador centrat en interpretar la petició i construir la resposta."
     }
   ],
   "blocking_flags": [],
   "teacher_review_required": false,
-  "confidence": 0.94,
-  "short_feedback_md": "**Resultat provisional: 9,8/10.**\n\nEl microrepte està funcionalment resolt: el registre guarda hashes, el login verifica amb `password_verify`, la sessió identifica l'usuari, el logout la destrueix i `src/reserva.php` bloqueja l'accés directe no autenticat amb 403. La documentació, el registre d'IA i la traçabilitat són sòlids. Per completar la verificació, afegiu una prova explícita amb credencial incorrecta i el resultat esperat."
+  "confidence": 0.96,
+  "short_feedback_md": "## Resultat provisional: 10/10\n\nLa mini API compleix el nucli de R2M6: login JSON amb `200`/`401`, token generat i comprovat en una ruta protegida, dades sensibles no exposades, contracte per a DWEC i proves externes amb `curl`. La traçabilitat i el registre d'IA també estan vinculats al microrepte actiu. Com a millores formatives, convé validar explícitament el JSON d'entrada, protegir millor l'escriptura concurrent del fitxer d'usuaris i separar la cerca del token de la resposta HTTP."
 }
