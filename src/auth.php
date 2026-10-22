@@ -10,7 +10,6 @@ function obtenirUsuaris(): array {
 }
 
 function registrarUsuari(string $email, string $password, string $nom): string {
-
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         return "Format de correu invàlid.";
     }
@@ -27,7 +26,8 @@ function registrarUsuari(string $email, string $password, string $nom): string {
         'nom' => $nom,
         'hash' => password_hash($password, PASSWORD_DEFAULT)
     ];
-    file_put_contents(BASE_PATH . '/usuaris.json', json_encode($usuaris, JSON_PRETTY_PRINT));
+
+    file_put_contents(BASE_PATH . '/usuaris.json', json_encode($usuaris, JSON_PRETTY_PRINT), LOCK_EX);
     return ""; 
 }
 
@@ -47,5 +47,20 @@ function verificarLogin(string $email, string $password): bool {
 
 function estaAutenticat(): bool {
     return isset($_SESSION['user_id']);
+
 }
+
+function buscarUsuariPerToken(string $token_rebut): ?array {
+    $usuaris = obtenirUsuaris();
+    foreach ($usuaris as $email => $dades) {
+        if (isset($dades['api_token']) && $dades['api_token'] === $token_rebut) {
+            return [
+                'email' => $email,
+                'nom' => $dades['nom']
+            ];
+        }
+    }
+    return null;
+}
+
 ?>
