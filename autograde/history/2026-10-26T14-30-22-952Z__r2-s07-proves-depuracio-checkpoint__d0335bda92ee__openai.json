@@ -1,0 +1,99 @@
+{
+  "challenge_id": "r2-s07-proves-depuracio-checkpoint",
+  "student": "batoi-dwes-2026/microreptes-a-carlos-svg510",
+  "commit": "d0335bda92eef766c00064c7cce39e8ab0330e59",
+  "final_score_over_10": 8,
+  "raw_score_over_10": 8.8,
+  "applied_cap": 8,
+  "applied_hard_rules": [
+    {
+      "rule_index": 2,
+      "reason": "A `tests/flux-r2.php` es comproven la denegació inicial i l'operació protegida, però no s'executa un logout o una invalidació real del token abans de la denegació final; només s'altera el token amb `\"_trencat\"`."
+    }
+  ],
+  "provisional": true,
+  "dimension_scores": [
+    {
+      "id": "functional_resolution",
+      "score": 4,
+      "max_score": 5,
+      "reason": "El script recorre l'accés sense token, login incorrecte, login correcte, obtenció de token i accés autenticat, però no inclou una petició de logout ni una invalidació real abans de reutilitzar l'estat."
+    },
+    {
+      "id": "verification",
+      "score": 1,
+      "max_score": 1,
+      "reason": "`comprova()` verifica codis HTTP i dades observables i executa `exit(1)` davant qualsevol asserció fallida; el final correcte usa `exit(0)`."
+    },
+    {
+      "id": "traceability",
+      "score": 0.5,
+      "max_score": 0.5,
+      "reason": "Hi ha tres commits actius i útils de R2M7, amb canvis de refactorització, prova i documentació/evidència, encara que estan concentrats en 36 minuts."
+    },
+    {
+      "id": "documentation",
+      "score": 0.8,
+      "max_score": 1,
+      "reason": "`README.md` documenta requisits, URL, credencials demo, ordre d'execució i enllaça `evidence/r2m7/verificacio.txt`; però descriu la denegació final com a token invalidat quan el script només el manipula i omet el logout."
+    },
+    {
+      "id": "ai_usage",
+      "score": 0.5,
+      "max_score": 0.5,
+      "reason": "`docs/ai-log.md` identifica la consulta a Gemini i diferencia l'ajuda rebuda de la personalització i comprovació executada."
+    },
+    {
+      "id": "code_quality",
+      "score": 2,
+      "max_score": 2,
+      "reason": "`tests/flux-r2.php` usa `BASE_URL`, credencials demo configurables, peticions cURL, token Bearer conservat entre peticions i assercions sobre HTTP i JSON; no crea temporals que requerisquen neteja."
+    }
+  ],
+  "ra_scores": [
+    {
+      "ra_id": "RA4",
+      "score": 8,
+      "assessed_ca": [
+        "RA4.f"
+      ],
+      "reason": "La prova d'integració HTTP és executable i verificable, amb evidència real i control de fallades, però queda incomplet el pas obligatori de logout o invalidació real de la sessió/token."
+    }
+  ],
+  "strengths": [
+    "Prova HTTP executable a `tests/flux-r2.php` amb assercions automàtiques i codi d'eixida de fallada.",
+    "URL i credencials configurables, token extret de la resposta i reutilitzat en una petició protegida.",
+    "README, log d'IA i evidència d'execució vinculats explícitament a R2M7."
+  ],
+  "weaknesses": [
+    "No hi ha una petició de logout ni una invalidació real del token; la prova final només concatena `\"_trencat\"` al token.",
+    "La contrasenya correcta està escrita literalment com `123456` en la petició de login, encara que existeix la variable configurable `DEMO_PASSWORD`.",
+    "La documentació afirma una invalidació que no concorda exactament amb el comportament implementat."
+  ],
+  "programming_practices": [
+    {
+      "priority": "alta",
+      "source": "tests/flux-r2.php, línies del login correcte",
+      "observation": "Es declara `$demoPassword = getenv('DEMO_PASSWORD') ?: '123456'`, però el login correcte envia la cadena literal `'123456'`.",
+      "recommendation": "Substituir la cadena literal per `$demoPassword` i comprovar el flux amb una credencial demo configurable."
+    },
+    {
+      "priority": "alta",
+      "source": "tests/flux-r2.php, bloc final de reutilització del token",
+      "observation": "La prova final usa `$token_extret . \"_trencat\"`; això verifica un token manipulat, no la invalidació produïda per logout.",
+      "recommendation": "Afegir una petició explícita d'invalidació/logout, conservar el token anterior i comprovar després que la mateixa petició protegida retorna 401."
+    },
+    {
+      "priority": "mitjana",
+      "source": "README.md i evidence/r2m7/verificacio.txt",
+      "observation": "La documentació usa expressions com \"token invàlid o invalidat\", però el codi només altera el token i no executa logout.",
+      "recommendation": "Actualitzar la documentació perquè descriga exactament el cas implementat o, preferiblement, documentar el nou pas de logout quan s'afiga."
+    }
+  ],
+  "blocking_flags": [
+    "El flux obligatori de logout o invalidació real del token no està implementat en la prova."
+  ],
+  "teacher_review_required": true,
+  "confidence": 0.93,
+  "short_feedback_md": "**Bona base:** hi ha una prova HTTP executable, amb assercions, `exit(1)`, URL configurable, token i evidència d'execució.\\n\\n**Pendent principal:** R2M7 exigix logout o invalidació real i reutilització de l'estat anterior. `tests/flux-r2.php` només altera el token amb `\"_trencat\"`, per això s'aplica el límit de 8. També cal usar `$demoPassword` en lloc de la contrasenya literal i alinear la documentació amb el comportament real. La revisió docent ha de confirmar l'execució de l'entorn i l'evidència declarada."
+}

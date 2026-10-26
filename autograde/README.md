@@ -8,6 +8,7 @@
 
 | Data | Microrepte | Nota | Revisió docent | Commit | Resultat | JSON |
 |---|---|---:|---|---|---|---|
+| 2026-10-26 14:30:22.952Z | `r2-s07-proves-depuracio-checkpoint` | 8/10 | Sí | `d0335bda92ee` | [Markdown](history/2026-10-26T14-30-22-952Z__r2-s07-proves-depuracio-checkpoint__d0335bda92ee__openai.md) | [JSON](history/2026-10-26T14-30-22-952Z__r2-s07-proves-depuracio-checkpoint__d0335bda92ee__openai.json) |
 | 2026-10-22 13:25:46.072Z | `r2-s06-mini-api-autenticacio-client` | 10/10 | No | `8b0f74cf24cc` | [Markdown](history/2026-10-22T13-25-46-072Z__r2-s06-mini-api-autenticacio-client__8b0f74cf24cc__openai.md) | [JSON](history/2026-10-22T13-25-46-072Z__r2-s06-mini-api-autenticacio-client__8b0f74cf24cc__openai.json) |
 | 2026-10-19 13:26:16.650Z | `r2-s05-autenticacio-funcionalitat-protegida` | 9.8/10 | No | `18f35952b0b0` | [Markdown](history/2026-10-19T13-26-16-650Z__r2-s05-autenticacio-funcionalitat-protegida__18f35952b0b0__openai.md) | [JSON](history/2026-10-19T13-26-16-650Z__r2-s05-autenticacio-funcionalitat-protegida__18f35952b0b0__openai.json) |
 | 2026-10-15 12:20:32.025Z | `r2-s04-estat-sessio-cookies` | 9.25/10 | Sí | `0398c35e92bd` | [Markdown](history/2026-10-15T12-20-32-025Z__r2-s04-estat-sessio-cookies__0398c35e92bd__openai.md) | [JSON](history/2026-10-15T12-20-32-025Z__r2-s04-estat-sessio-cookies__0398c35e92bd__openai.json) |

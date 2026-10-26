@@ -3,54 +3,57 @@
 - Repositori: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Alumne: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Grup: `2DAW-A`
-- Autocorrecció: `r2-s06-mini-api-autenticacio-client`
-- Commit avaluat: `8b0f74cf24cc2de867df5d25701f54daa587067d`
+- Autocorrecció: `r2-s07-proves-depuracio-checkpoint`
+- Commit avaluat: `d0335bda92eef766c00064c7cce39e8ab0330e59`
 - Motor: `openai`
-- Nota provisional: **10/10**
-- Suma de dimensions: **10/10**
-- Confiança: **0.96**
-- Requereix revisió docent: **No**
+- Nota provisional: **8/10**
+- Suma de dimensions: **8.8/10**
+- Límit aplicat: **8/10**
+- Confiança: **0.93**
+- Requereix revisió docent: **Sí**
 
 ## Feedback
 
-## Resultat provisional: 10/10
-
-La mini API compleix el nucli de R2M6: login JSON amb `200`/`401`, token generat i comprovat en una ruta protegida, dades sensibles no exposades, contracte per a DWEC i proves externes amb `curl`. La traçabilitat i el registre d'IA també estan vinculats al microrepte actiu. Com a millores formatives, convé validar explícitament el JSON d'entrada, protegir millor l'escriptura concurrent del fitxer d'usuaris i separar la cerca del token de la resposta HTTP.
+**Bona base:** hi ha una prova HTTP executable, amb assercions, `exit(1)`, URL configurable, token i evidència d'execució.\n\n**Pendent principal:** R2M7 exigix logout o invalidació real i reutilització de l'estat anterior. `tests/flux-r2.php` només altera el token amb `"_trencat"`, per això s'aplica el límit de 8. També cal usar `$demoPassword` en lloc de la contrasenya literal i alinear la documentació amb el comportament real. La revisió docent ha de confirmar l'execució de l'entorn i l'evidència declarada.
 
 ## Puntuació per dimensions
 
 | Dimensió | Punts | Comentari |
 |---|---:|---|
-| functional_resolution | 5/5 | src/api/login.php rep JSON, valida les credencials amb verificarLogin(), genera i guarda un token; src/api/me.php comprova el Bearer contra els usuaris i retorna 401 si falta o és invàlid. |
-| verification | 1/1 | evidence/r2m6/verificacio.txt aporta proves manuals reproduïbles amb curl per als casos 200 i 401 de login i de la ruta protegida, amb respostes JSON. |
-| traceability | 0.5/0.5 | Els commits b965990a i 8b0f74c estan vinculats a R2M6 i mostren, respectivament, la implementació dels endpoints i la documentació/prova amb curl. |
-| documentation | 1/1 | README.md documenta la URL base, mètodes, headers, body JSON, exemples 200/401, usuari demo, proves i limitacions conegudes del token i CORS. |
-| ai_usage | 0.5/0.5 | docs/ai-log.md registra la consulta de R2M6, l'intent propi, l'ajuda rebuda, les decisions acceptades o descartades i la verificació posterior. |
-| code_quality | 2/2 | Les respostes de login i perfil només exposen dades de perfil i token, no contrasenyes ni hashes; auth.php usa password_verify() i la proposta es manté dins de l'abast d'una mini API. |
+| functional_resolution | 4/5 | El script recorre l'accés sense token, login incorrecte, login correcte, obtenció de token i accés autenticat, però no inclou una petició de logout ni una invalidació real abans de reutilitzar l'estat. |
+| verification | 1/1 | `comprova()` verifica codis HTTP i dades observables i executa `exit(1)` davant qualsevol asserció fallida; el final correcte usa `exit(0)`. |
+| traceability | 0.5/0.5 | Hi ha tres commits actius i útils de R2M7, amb canvis de refactorització, prova i documentació/evidència, encara que estan concentrats en 36 minuts. |
+| documentation | 0.8/1 | `README.md` documenta requisits, URL, credencials demo, ordre d'execució i enllaça `evidence/r2m7/verificacio.txt`; però descriu la denegació final com a token invalidat quan el script només el manipula i omet el logout. |
+| ai_usage | 0.5/0.5 | `docs/ai-log.md` identifica la consulta a Gemini i diferencia l'ajuda rebuda de la personalització i comprovació executada. |
+| code_quality | 2/2 | `tests/flux-r2.php` usa `BASE_URL`, credencials demo configurables, peticions cURL, token Bearer conservat entre peticions i assercions sobre HTTP i JSON; no crea temporals que requerisquen neteja. |
 
 ## Puntuació per RA
 
 | RA | Nota | CA | Comentari |
 |---|---:|---|---|
-| RA4 | 10/10 | RA4.d, RA4.e | El lliurament demostra una API consumible des de client amb JSON, codis HTTP diferenciables, token comprovat en una ruta protegida, contracte documentat i proves externes. |
+| RA4 | 8/10 | RA4.f | La prova d'integració HTTP és executable i verificable, amb evidència real i control de fallades, però queda incomplet el pas obligatori de logout o invalidació real de la sessió/token. |
 
 ## Punts forts
 
-- Implementació clara del flux POST de login i GET de perfil protegit.
-- El token no és decoratiu: me.php el busca realment entre els usuaris i rebutja tokens absents o invàlids.
-- Contracte per a DWEC i evidències amb curl ben localitzats a README.md i evidence/r2m6/verificacio.txt.
-- No s'exposen contrasenyes ni hashes en les respostes.
+- Prova HTTP executable a `tests/flux-r2.php` amb assercions automàtiques i codi d'eixida de fallada.
+- URL i credencials configurables, token extret de la resposta i reutilitzat en una petició protegida.
+- README, log d'IA i evidència d'execució vinculats explícitament a R2M7.
 
 ## Millores recomanades
 
-- La comprovació es basa en evidències textuals i no en un test executable automatitzat; per a este microrepte la prova manual reproduïble és acceptable.
-- El token es guarda en clar dins de l'estructura d'usuaris, una limitació coherent amb el mecanisme simple però que convindria revisar en una evolució posterior.
+- No hi ha una petició de logout ni una invalidació real del token; la prova final només concatena `"_trencat"` al token.
+- La contrasenya correcta està escrita literalment com `123456` en la petició de login, encara que existeix la variable configurable `DEMO_PASSWORD`.
+- La documentació afirma una invalidació que no concorda exactament amb el comportament implementat.
 
 ## Com millorar les bones pràctiques de programació
 
-- **Prioritat mitjana — src/api/login.php, línies de lectura de l'entrada JSON:** Es fa json_decode() i s'accedeix directament a $input['email'] i $input['password'] sense comprovar explícitament si el JSON és vàlid ni si $input és un array. Validar el resultat de json_decode() i retornar un 401 o 400 JSON controlat quan el body estiga buit o siga invàlid, evitant avisos i comportaments implícits.
-- **Prioritat mitjana — src/api/login.php, file_put_contents(BASE_PATH . '/usuaris.json', ...):** La lectura i escriptura del fitxer d'usuaris no incorpora bloqueig, de manera que dos logins simultanis podrien sobreescriure canvis de token. Afegir LOCK_EX en l'escriptura i, si el projecte creix, encapsular la persistència dels usuaris en una funció responsable de lectura/escriptura.
-- **Prioritat baixa — src/api/me.php, comparació $dades['api_token'] === $token_rebut:** La ruta protegida funciona, però la comparació del token està implementada directament dins del recorregut dels usuaris i barreja la cerca amb la resposta HTTP. Extraure una funció com buscarUsuariPerToken() que centralitze la comprovació i deixe el controlador centrat en interpretar la petició i construir la resposta.
+- **Prioritat alta — tests/flux-r2.php, línies del login correcte:** Es declara `$demoPassword = getenv('DEMO_PASSWORD') ?: '123456'`, però el login correcte envia la cadena literal `'123456'`. Substituir la cadena literal per `$demoPassword` i comprovar el flux amb una credencial demo configurable.
+- **Prioritat alta — tests/flux-r2.php, bloc final de reutilització del token:** La prova final usa `$token_extret . "_trencat"`; això verifica un token manipulat, no la invalidació produïda per logout. Afegir una petició explícita d'invalidació/logout, conservar el token anterior i comprovar després que la mateixa petició protegida retorna 401.
+- **Prioritat mitjana — README.md i evidence/r2m7/verificacio.txt:** La documentació usa expressions com "token invàlid o invalidat", però el codi només altera el token i no executa logout. Actualitzar la documentació perquè descriga exactament el cas implementat o, preferiblement, documentar el nou pas de logout quan s'afiga.
+
+## Bloquejos detectats
+
+- El flux obligatori de logout o invalidació real del token no està implementat en la prova.
 
 ---
 
