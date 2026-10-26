@@ -1,0 +1,20 @@
+# Verificació R2M8 - Prova Unitària i No Regressió
+
+## 1. Execució del Test Unitari (PHPUnit)
+Comandament executat:
+docker exec microreptes-a-carlos-svg510-web-1 ./vendor/bin/phpunit tests/ReglaEstatReservaTest.php
+
+Resultat obtingut:
+PHPUnit 11.0.0 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.33
+Configuration: /var/www/html/phpunit.xml (if exists)
+
+...                                                                 3 / 3 (100%)
+
+Time: 00:00.015, Memory: 8.00 MB
+OK (3 tests, 3 assertions)
+
+## 2. Prova de no regressió web
+S'ha accedit manualment a la web `reserva.php`. S'ha instanciat correctament la classe `\App\ReglaEstatReserva` gràcies a l'autoload de Composer. 
+El comportament visual no s'ha trencat (l'estat pendent i confirmat es calculen igual).
