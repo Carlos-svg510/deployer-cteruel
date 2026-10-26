@@ -55,7 +55,7 @@ comprova($res_sense_auth['codi'] === 401, 'L\'accés sense token retorna 401 Una
 $res_login_mal = peticioApi("$baseUrl/login.php", ['email' => $demoUser, 'password' => 'falsa123']);
 comprova($res_login_mal['codi'] === 401, 'El login amb password fals retorna 401.');
 
-$res_login_bo = peticioApi("$baseUrl/login.php", ['email' => $demoUser, 'password' => '123456']);
+$res_login_bo = peticioApi("$baseUrl/login.php", ['email' => $demoUser, 'password' => $demoPassword]);
 comprova($res_login_bo['codi'] === 200, 'El login correcte retorna 200 OK.');
 comprova(isset($res_login_bo['dades']['token']), 'La resposta del login inclou un Token.');
 $token_extret = $res_login_bo['dades']['token'];
