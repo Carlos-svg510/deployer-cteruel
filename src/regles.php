@@ -30,16 +30,6 @@ function obtenirInfoServei(string $servei_id): array {
         'prioritat' => 'Baixa'
     ];
 }
-
-
-function calcularEstatReserva(string $prioritat, string $nom_fitxer): string {
-
-    if ($prioritat === 'Alta' && empty($nom_fitxer)) {
-        return 'Pendent de revisió (Manca adjuntar documentació prèvia)';
-    }
-    
-    return 'Confirmada automàticament';
-}
 function processarFitxerAdjunt(?array $arxiu): array {
     $resultat = ['error' => '', 'nom_fitxer' => ''];
     
