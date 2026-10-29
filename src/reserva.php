@@ -52,6 +52,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['netejar_esborrany'])
             $error = $resultat_fitxer['error'];
         } else {
             $nom_arxiu_pujat = $resultat_fitxer['nom_fitxer'];
+            
+            $info_servei = obtenirInfoServei($tipus_servei);
+            
             $reglaEstat = new \App\ReglaEstatReserva();
             $estat_calculat = $reglaEstat->avaluar($info_servei['prioritat'], $nom_arxiu_pujat);
 
