@@ -8,7 +8,7 @@
 
 | Data | Microrepte | Nota | Revisió docent | Commit | Resultat | JSON |
 |---|---|---:|---|---|---|---|
-| 2026-10-29 13:56:11.986Z | `r2-s08-primera-peca-testable-poo-composer` | 6/10 | Sí | `e28457b9bd4f` | [Markdown](history/2026-10-29T13-56-11-986Z__r2-s08-primera-peca-testable-poo-composer__e28457b9bd4f__openai.md) | [JSON](history/2026-10-29T13-56-11-986Z__r2-s08-primera-peca-testable-poo-composer__e28457b9bd4f__openai.json) |
+| 2026-10-29 15:09:58.261Z | `r2-s08-primera-peca-testable-poo-composer` | 10/10 | No | `9f108c60753b` | [Markdown](history/2026-10-29T15-09-58-261Z__r2-s08-primera-peca-testable-poo-composer__9f108c60753b__openai.md) | [JSON](history/2026-10-29T15-09-58-261Z__r2-s08-primera-peca-testable-poo-composer__9f108c60753b__openai.json) |
 | 2026-10-26 14:30:22.952Z | `r2-s07-proves-depuracio-checkpoint` | 8/10 | Sí | `d0335bda92ee` | [Markdown](history/2026-10-26T14-30-22-952Z__r2-s07-proves-depuracio-checkpoint__d0335bda92ee__openai.md) | [JSON](history/2026-10-26T14-30-22-952Z__r2-s07-proves-depuracio-checkpoint__d0335bda92ee__openai.json) |
 | 2026-10-22 13:25:46.072Z | `r2-s06-mini-api-autenticacio-client` | 10/10 | No | `8b0f74cf24cc` | [Markdown](history/2026-10-22T13-25-46-072Z__r2-s06-mini-api-autenticacio-client__8b0f74cf24cc__openai.md) | [JSON](history/2026-10-22T13-25-46-072Z__r2-s06-mini-api-autenticacio-client__8b0f74cf24cc__openai.json) |
 | 2026-10-19 13:26:16.650Z | `r2-s05-autenticacio-funcionalitat-protegida` | 9.8/10 | No | `18f35952b0b0` | [Markdown](history/2026-10-19T13-26-16-650Z__r2-s05-autenticacio-funcionalitat-protegida__18f35952b0b0__openai.md) | [JSON](history/2026-10-19T13-26-16-650Z__r2-s05-autenticacio-funcionalitat-protegida__18f35952b0b0__openai.json) |
