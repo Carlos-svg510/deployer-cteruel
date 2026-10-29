@@ -4,3 +4,4 @@ src/usuaris.json
 src/vendor/
 vendor/
 config/database.php
+src/config/database.php
