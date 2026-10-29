@@ -3,3 +3,4 @@ src/uploads/
 src/usuaris.json
 src/vendor/
 vendor/
+config/database.php
