@@ -1,0 +1,11 @@
+# Verificació R2M9 - Persistència Mínima BBDD (PDO)
+
+## Cas 1: Prevenció Injecció SQL i Alta (INSERT)
+- S'ha accedit a `reserva.php` i s'ha sol·licitat una reserva escrivint el nom `Marc D'Alcoi` (amb cometa simple).
+- El sistema ha realitzat un INSERT a la taula `reserves` usant `PDO::prepare()` i `execute()`.
+- La cometa no ha trencat el SQL, demostrant l'eficàcia de les consultes preparades vinculant els valors com a paràmetres.
+
+## Cas 2: Lectura (SELECT)
+- S'ha accedit a la nova vista `historial.php`.
+- S'ha realitzat un SELECT WHERE usuari_email = [Sessió].
+- S'han mostrat correctament els registres que estaven emmagatzemats físicament a MySQL, demostrant la supervivència de la informació.
