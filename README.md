@@ -1,4 +1,4 @@
-# Centre de Biomecànica Ciclista — R2M8
+# Centre de Biomecànica Ciclista — R2M9
 
 El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a ciclistes.
 
@@ -6,10 +6,10 @@ El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a
 
 | Camp | Valor |
 |---|---|
-| Microrepte | R2M8 — Primera peça testable amb POO i dependències controlades |
-| Què he fet | He mogut la regla de negoci que avalua l'estat d'una reserva a una **Classe POO** pura (`App\ReglaEstatReserva`), lliure d'HTML i de variables globals. He configurat l'autoload de `Composer` (PSR-4) per carregar-la automàticament. Finalment, he verificat la classe de manera aïllada amb una **Prova Unitària** (PHPUnit) de 3 assercions. |
-| Com provar-ho | La lògica aïllada es prova des de la terminal executant PHPUnit. La no regressió web es prova navegant a `http://localhost:8115/reserva.php` i fent una reserva de manera habitual per veure que res s'ha trencat. |
-| Evidències i fitxers a revisar | Classe a `src/ReglaEstatReserva.php`, Autoload a `composer.json` i `src/bootstrap.php`, Test a `tests/ReglaEstatReservaTest.php`, [AI log actual](docs/ai-log.md), i [Log execució PHPUnit](evidence/r2m8/verificacio.txt). |
+| Microrepte | R2M9 — Persistència mínima amb BBDD |
+| Què he fet | He establert persistència real de dades connectant el projecte a **MySQL** mitjançant **PDO**. He creat l'esquema de la taula (`schema.sql`), he separat la configuració de connexió per ocultar els secrets de Git, i he implementat una operació d'Alta (INSERT) i una Lectura (SELECT) utilitzant estrictament consultes preparades. |
+| Com provar-ho | La persistència es prova des de la web: s'accedeix a `http://localhost:8115/reserva.php`, es fa una reserva, i posteriorment s'accedeix a `historial.php` per comprovar que les dades s'han guardat i es recuperen de la base de dades. |
+| Evidències i fitxers a revisar | Schema a `database/schema.sql`, Configuració a `config/database.example.php` i `src/Database.php`, Lògica a `src/reserva.php` i `src/historial.php`, [AI log actual](docs/ai-log.md), i [Log verificació PDO](evidence/r2m9/verificacio.txt). |
 
 ## Com executar-lo
 
@@ -21,28 +21,26 @@ docker compose up -d
 |---|---|---|
 | **web** | Apache executa PHP i servix la web | http://localhost:8115/ |
 | **db** | Base de dades MySQL | Interna (xarxa Docker) |
+| **phpmyadmin** | Gestió visual de la BD | http://localhost:8215/ |
 
-## Instruccions del Checkpoint de Tests (POO)
+## Instruccions del Checkpoint de Persistència (BBDD)
 
-S'ha implementat un test unitari utilitzant **PHPUnit** per comprovar la robustesa de la classe aïllada sense necessitat de llançar peticions HTTP.
+S'ha implementat connexió a base de dades utilitzant **PDO** per garantir l'emmagatzematge de les reserves més enllà de la sessió del navegador.
 
-**Execució del test:**
-Pots llançar la prova directament a l'interior del contenidor de Docker on resideix la dependència de Composer:
-```bash
-docker exec microreptes-a-carlos-svg510-web-1 ./vendor/bin/phpunit tests/ReglaEstatReservaTest.php
-```
+**Preparació de l'entorn:**
+Abans d'utilitzar l'aplicació, s'ha d'executar l'script `database/schema.sql` al servidor de base de dades (via PhpMyAdmin o línia de comandes) per crear la taula `reserves`. Les credencials d'accés han d'estar configurades al fitxer local `config/database.php` (no versionat).
 
-**Comprovacions realitzades pel test unitari:**
-1. Servei d'Alta Prioritat sense fitxer adjunt (Retorna estat: Pendent).
-2. Servei d'Alta Prioritat amb fitxer adjunt (Retorna estat: Confirmat).
-3. Servei Normal (Retorna estat: Confirmat).
+**Comprovacions realitzades de BBDD:**
+1. Es realitza un `INSERT` (Alta) vinculant les dades de l'usuari mitjançant paràmetres (`:nom`, `:estat`, etc.) per bloquejar atacs d'injecció SQL.
+2. Es realitza un `SELECT` a la vista de l'historial per comprovar que les dades persisteixen físicament.
 
-Tota la sortida es troba guardada a `evidence/r2m8/verificacio.txt`.
+Tota la documentació de verificació es troba guardada a `evidence/r2m9/verificacio.txt`.
 
 ## Decisions tècniques i traçabilitat
 
-- **Separació de Lògica Pura (POO):** La classe `ReglaEstatReserva` rep dades estrictament pels seus paràmetres tipats (`string`) i retorna un `string`. No depèn en absolut de `$_POST` ni de l'entorn web, la qual cosa permet testejar-la per complet de forma unitària. - **Autoload PSR-4:** L'ús de Composer (`require_once 'vendor/autoload.php'`) elimina la necessitat de fer `require` de cada classe. L'espai de noms `App\` es mapeja automàticament a la carpeta arrel per trobar `App\ReglaEstatReserva`. - **No regressió verificada:** El controlador web de reserves instància la nova classe amb `$regla = new \App\ReglaEstatReserva();`, evitant trencar l'aplicació per a l'usuari final.
-- **Refactorització (Correcció R2M7):** S'ha aprofitat este microrepte per corregir l'script `tests/flux-r2.php`, substituint l'ús de la contrasenya literal per la variable d'entorn corresponent.
+- **Separació de Secrets:** El fitxer `config/database.php` (que conté la contrasenya real) s'ha afegit al `.gitignore`. Al repositori només es puja `config/database.example.php` complint amb les bones pràctiques de seguretat.
+- **Consultes Preparades PDO:** L'ús exclusiu de `prepare()` i `execute()` evita injeccions SQL. Com a prova, si s'introdueix un nom com `Marc D'Alcoi`, la cometa simple no trenca la sentència SQL.
+- **Classe Database Centralitzada:** Tota la instanciació de PDO es gestiona des de `App\Database::connect()`, evitant duplicar dades de connexió als diferents arxius de l'aplicació.
 
 ## Registre d'ús d'IA
 
@@ -50,4 +48,4 @@ Registrat a `docs/ai-log.md`. L'històric acumulat de consultes anteriors es man
 
 ## Pròxim pas
 
-De cara a la pròxima iteració (R3 - Arquitectura), el pas natural serà reorganitzar tot el codi procedural restant (per exemple, `auth.php`) cap a classes Controladores i Models, implementant un sistema formal d'Enrutament (Router) per aconseguir un patró MVC complet.
+De cara a la pròxima iteració (R3 - Arquitectura), la persistència evolucionarà cap a un **ORM (Object-Relational Mapping)** o un patró Repository formal per tractar les dades de la base de dades com a objectes autèntics, acompanyat d'un sistema de Migracions automatitzat per no dependre del `schema.sql` manual.
