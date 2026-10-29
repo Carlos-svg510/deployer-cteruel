@@ -58,6 +58,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['netejar_esborrany'])
             $reglaEstat = new \App\ReglaEstatReserva();
             $estat_calculat = $reglaEstat->avaluar($info_servei['prioritat'], $nom_arxiu_pujat);
 
+
+            $pdo = \App\Database::connect();
+            $stmt = $pdo->prepare(
+                'INSERT INTO reserves (usuari_email, nom_ciclista, servei, estat, fitxer_adjunt) 
+                 VALUES (:email, :nom, :servei, :estat, :fitxer)'
+            );
+            $stmt->execute([
+                'email'  => $_SESSION['user_id'],
+                'nom'    => $nom_ciclista,
+                'servei' => $info_servei['nom_format'],
+                'estat'  => $estat_calculat,
+                'fitxer' => $nom_arxiu_pujat ?: 'Cap'
+            ]);
+
             $reserva_guardada = [
                 'nom' => $nom_ciclista,
                 'servei_detall' => $info_servei['nom_format'],
@@ -92,6 +106,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['netejar_esborrany'])
             <a href="index.php">Inici</a>
             <a href="serveis.php">Els nostres serveis</a>
             <a href="reserva.php" class="actiu">Reservar</a>
+            <a href="historial.php">El meu Historial</a>
             <?php if (isset($_SESSION['user_id'])): ?>
                 <span style="color:var(--accent); margin-left:15px; font-weight:bold;">Hola,
                     <?= htmlspecialchars($_SESSION['user_nom'], ENT_QUOTES, 'UTF-8') ?></span>
