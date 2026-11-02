@@ -1,0 +1,106 @@
+{
+  "challenge_id": "r2-s09-persistencia-minima-bbdd-php",
+  "student": "batoi-dwes-2026/microreptes-a-carlos-svg510",
+  "commit": "cf4dbe9465e90b2a4eb131cf1e31593b0e35f892",
+  "final_score_over_10": 9.25,
+  "raw_score_over_10": 9.25,
+  "applied_cap": null,
+  "applied_hard_rules": [],
+  "provisional": true,
+  "dimension_scores": [
+    {
+      "id": "functional_resolution",
+      "score": 4.5,
+      "max_score": 5,
+      "reason": "La connexió PDO, l'INSERT de reserves i el SELECT de l'historial estan verificables en src/Database.php, src/reserva.php i src/historial.php, amb evidència visual de persistència. database/schema.sql consta al manifest i és referenciat, però el seu contingut no ha sigut inspeccionat en el fragment recollit."
+    },
+    {
+      "id": "verification",
+      "score": 1,
+      "max_score": 1,
+      "reason": "README.md, evidence/r2m9/verificacio.txt i les captures mostren una alta amb el nom Marc D'Alcoi, la lectura posterior i la presència dels registres en MySQL/phpMyAdmin."
+    },
+    {
+      "id": "traceability",
+      "score": 0.5,
+      "max_score": 0.5,
+      "reason": "Hi ha diversos commits R2M9 diferenciats per esquema, connexió, alta/lectura, documentació i ajust de configuració, culminats amb la integració."
+    },
+    {
+      "id": "documentation",
+      "score": 1,
+      "max_score": 1,
+      "reason": "README.md documenta Docker Compose, la creació manual de la taula, la configuració local, les rutes d'alta i lectura i l'evolució prevista per a R3."
+    },
+    {
+      "id": "ai_usage",
+      "score": 0.25,
+      "max_score": 0.5,
+      "reason": "docs/ai-log.md identifica la consulta, l'intent inicial, l'ajuda acceptada i la decisió tècnica, però el camp final de comprovació queda inacabat en l'evidència recollida."
+    },
+    {
+      "id": "code_quality",
+      "score": 2,
+      "max_score": 2,
+      "reason": "src/Database.php centralitza PDO, desactiva les emulated prepares i configura errors; src/reserva.php i src/historial.php usen prepare/execute. La configuració real queda fora del repositori i només s'aporten fitxers example."
+    }
+  ],
+  "ra_scores": [
+    {
+      "ra_id": "RA6",
+      "score": 9.25,
+      "assessed_ca": [
+        "RA6.a",
+        "RA6.b",
+        "RA6.c",
+        "RA6.d",
+        "RA6.f"
+      ],
+      "reason": "La persistència mínima real de reserves queda implementada amb MySQL/PDO, esquema referenciat, configuració separada, alta, lectura, consultes preparades, evidències i traçabilitat; resta pendent inspeccionar directament el contingut de database/schema.sql i completar la comprovació de l'AI log."
+    }
+  ],
+  "strengths": [
+    "Persistència real d'una dada significativa del domini: reserves de serveis biomecànics.",
+    "Consultes preparades en INSERT i SELECT, inclosa una prova amb una cometa simple.",
+    "Connexió centralitzada i separació de credencials mitjançant database.example.php i fitxer local ignorat.",
+    "Evidències visuals coherents amb les dades persistides en la web i en phpMyAdmin."
+  ],
+  "weaknesses": [
+    "El contingut de database/schema.sql consta com a present però no ha sigut inspeccionat directament en el payload.",
+    "La comprovació final de docs/ai-log.md queda incompleta.",
+    "No s'ha aportat un test executable específic de persistència; la verificació és manual i visual."
+  ],
+  "programming_practices": [
+    {
+      "priority": "mitjana",
+      "source": "src/Database.php: bloc catch de PDOException",
+      "observation": "La RuntimeException incorpora directament $e->getMessage(), que pot exposar detalls interns de connexió en una resposta si arriba a la capa web.",
+      "recommendation": "Registrar el detall tècnic en un log del servidor i retornar a l'usuari un missatge genèric de connexió fallida."
+    },
+    {
+      "priority": "baixa",
+      "source": "src/reserva.php i src/historial.php",
+      "observation": "Les dues pàgines obtenen la connexió i executen directament la consulta dins de scripts que també contenen la presentació HTML.",
+      "recommendation": "En una iteració posterior, extreure les operacions de reserva i historial a funcions o una classe de servei/repositori menuda, mantenint les plantilles centrades en la presentació."
+    }
+  ],
+  "blocking_flags": [],
+  "teacher_review_required": true,
+  "confidence": 0.91,
+  "short_feedback_md": "## Resultat provisional\n\nLa persistència mínima està pràcticament completa i ben demostrada: reserves guardades en MySQL amb PDO, `INSERT` i `SELECT` preparats, configuració separada i evidències de supervivència en l'historial i phpMyAdmin.\n\nPer al tancament docent cal revisar directament `database/schema.sql`, perquè el fitxer consta al manifest però no s'ha inclòs el seu contingut, i completar el camp de comprovació de `docs/ai-log.md`. També seria positiu afegir un test executable específic de la persistència.\n\n**Proposta d'ampliació:** no presentada formalment perquè falta `docs/r2-ampliacio.md`.",
+  "repte_extension": {
+    "proposed_score": 0,
+    "core_ready": false,
+    "reason": "No s'ha presentat formalment la candidatura d'ampliació requerida: el manifest indica que docs/r2-ampliacio.md no existeix i la declaració és nul·la. Les millores de PDO i persistència són el nucli obligatori de R2M9, no una ampliació acreditable.",
+    "evidence": [
+      "README.md descriu la persistència PDO, l'alta, la lectura i el pas previst a R3.",
+      "src/Database.php mostra centralització de la connexió i consultes preparades en els fluxos.",
+      "docs/r2-ampliacio.md: no present segons repository_manifest; declaració de l'ampliació nul·la."
+    ],
+    "presentation_checks": [
+      "Cal presentar docs/r2-ampliacio.md amb una millora integrada sobre el repte complet.",
+      "Cal enllaçar-hi implementació i proves específiques i explicar què es defensarà oralment.",
+      "La revisió docent ha de confirmar primer el nucli complet del Repte 2."
+    ]
+  }
+}

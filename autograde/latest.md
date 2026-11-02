@@ -3,51 +3,73 @@
 - Repositori: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Alumne: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Grup: `2DAW-A`
-- Autocorrecció: `r2-s08-primera-peca-testable-poo-composer`
-- Commit avaluat: `9f108c60753baf8304b58605e449f8919a4f5477`
+- Autocorrecció: `r2-s09-persistencia-minima-bbdd-php`
+- Commit avaluat: `cf4dbe9465e90b2a4eb131cf1e31593b0e35f892`
 - Motor: `openai`
-- Nota provisional: **10/10**
-- Suma de dimensions: **10/10**
-- Confiança: **0.96**
-- Requereix revisió docent: **No**
+- Nota provisional: **9.25/10**
+- Suma de dimensions: **9.25/10**
+- Confiança: **0.91**
+- Requereix revisió docent: **Sí**
 
 ## Feedback
 
-**Resultat provisional: 10/10.** Has implementat una primera peça POO real i testable: `App\ReglaEstatReserva` es carrega amb Composer, no depén del flux HTTP i té tres casos PHPUnit executats amb èxit. També has documentat una prova de no regressió de la reserva, el registre d'IA i una traçabilitat clara en diversos commits. Per a R3, el següent pas assumible és separar el processament de `src/reserva.php` de la presentació.
+## Resultat provisional
+
+La persistència mínima està pràcticament completa i ben demostrada: reserves guardades en MySQL amb PDO, `INSERT` i `SELECT` preparats, configuració separada i evidències de supervivència en l'historial i phpMyAdmin.
+
+Per al tancament docent cal revisar directament `database/schema.sql`, perquè el fitxer consta al manifest però no s'ha inclòs el seu contingut, i completar el camp de comprovació de `docs/ai-log.md`. També seria positiu afegir un test executable específic de la persistència.
+
+**Proposta d'ampliació:** no presentada formalment perquè falta `docs/r2-ampliacio.md`.
+
+## Proposta d’ampliació del repte (pendent de validació docent)
+
+Proposta: **0/1**. No suma a la nota del microrepte.
+
+No s'ha presentat formalment la candidatura d'ampliació requerida: el manifest indica que docs/r2-ampliacio.md no existeix i la declaració és nul·la. Les millores de PDO i persistència són el nucli obligatori de R2M9, no una ampliació acreditable.
+
+- README.md descriu la persistència PDO, l'alta, la lectura i el pas previst a R3.
+- src/Database.php mostra centralització de la connexió i consultes preparades en els fluxos.
+- docs/r2-ampliacio.md: no present segons repository_manifest; declaració de l'ampliació nul·la.
+
+- Cal presentar docs/r2-ampliacio.md amb una millora integrada sobre el repte complet.
+- Cal enllaçar-hi implementació i proves específiques i explicar què es defensarà oralment.
+- La revisió docent ha de confirmar primer el nucli complet del Repte 2.
+
 
 ## Puntuació per dimensions
 
 | Dimensió | Punts | Comentari |
 |---|---:|---|
-| functional_resolution | 5/5 | Verificats Composer i autoload PSR-4 a src/composer.json i src/bootstrap.php, la classe src/ReglaEstatReserva.php i la integració des de src/reserva.php; el flux de reserva continua funcionant segons evidence/r2m8/verificacio.txt. |
-| verification | 1/1 | tests/ReglaEstatReservaTest.php comprova tres casos de la regla amb PHPUnit i evidence/r2m8/verificacio.txt registra 3 tests i 3 assercions correctes, a més de la prova manual de no regressió web. |
-| traceability | 0.5/0.5 | Hi ha una seqüència clara de commits actius per a autoload i classe, proves, documentació i correcció final: c6ac0e9, c36a46a, e28457b i 71549f5. |
-| documentation | 1/1 | README.md i evidence/r2m8/verificacio.txt expliquen què fa la classe, com executar PHPUnit, els resultats obtinguts, la no regressió i el pas pendent per a R3. |
-| ai_usage | 0.5/0.5 | docs/ai-log.md registra la consulta actual de R2M8, l'ajuda rebuda, les decisions acceptades o descartades i la verificació pròpia. |
-| code_quality | 2/2 | src/ReglaEstatReserva.php encapsula una regla real mitjançant paràmetres tipats i no usa HTML, superglobals ni la capa web; tests/ReglaEstatReservaTest.php la prova de manera aïllada. |
+| functional_resolution | 4.5/5 | La connexió PDO, l'INSERT de reserves i el SELECT de l'historial estan verificables en src/Database.php, src/reserva.php i src/historial.php, amb evidència visual de persistència. database/schema.sql consta al manifest i és referenciat, però el seu contingut no ha sigut inspeccionat en el fragment recollit. |
+| verification | 1/1 | README.md, evidence/r2m9/verificacio.txt i les captures mostren una alta amb el nom Marc D'Alcoi, la lectura posterior i la presència dels registres en MySQL/phpMyAdmin. |
+| traceability | 0.5/0.5 | Hi ha diversos commits R2M9 diferenciats per esquema, connexió, alta/lectura, documentació i ajust de configuració, culminats amb la integració. |
+| documentation | 1/1 | README.md documenta Docker Compose, la creació manual de la taula, la configuració local, les rutes d'alta i lectura i l'evolució prevista per a R3. |
+| ai_usage | 0.25/0.5 | docs/ai-log.md identifica la consulta, l'intent inicial, l'ajuda acceptada i la decisió tècnica, però el camp final de comprovació queda inacabat en l'evidència recollida. |
+| code_quality | 2/2 | src/Database.php centralitza PDO, desactiva les emulated prepares i configura errors; src/reserva.php i src/historial.php usen prepare/execute. La configuració real queda fora del repositori i només s'aporten fitxers example. |
 
 ## Puntuació per RA
 
 | RA | Nota | CA | Comentari |
 |---|---:|---|---|
-| RA3 | 10/10 | RA3.d, RA3.g | La solució declara i carrega dependències, encapsula una regla de domini en una classe testable i aporta proves unitàries i de flux amb evidències reproduïbles. |
+| RA6 | 9.25/10 | RA6.a, RA6.b, RA6.c, RA6.d, RA6.f | La persistència mínima real de reserves queda implementada amb MySQL/PDO, esquema referenciat, configuració separada, alta, lectura, consultes preparades, evidències i traçabilitat; resta pendent inspeccionar directament el contingut de database/schema.sql i completar la comprovació de l'AI log. |
 
 ## Punts forts
 
-- Classe de domini simple, real i independent del navegador o de les superglobals.
-- Autoload PSR-4 i PHPUnit documentats i integrats en el projecte.
-- Proves unitàries amb tres escenaris i comprovació explícita de no regressió del flux de reserva.
-- Traçabilitat especialment clara mitjançant commits diferenciats per implementació, proves, documentació i correcció.
+- Persistència real d'una dada significativa del domini: reserves de serveis biomecànics.
+- Consultes preparades en INSERT i SELECT, inclosa una prova amb una cometa simple.
+- Connexió centralitzada i separació de credencials mitjançant database.example.php i fitxer local ignorat.
+- Evidències visuals coherents amb les dades persistides en la web i en phpMyAdmin.
 
 ## Millores recomanades
 
-- La prova de no regressió del flux web està documentada com a prova manual, no com un test funcional automatitzat específic de reserva.
-- La integració continua concentrant processament i presentació en src/reserva.php, aspecte que queda raonablement identificat com a treball futur d'arquitectura.
+- El contingut de database/schema.sql consta com a present però no ha sigut inspeccionat directament en el payload.
+- La comprovació final de docs/ai-log.md queda incompleta.
+- No s'ha aportat un test executable específic de persistència; la verificació és manual i visual.
 
 ## Com millorar les bones pràctiques de programació
 
-- **Prioritat mitjana — src/reserva.php:** El fitxer combina autenticació, lectura de la petició, validació, pujada de fitxers, càlcul de la regla i renderització HTML en un únic flux llarg. En una iteració posterior, extraure primer el processament de la reserva a una funció o servei petit que reba dades ja normalitzades i deixar en el fitxer només la coordinació i la vista.
-- **Prioritat baixa — src/ReglaEstatReserva.php:** La classe és curta i correcta, però no declara strict_types mentre el test sí que ho fa a tests/ReglaEstatReservaTest.php. Afegir declare(strict_types=1) a la classe i mantindre el mateix criteri en els fitxers PHP nous per fer més explícits els contractes dels paràmetres tipats.
+- **Prioritat mitjana — src/Database.php: bloc catch de PDOException:** La RuntimeException incorpora directament $e->getMessage(), que pot exposar detalls interns de connexió en una resposta si arriba a la capa web. Registrar el detall tècnic en un log del servidor i retornar a l'usuari un missatge genèric de connexió fallida.
+- **Prioritat baixa — src/reserva.php i src/historial.php:** Les dues pàgines obtenen la connexió i executen directament la consulta dins de scripts que també contenen la presentació HTML. En una iteració posterior, extreure les operacions de reserva i historial a funcions o una classe de servei/repositori menuda, mantenint les plantilles centrades en la presentació.
 
 ---
 
