@@ -2,9 +2,9 @@
 require_once __DIR__ . '/bootstrap.php';
 
 
-$serveis_valids = ['Estudi Biomecànic Complet', 'Ajust de cales ràpid', 'Sessió de Fisioteràpia'];
+$cataleg = new \App\clase\CatalegServeis();
 $cookie_bruta = $_COOKIE['preferencia_servei'] ?? null;
-$servei_recomanat = in_array($cookie_bruta, $serveis_valids, true) ? $cookie_bruta : null;
+$servei_recomanat = in_array($cookie_bruta, $cataleg->obtenirNomsFormals(), true) ? $cookie_bruta : null;
 ?>
 <!DOCTYPE html>
 <html lang="ca">

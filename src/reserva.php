@@ -2,7 +2,6 @@
 require_once __DIR__ . '/bootstrap.php';
 require_once __DIR__ . '/auth.php';
 
-
 if (!estaAutenticat()) {
     http_response_code(403);
     require __DIR__ . '/403.php';
@@ -12,81 +11,50 @@ if (!estaAutenticat()) {
 $error = '';
 $reserva_guardada = null;
 
-
 if (isset($_POST['netejar_esborrany'])) {
     unset($_SESSION['esborrany_reserva']);
     header("Location: reserva.php");
     exit;
 }
 
+$user_agent  = $_SERVER['HTTP_USER_AGENT'] ?? '';
+$dispositiu  = (strpos(strtolower($user_agent), 'mobi') !== false) ? 'Mòbil' : 'Escriptori';
 
-$user_agent = $_SERVER['HTTP_USER_AGENT'] ?? '';
-$dispositiu = (strpos(strtolower($user_agent), 'mobi') !== false) ? 'Mòbil' : 'Escriptori';
-
-
-$nom_ciclista = $_POST['nom'] ?? $_SESSION['esborrany_reserva']['nom'] ?? '';
-$tipus_servei = $_POST['servei'] ?? $_SESSION['esborrany_reserva']['servei'] ?? '';
+$nom_ciclista       = $_POST['nom']       ?? $_SESSION['esborrany_reserva']['nom']    ?? '';
+$tipus_servei       = $_POST['servei']    ?? $_SESSION['esborrany_reserva']['servei'] ?? '';
 $accepta_condicions = $_POST['condicions'] ?? null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['netejar_esborrany'])) {
 
-
     $_SESSION['esborrany_reserva'] = [
-        'nom' => $nom_ciclista,
-        'servei' => $tipus_servei
+        'nom'    => $nom_ciclista,
+        'servei' => $tipus_servei,
     ];
 
-    $serveis_permesos = ['estudi_complet', 'ajust_cales', 'fisioterapia'];
+    $servei = new \App\clase\ReservaService(
+        new \App\clase\CatalegServeis(),
+        new \App\clase\ReservaRepository(\App\clase\Database::connect()),
+        new \App\ReglaEstatReserva()
+    );
 
-    if (empty(trim($nom_ciclista))) {
-        $error = "El nom no pot estar buit.";
-    } elseif (!in_array($tipus_servei, $serveis_permesos, true)) {
-        $error = "El servei seleccionat no és vàlid.";
-    } elseif ($accepta_condicions !== 'acceptat') {
-        $error = "Has d'acceptar les condicions del centre.";
-    } else {
+    try {
+        $reserva_guardada = $servei->processar(
+            [
+                'nom'       => $nom_ciclista,
+                'servei'    => $tipus_servei,
+                'condicions' => $accepta_condicions,
+                'email'     => $_SESSION['user_id'],
+            ],
+            $_FILES['justificant'] ?? null
+        );
 
-        $resultat_fitxer = processarFitxerAdjunt($_FILES['justificant'] ?? null);
+        unset($_SESSION['esborrany_reserva']);
+        setcookie('preferencia_servei', $reserva_guardada['servei_detall'], time() + (86400 * 30), '/');
 
-        if (!empty($resultat_fitxer['error'])) {
-            $error = $resultat_fitxer['error'];
-        } else {
-            $nom_arxiu_pujat = $resultat_fitxer['nom_fitxer'];
-            
-            $info_servei = obtenirInfoServei($tipus_servei);
-            
-            $reglaEstat = new \App\ReglaEstatReserva();
-            $estat_calculat = $reglaEstat->avaluar($info_servei['prioritat'], $nom_arxiu_pujat);
-
-
-            $pdo = \App\Database::connect();
-            $stmt = $pdo->prepare(
-                'INSERT INTO reserves (usuari_email, nom_ciclista, servei, estat, fitxer_adjunt) 
-                 VALUES (:email, :nom, :servei, :estat, :fitxer)'
-            );
-            $stmt->execute([
-                'email'  => $_SESSION['user_id'],
-                'nom'    => $nom_ciclista,
-                'servei' => $info_servei['nom_format'],
-                'estat'  => $estat_calculat,
-                'fitxer' => $nom_arxiu_pujat ?: 'Cap'
-            ]);
-
-            $reserva_guardada = [
-                'nom' => $nom_ciclista,
-                'servei_detall' => $info_servei['nom_format'],
-                'durada' => $info_servei['temps_estimat'],
-                'recomanacions' => $info_servei['recomanacions'],
-                'estat' => $estat_calculat,
-                'fitxer_adjunt' => $nom_arxiu_pujat ?: 'Sense adjunt',
-                'data_registre' => date('d/m/Y H:i:s')
-            ];
-
-            unset($_SESSION['esborrany_reserva']);
-
-
-            setcookie('preferencia_servei', $info_servei['nom_format'], time() + (86400 * 30), '/');
-        }
+    } catch (\InvalidArgumentException $e) {
+        $error = $e->getMessage();
+    } catch (\RuntimeException $e) {
+        $error = $e->getMessage();
     }
 }
 ?>

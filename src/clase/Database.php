@@ -1,5 +1,5 @@
 <?php
-namespace App;
+namespace App\clase;
 
 use PDO;
 use PDOException;
@@ -7,7 +7,7 @@ use RuntimeException;
 
 class Database {
     public static function connect(): PDO {
-        $configPath = __DIR__ . '/config/database.php';
+        $configPath = __DIR__ . '/../config/database.php';
         
         if (!file_exists($configPath)) {
             throw new RuntimeException("Falta el fitxer de configuració config/database.php");

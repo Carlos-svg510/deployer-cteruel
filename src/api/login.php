@@ -10,9 +10,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-
 $raw_input = file_get_contents('php://input');
-$input = json_decode($raw_input, true);
+$input     = json_decode($raw_input, true);
 
 if ($input === null || !is_array($input)) {
     http_response_code(400);
@@ -20,24 +19,19 @@ if ($input === null || !is_array($input)) {
     exit;
 }
 
-$email = $input['email'] ?? '';
+$email    = $input['email']    ?? '';
 $password = $input['password'] ?? '';
 
 if (verificarLogin($email, $password)) {
-    $token = bin2hex(random_bytes(16));
-    
-    $usuaris = obtenirUsuaris();
-    $usuaris[$email]['api_token'] = $token;
-
-    file_put_contents(BASE_PATH . '/usuaris.json', json_encode($usuaris, JSON_PRETTY_PRINT), LOCK_EX);
+    $tokenService = new \App\clase\TokenService(new \App\clase\UsuarioStore());
+    $token = $tokenService->generarIGuardar($email);
 
     http_response_code(200);
     echo json_encode([
         'missatge' => 'Login correcte',
-        'token' => $token
+        'token'    => $token,
     ]);
 } else {
     http_response_code(401);
     echo json_encode(['error' => 'Credencials incorrectes']);
 }
-?>

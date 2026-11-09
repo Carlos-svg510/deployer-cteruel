@@ -2,18 +2,14 @@
 require_once __DIR__ . '/bootstrap.php';
 require_once __DIR__ . '/auth.php';
 
-
 if (!estaAutenticat()) {
     http_response_code(403);
     require __DIR__ . '/403.php';
     exit;
 }
 
-
-$pdo = \App\Database::connect();
-$stmt = $pdo->prepare('SELECT * FROM reserves WHERE usuari_email = :email ORDER BY data_registre DESC');
-$stmt->execute(['email' => $_SESSION['user_id']]);
-$reserves = $stmt->fetchAll();
+$repository = new \App\clase\ReservaRepository(\App\clase\Database::connect());
+$reserves   = $repository->obtenirPerUsuari($_SESSION['user_id']);
 ?>
 <!DOCTYPE html>
 <html lang="ca">
