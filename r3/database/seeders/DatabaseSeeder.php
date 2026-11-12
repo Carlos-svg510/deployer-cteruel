@@ -2,24 +2,22 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+
+// DatabaseSeeder és el punt d'entrada de tots els seeders.
+// Quan executem 'php artisan db:seed', Laravel crida este fitxer,
+// que al seu torn crida els seeders en l'ordre que definim.
+// L'ORDRE IMPORTA: ServeiSeeder primer perquè ReservaSeeder el necessita.
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // $this->call() executa un seeder concret.
+        // Passem un array per executar-los en ordre seqüencial.
+        $this->call([
+            ServeiSeeder::class,  // 1r: crea els serveis (necessaris per les reserves)
+            ReservaSeeder::class, // 2n: crea usuaris i reserves (depèn dels serveis)
         ]);
     }
 }
