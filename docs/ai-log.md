@@ -2,12 +2,12 @@
 Consulta la [guia d’ús i emplenament](guia-ia.md). 
 L'històric s'arxiva a `docs/ai-log-history.md`.
 
-### Consulta — R2M9 — Persistència i PDO
-* **Data i ferramenta:** 29/10/2026, Gemini.
-* **Dubte o objectiu:** Com extreure la connexió de BBDD perquè no queden secrets pujats a GitHub i com inserir les reserves.
-* **Teoria o apunts consultats:** Ús de PDO per a BBDD en PHP, preparació de consultes per evitar injeccions de codi (`prepare`/`execute`), i l'ús del patró de configuració fora del repositori.
-* **Intent propi abans de preguntar:** Tenia previst ficar la contrasenya del root de Docker directament dins del fitxer de codi.
-* **Pregunta principal literal:** "Com separe la configuració de connexió del codi principal per evitar pujar secrets, i com guarde el nom d'un usuari com `Marc D'Alcoi` sense que les cometes trenquen la sentència SQL?"
-* **Ajuda rebuda:** Gemini m'ha ensenyat a utilitzar un fitxer `config/database.php` exclòs pel `.gitignore`, i un `database.example.php` públic. A més, hem aplicat els *Prepared Statements* de PDO.
-* **Què he acceptat i què he descartat:** He implementat l'alta (INSERT) i la lectura posterior (SELECT a `historial.php`). S'ha descartat utilitzar llibreries de fitxers `.env` o ORM complexes per mantindre la simplicitat exigida en R2.
-* **Com ho he comprovat:**
+### Consulta — R3M1 — Arrencada del nou projecte
+* **Data i ferramenta:** 09/11/2026, Antigravity (Agent IA).
+* **Dubte o objectiu:** Com crear el primer flux de Laravel (Ruta -> Controlador -> Servei -> Vista) per entendre l'arquitectura MVC i preparar el healthcheck del R3M1.
+* **Teoria o apunts consultats:** Apunts de R3 sobre el recorregut d'una petició a Laravel i la separació de responsabilitats.
+* **Intent propi abans de preguntar:** Tenia Laravel instal·lat a la carpeta `r3/` però no tenia clar on col·locar la lògica de negoci (Servei) separada del Controlador.
+* **Pregunta principal literal:** "Actúa como un desarrollador experto en Laravel y educador. El objetivo es configurar la ruta de healthcheck / demostración del recorrido... (Prompt complet per crear RecorregutController, Service i Blade amb comentaris fàcils per a examen oral)".
+* **Ajuda rebuda:** L'agent ha generat els fitxers a les carpetes correctes de l'arquitectura de Laravel (`app/Http/Controllers`, `app/Services`, `resources/views`, `routes/web.php`) i ha comentat el codi de forma didàctica.
+* **Què he acceptat i què he descartat:** He acceptat l'estructura generada perquè compleix exactament amb el patró d'enrutament demanat als apunts del professor.
+* **Com ho he comprovat:** Obrint la ruta `http://localhost/recorregut` amb Docker Sail encès i verificant que els paràmetres arriben a la vista.
