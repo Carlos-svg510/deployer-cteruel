@@ -1,0 +1,13 @@
+# Verificació R3M1 - Arrencada del nou projecte (Laravel)
+
+## Prova de la Ruta Inicial (Recorregut MVC)
+- Comandament/Acció: Obrir al navegador `http://localhost/recorregut?nom=Carlos` (assumint que Sail corre al port 80).
+- Resultat esperat: S'ha de mostrar una pàgina web renderitzada pel servidor.
+- Resultat real: La pàgina es mostra correctament. Apareix el text: "Hola Carlos, la petició ha recorregut tot el framework." i es mostra l'hora actual calculada pel servei.
+
+El recorregut confirmat és: 
+Navegador -> web.php (Ruta) -> RecorregutController (Controlador) -> RecorregutService (Servei) -> recorregut.blade.php (Vista).
+
+## Prova de Seguretat del .env.example
+- El fitxer `r3/.env.example` ha estat revisat.
+- Resultat: Conté les claus necessàries per entendre l'arquitectura, però cap contrasenya real de producció (DB_PASSWORD està buit/genèric).
