@@ -29,4 +29,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // RELACIÓ: Un User té moltes Reserves (1 → N)
+    // hasMany significa "té molts/moltes"
+    // Laravel busca 'user_id' a la taula 'reserves' per connectar-les
+    public function reserves()
+    {
+        return $this->hasMany(Reserva::class);
+    }
 }
