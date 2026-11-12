@@ -1,59 +1,59 @@
 {
   "challenge_id": "r3-s01-arrencada-nou-projecte",
   "student": "batoi-dwes-2026/microreptes-a-carlos-svg510",
-  "commit": "97ea205489355eaece6f5aa498a3bef2bfa67753",
-  "final_score_over_10": 3.5,
-  "raw_score_over_10": 3.5,
-  "applied_cap": 5,
+  "commit": "96b2548e03359e3d40a5b95f03c2941fc45e8d98",
+  "final_score_over_10": 7.05,
+  "raw_score_over_10": 7.05,
+  "applied_cap": 8,
   "applied_hard_rules": [
     {
-      "rule_index": 0,
-      "reason": "El README.md declara un projecte Laravel en r3/, però el manifest no mostra cap carpeta r3 ni fitxers de Laravel; el projecte inspeccionable és PHP amb Apache en docker-compose.yml i no es pot verificar un framework arrancable."
+      "rule_index": 3,
+      "reason": "La configuració sense secrets es declara a `README.md` i `evidence/r3m1/verificacio.txt`, però el `.env.example` de `r3/` consta en l’historial i no ha pogut ser inspeccionat directament en els fitxers recollits."
     }
   ],
   "provisional": true,
   "dimension_scores": [
     {
       "id": "functional_resolution",
-      "score": 1.5,
+      "score": 3.5,
       "max_score": 5,
-      "reason": "docker-compose.yml defineix un servei PHP/Apache i src/index.php és una entrada web existent, però no s'ha verificat el projecte Laravel declarat ni la ruta /recorregut, que el README situa en fitxers absents del manifest."
+      "reason": "Hi ha evidència textual d’un projecte Laravel, Docker Sail i la ruta `/recorregut`, però el payload no inclou els fitxers actuals de `r3/routes`, controlador, servei ni vista per verificar-ne l’arrencada real."
     },
     {
       "id": "verification",
-      "score": 0,
+      "score": 0.5,
       "max_score": 1,
-      "reason": "README.md descriu una comprovació, però no s'ha aportat evidence/r3m1/verificacio.txt ni cap prova activa executable o log d'arrencada; el path és referenciat però no figura entre els fitxers recollits."
+      "reason": "`evidence/r3m1/verificacio.txt` descriu una prova manual reproduïble i un resultat observat, però no aporta log d’execució ni permet contrastar el codi de la ruta en la recollida actual."
     },
     {
       "id": "traceability",
-      "score": 0.25,
+      "score": 0.45,
       "max_score": 0.5,
-      "reason": "Hi ha un commit actiu descriptiu, docs(r3m1), però només modifica README.md i no mostra una seqüència d'inici, implementació i verificació ni temps aproximat específic de R3M1."
+      "reason": "La seqüència de commits R3M1 inclou documentació, pujada del projecte, evidència i integració, amb dates i missatges prou descriptius."
     },
     {
       "id": "documentation",
-      "score": 0.5,
+      "score": 0.9,
       "max_score": 1,
-      "reason": "README.md inclou comparativa, esquema R2/R3, dos casos d'ús i instruccions, però la documentació contradic el repositori inspeccionable: referencia r3/, Laravel Sail, .env.example i evidence/r3m1/verificacio.txt que no s'han pogut inspeccionar; tampoc explicita clarament quin cas prové de R2."
+      "reason": "`README.md` documenta Laravel davant Node/Express, l’abans/després respecte de R2, dos casos d’ús, el cas server-rendered i les instruccions bàsiques; queda pendent inspeccionar directament el `.env.example` i la configuració Laravel."
     },
     {
       "id": "ai_usage",
-      "score": 0,
+      "score": 0.5,
       "max_score": 0.5,
-      "reason": "No hi ha un registre d'IA específic de R3M1 verificable. docs/ai-log.md només mostra una entrada de R2M9 i evidence_summary.ai_log és null."
+      "reason": "`docs/ai-log.md` registra la consulta R3M1, l’ajuda rebuda, les decisions acceptades i la comprovació de la ruta."
     },
     {
       "id": "code_quality",
-      "score": 1.25,
+      "score": 1.2,
       "max_score": 2,
-      "reason": "El codi PHP inspeccionable mostra una certa separació en classes com ReservaService, ReservaRepository i CatalegServeis, i usa validació i configuració d'exemple. Tanmateix, correspon a l'aplicació PHP anterior i no acredita la base de framework ni l'abast inicial declarat per a R3M1."
+      "reason": "La documentació descriu una separació Ruta-Controlador-Servei-Vista i un abast inicial acotat, però el codi actiu de Laravel no està inclòs en els fragments inspeccionables; el `docker-compose.yml` visible correspon al projecte PHP anterior i no permet confirmar la configuració efectiva de R3."
     }
   ],
   "ra_scores": [
     {
       "ra_id": "RA5",
-      "score": 3.5,
+      "score": 7.05,
       "assessed_ca": [
         "RA5.a",
         "RA5.b",
@@ -61,48 +61,39 @@
         "RA5.d",
         "RA5.e"
       ],
-      "reason": "Hi ha una proposta documental de stack, configuració i casos d'ús en README.md, però el projecte i la ruta de framework declarats no concorden amb els fitxers inspeccionables i falta una verificació activa de R3M1."
+      "reason": "La proposta documenta l’elecció i l’arrencada d’un framework, l’entorn Docker, la ruta inicial, la comparativa, l’esquema R2-R3, els casos d’ús i l’ús d’IA. La nota queda limitada per la manca d’inspecció directa dels fitxers actuals de `r3/` en el payload."
     }
   ],
   "strengths": [
-    "README.md identifica el microrepte R3M1 i dona instruccions generals d'execució.",
-    "docker-compose.yml i src/index.php aporten una base PHP/Apache amb una entrada web real.",
-    "El README delimita que les migracions i la persistència de Laravel quedarien per a R3M2, sense exigir-les ara.",
-    "El codi inspeccionable inclou separació parcial entre serveis, repositori i accés a dades."
+    "README.md identifica clarament el microrepte R3M1 i enllaça l’evidència específica.",
+    "La comparativa Laravel davant Node/Express aporta avantatges concrets de convencions MVC, ORM i autenticació.",
+    "L’abast està ben delimitat: es prepara l’arquitectura inicial i es deixa la persistència per a R3M2.",
+    "Hi ha registre d’IA específic i una verificació manual de la ruta inicial."
   ],
   "weaknesses": [
-    "El README declara Laravel/Sail i una carpeta r3/, però el manifest no conté eixa estructura; la documentació i el codi lliurat són contradictoris.",
-    "No s'ha pogut verificar evidence/r3m1/verificacio.txt, una prova executable o un log de resposta de la ruta inicial activa.",
-    ".env.example consta com a present però no inspeccionat; a més, docker-compose.yml depén de variables d'entorn i no s'ha pogut confirmar la configuració efectiva.",
-    "docs/ai-log.md no conté una entrada del microrepte actual.",
-    "Només hi ha un commit actiu de documentació i no un registre de progrés i tancament funcional de R3M1."
+    "Els fitxers actius de Laravel sota `r3/` apareixen en l’historial, però no en els fragments inspeccionables del commit final.",
+    "La prova declara Sail al port 80, mentre que el projecte Docker visible al repositori arrel exposa el port 8115; cal confirmar quina configuració és la correcta per a R3.",
+    "No hi ha un log d’execució de Docker o una prova automatitzada del healthcheck."
   ],
   "programming_practices": [
     {
       "priority": "alta",
-      "source": "src/reserva.php",
-      "observation": "El mateix fitxer conté control d'accés, lectura i validació de POST, orquestració del servei i una plantilla HTML extensa.",
-      "recommendation": "Mantindre el controlador limitat a rebre la petició i delegar la preparació de dades a un servei o view model, separant la vista en un fitxer de plantilla."
+      "source": "README.md, apartat `Com executar-lo`",
+      "observation": "Les instruccions indiquen copiar `.env.example` a `.env`, però no mostren l’ordre concreta ni una comprovació de `docker compose ps` o dels logs si l’arrencada falla.",
+      "recommendation": "Afegir les ordres completes de preparació i una comprovació observable, per exemple copiar l’entorn, arrencar el servei i consultar la ruta amb el port definit per `r3/`."
     },
     {
       "priority": "mitjana",
-      "source": "src/clase/Database.php",
-      "observation": "El missatge d'error de connexió concatena i exposa `$e->getMessage()`, que pot revelar detalls interns de la base de dades a l'usuari.",
-      "recommendation": "Registrar l'excepció en un log del servidor i retornar un missatge neutre a la capa web, especialment fora de desenvolupament."
-    },
-    {
-      "priority": "baixa",
-      "source": "src/clase/ReservaService.php",
-      "observation": "`processar()` concentra validació, tractament de fitxers, càlcul d'estat, persistència i compensació d'errors.",
-      "recommendation": "Extreure la validació de l'entrada i el tractament del fitxer a serveis menuts amb responsabilitats clares, mantenint `processar()` com a orquestrador."
+      "source": "README.md, taula `Evidències i fitxers a revisar`",
+      "observation": "La referència a `.env.example` no inclou el path `r3/.env.example`, i pot confondre’l amb el `.env.example` de l’arrel que consta com a present però no inspeccionat.",
+      "recommendation": "Enllaçar explícitament `r3/.env.example`, `r3/compose.yaml` i els fitxers de la ruta inicial perquè la documentació siga traçable amb l’estructura real."
     }
   ],
   "blocking_flags": [
-    "La implementació declarada com a Laravel/Sail no apareix en el manifest inspeccionable.",
-    "Falta una evidència activa i verificable d'arrencada de R3M1.",
-    "La configuració .env.example està present però no inspeccionada."
+    "El codi actual de Laravel sota `r3/` no ha estat inclòs en la recollida inspeccionable.",
+    "La configuració Docker visible directament correspon al projecte PHP anterior i no confirma l’entorn Laravel descrit al README."
   ],
   "teacher_review_required": true,
-  "confidence": 0.68,
-  "short_feedback_md": "La proposta documental de R3M1 és clara, però no concorda amb el repositori inspeccionable: el README parla de Laravel en `r3/` i de `evidence/r3m1/verificacio.txt`, mentre que el manifest mostra PHP/Apache en `src/` i no recull eixes peces. Es reconeix la base Docker i l'entrada `src/index.php`, però cal revisió docent per confirmar si hi ha fitxers no recollits o si s'ha lliurat accidentalment l'estat anterior. Cal afegir la implementació real del framework, una prova reproduïble d'arrencada, el registre d'IA de R3M1 i evidències coherents amb el README."
+  "confidence": 0.72,
+  "short_feedback_md": "La documentació i la traçabilitat de R3M1 són bones, i descriuen un Laravel amb Sail, ruta inicial, comparativa, esquema R2→R3 i dos casos d’ús. La valoració és provisional perquè el payload no permet inspeccionar els fitxers actuals de `r3/`; cal revisió docent per confirmar `r3/compose.yaml`, `r3/.env.example`, la ruta `/recorregut` i l’arrencada real. També convé aclarir la diferència entre el port 80 indicat i el `8115:80` del compose visible a l’arrel."
 }
