@@ -20,6 +20,17 @@ En R3M1 es deixa el projecte arrancable i s'identifica on quedaran catàleg, reg
 - `Reserva` conserva franja o data, estat, observacions i ruta de l'adjunt si continua sent necessari.
 - Seeder amb dos usuaris, servicis i reserves en estats diferents.
 
+### Per tindre R3M2 complet
+
+- Assegura primer que el codi font de Laravel d'R3 està versionat i disponible en una còpia neta; la documentació no substituïx una carpeta `r3/` absent o ignorada.
+- Crea personalment les migracions i models Eloquent mínims de `Usuari`, `Servei` i `Reserva`, amb les relacions necessàries per als dos fluxos.
+- Decideix si l'adjunt és realment necessari en R3M2; si no alimenta la primera lectura, deixa'l fora del model mínim.
+- Prepara seeders amb dos usuaris, diversos servicis i reserves en estats diferents.
+- Fes una lectura Eloquent real per mostrar un catàleg de servicis o un llistat de reserves; no uses dades fixes al controlador o Blade.
+- Verifica en una BBDD de prova buida la reconstrucció, la càrrega i la lectura, i registra les ordres i el resultat a `docs/r3m2.md`, `evidence/r3m2/` i `docs/ai-log.md`.
+
+**Criteri de finalització:** el projecte clonat pot executar les migracions i seeders i mostrar dades relacionades de servicis/reserves. Encara no cal construir el formulari complet, la cancel·lació, els permisos ni una API.
+
 ## R3M3 · Primer flux: crear una reserva
 
 El recorregut ha d'incloure catàleg real, formulari, validació de camps i fitxer, regla d'estat, alta associada a l'usuari, redirecció i historial actualitzat.
