@@ -1,0 +1,11 @@
+# Verificació R3M2 - Persistència Mínima (Migracions i Seeders)
+
+## Prova de Reconstrucció (Reset de la Base de Dades)
+- Comandament executat des de `r3/`: `./vendor/bin/sail artisan migrate:fresh --seed`
+- Resultat (Log d'execució visible): S'han esborrat totes les taules (Dropping all tables successfully), s'han tornat a crear (users, serveis, reserves) i s'han omplert amb dades de prova (Database seeding completed successfully).
+- Aquesta acció demostra que l'esquema és 100% reproduïble.
+
+## Prova de Lectura (Flux de Dades Server-Rendered)
+- Acció: Obrir al navegador `http://localhost:8080/historial-demo`.
+- Resultat: El `HistorialDemoController` ha usat l'ORM Eloquent per recuperar els registres reals (SELECT) de la taula `serveis` i `reserves` i els ha enviat a la vista Blade. 
+- Les dades de la BBDD es mostren correctament per pantalla en HTML, validant la lectura efectiva i les relacions Eloquent (`hasMany`/`belongsTo`).

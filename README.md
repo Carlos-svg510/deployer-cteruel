@@ -1,4 +1,4 @@
-# Centre de Biomecànica Ciclista — R3M1
+# Centre de Biomecànica Ciclista — R3M2
 
 El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a ciclistes.
 
@@ -6,46 +6,51 @@ El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a
 
 | Camp | Valor |
 |---|---|
-| Microrepte | R3M1 — Arrencada del nou projecte (Framework) |
-| Què he fet | He deixat preparada l'estructura base usant **Laravel**. S'ha configurat Docker (Sail), un `.env.example` sense secrets, i s'ha creat una ruta de demostració que recorre tota l'arquitectura MVC (Ruta -> Controlador -> Servei -> Vista Blade). També he documentat els casos d'ús i l'esquema de canvi de R2 a R3. |
-| Com provar-ho | Tindre els ports lliures, arrancar Sail i entrar a `http://localhost/recorregut?nom=Profe`. S'ha de veure la vista renderitzada correctament. |
-| Evidències i fitxers a revisar | Codi a `r3/`, `.env.example`, rutes a `r3/routes/web.php`, [AI log actual](docs/ai-log.md), i [Log de verificació](evidence/r3m1/verificacio.txt). |
+| Microrepte | R3M2 — Persistència mínima amb migracions i seeders |
+| Què he fet | He estructurat la persistència real en Laravel. He creat les **Migracions** per definir l'esquema de BBDD per codi (Usuaris, Serveis, Reserves), els **Models Eloquent** amb les relacions (`hasMany`, `belongsTo`) i els **Seeders** per poblar la base de dades automàticament. A més, he muntat un flux de lectura per demostrar que les dades s'extrauen correctament de MySQL. |
+| Com provar-ho | Accedir a la web: `http://localhost:8080/historial-demo` (Port 8080 de Sail). S'hi veurà el catàleg de serveis i les reserves generades automàticament per la base de dades via Eloquent. |
+| Evidències i fitxers a revisar | Migracions a `r3/database/migrations/`, Models a `r3/app/Models/`, Seeders a `r3/database/seeders/`, Controlador a `r3/app/Http/Controllers/HistorialDemoController.php`, [AI log actual](docs/ai-log.md), i [Log verificació](evidence/r3m2/verificacio.txt). |
 
-## Com executar-lo
+## Com executar el projecte (Nova Arquitectura R3)
 
+L'aplicació ha sigut migrada a **Laravel Sail** (que gestiona els seus propis contenidors Docker). S'ha configurat per utilitzar el port 8080 local per evitar conflictes de xarxa amb instal·lacions Apache natives. Tota l'arquitectura del Repte 3 resideix dins del directori `r3/`.
+
+**Ordres completes de preparació i arrencada en un clon net:**
 ```bash
 cd r3
+cp .env.example .env
 ./vendor/bin/sail up -d
+./vendor/bin/sail artisan key:generate
 ```
-*Si et dona error el port 80, pots canviar `APP_PORT=8080` a l'arxiu `r3/.env`.*
 
 | Servei | Funció | Accés |
 |---|---|---|
-| **web** | Laravel Sail executa l'aplicació | http://localhost/ (o el port configurat) |
-| **db** | Base de dades MySQL (Sail) | Interna (xarxa Docker) |
+| **web** | Laravel Sail executa l'aplicació (MVC) | http://localhost:8080/ |
+| **db** | Base de dades MySQL dedicada per a Laravel | Interna (xarxa Docker Sail) |
 
-Per aturar els serveis: `./vendor/bin/sail down`
+Per aturar els serveis del framework: `./vendor/bin/sail down`
 
-## Instruccions del Checkpoint de Framework (R3M1)
+## Instruccions del Checkpoint de Persistència (BBDD)
 
-S'ha implementat un recorregut inicial per demostrar la correcta arrencada del framework Laravel i la seua arquitectura MVC, abans de començar a migrar tota la lògica de negoci.
+S'ha automatitzat completament la base de dades mitjançant codi PHP, eliminant la dependència de crear taules a mà via PhpMyAdmin o `.sql` manuals com en R2.
 
-**Preparació de l'entorn:**
-El projecte s'ha dissenyat per ser 100% reproduïble. Qualsevol membre de l'equip només ha de clonar el repositori, copiar el `.env.example` a `.env` i executar `sail up -d`. Cap contrasenya real ha estat versionada al `.env.example`.
+**Reconstrucció de la BBDD i dades de prova:**
+Per recrear la base de dades des de zero i omplir-la amb els usuaris, serveis i reserves de prova (seeders), executa aquesta comanda des de la carpeta `r3`:
+```bash
+./vendor/bin/sail artisan migrate:fresh --seed
+```
 
-**Comprovacions realitzades:**
-1. Es realitza una petició a la ruta `/recorregut?nom=Carlos`.
-2. El `RecorregutController` rep la petició, crida a un `RecorregutService` aïllat per calcular la salutació i retorna una vista Blade.
+**Comprovacions realitzades de BBDD:**
+1. Les migracions han creat les taules correctament (sense errors a la consola).
+2. S'ha comprovat que Eloquent llegeix les dades i carrega les relacions al `HistorialDemoController` (`Reserva::with(['user', 'servei'])->get()`), enviant-les a una vista de demostració que funciona com a llistat inicial.
 
-Tota la documentació de verificació d'aquest recorregut es troba guardada a `evidence/r3m1/verificacio.txt`.
+Tota la documentació de verificació, incloent l'evidència de resposta, es troba guardada a `evidence/r3m2/verificacio.txt`.
 
 ## Decisions tècniques i traçabilitat
 
-- **Framework triat:** S'ha elegit **Laravel (PHP)** enfront d'altres alternatives com Node.js/Express, ja que Laravel ens proporciona convencions MVC estrictes des de l'inici, un ORM molt potent (Eloquent) i sistemes integrats d'autenticació necessaris per al nostre domini de reserves.
-- **Esquema Abans (R2) / Després (R3):** En R2 cridàvem directament al fitxer físic (`reserva.php`) amb tota la lògica barrejada. En R3 (Laravel) es declara la ruta a `web.php`, es delega al `Controller`, s'extreu la regla de negoci a un `Service` i es renderitza amb plantilles `Blade`.
-- **2 Casos d'Ús definits per a R3:** 
-  1. *Crear una reserva (Server-rendered):* Formulari amb validació de catàleg i fitxer associat a l'usuari.
-  2. *Gestionar cicle:* Cancel·lar una reserva des de l'historial actualitzant el seu estat a la base de dades.
+- **Esquema Relacional (Models Eloquent):** S'ha definit que un `User` té moltes `Reserva`, un `Servei` té moltes `Reserva`, i una `Reserva` pertany a tots dos (`belongsTo`). Això reflecteix fidelment el negoci de la clínica ciclista. S'ha forçat manualment el nom de les taules amb `protected $table` per evitar les traduccions automàtiques de l'ORM.
+- **Dades Reproduïbles (Seeders):** S'han creat `ServeiSeeder` i `ReservaSeeder` per no dependre mai de dades introduïdes manualment. Qualsevol membre de l'equip pot tindre el mateix entorn de proves en un segon.
+- **Lectura Real (ORM vs Arrays R2):** S'ha abandonat la gestió de JSON i `CatalegServeis` hardcodejat de R2M8. Ara la informació flueix de la BBDD a través d'Eloquent.
 
 ## Registre d'ús d'IA
 
@@ -53,4 +58,4 @@ Registrat a `docs/ai-log.md`. L'històric acumulat de consultes anteriors es man
 
 ## Pròxim pas
 
-De cara a la pròxima iteració (R3M2 - Persistència), es configuraran les Migracions de Laravel per estructurar la base de dades per codi, i es crearan els Models Eloquent i els Seeders per poblar l'aplicació amb dades de prova automàtiques.
+En l'iteració R3M3 (Primer cas d'ús complet), connectarem un formulari complet de frontend creat amb plantilles Blade cap al backend, farem validacions (`Form Requests`) i guardarem la nova reserva oficialment a la base de dades.

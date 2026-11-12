@@ -11,6 +11,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Servei extends Model
 {
+    // $table força Eloquent a usar 'serveis' en lloc de 'serveis' (en aquest cas coincideix,
+    // però ho posem explícit per evitar sorpreses si Laravel intenta pluralitzar en anglès)
+    protected $table = 'serveis';
+
     // $fillable protegeix contra "mass assignment".
     // Només els camps d'esta llista es poden omplir massivament
     // (p.ex. amb Servei::create($request->all())).
