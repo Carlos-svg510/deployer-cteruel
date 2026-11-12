@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 // Importem el controlador perquè Laravel sàpiga on trobar la classe
 use App\Http\Controllers\RecorregutController;
+use App\Http\Controllers\HistorialDemoController;
 
 // Ruta per defecte de Laravel: mostra la pàgina de benvinguda
 Route::get('/', function () {
@@ -18,3 +19,8 @@ Route::get('/', function () {
 // GET /recorregut → crida el mètode index() de RecorregutController
 // Prova-la a: http://localhost:8080/recorregut?nom=Pere
 Route::get('/recorregut', [RecorregutController::class, 'index']);
+
+// Ruta del microrepte R3M2:
+// GET /historial-demo → mostra els serveis i reserves llegits de la BBDD amb Eloquent
+// Prova-la a: http://localhost:8080/historial-demo
+Route::get('/historial-demo', [HistorialDemoController::class, 'index']);

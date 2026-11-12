@@ -1,0 +1,99 @@
+{{-- Vista de demostració per al R3M2.
+     Mostra les dades llegides de la BBDD amb Eloquent.
+     {{ }} imprimeix variables amb protecció XSS automàtica.
+     @foreach ... @endforeach és la sintaxi de bucle de Blade (equivalent a foreach de PHP). --}}
+
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial Demo - R3M2</title>
+    <style>
+        body       { font-family: sans-serif; max-width: 900px; margin: 40px auto; background: #f8fafc; color: #1e293b; }
+        h1, h2     { color: #0f172a; }
+        table      { width: 100%; border-collapse: collapse; margin-bottom: 40px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+        th         { background: #0f172a; color: white; padding: 10px 14px; text-align: left; }
+        td         { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; }
+        tr:last-child td { border-bottom: none; }
+        .badge     { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 999px; font-size: .8rem; }
+        .badge.pendent { background: #fef9c3; color: #854d0e; }
+    </style>
+</head>
+<body>
+
+    <h1>📊 Historial Demo — R3M2</h1>
+    <p>Dades llegides directament de la base de dades amb Eloquent ORM.</p>
+
+    {{-- ── SECCIÓ 1: Serveis ─────────────────────────────────────────── --}}
+    <h2>🔧 Serveis disponibles</h2>
+
+    {{-- $serveis és la col·lecció que ens ha passat el controlador --}}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Durada</th>
+                <th>Prioritat</th>
+                <th>Recomanacions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{-- @foreach recorre la col·lecció element per element --}}
+            @foreach ($serveis as $servei)
+                <tr>
+                    <td>{{ $servei->id }}</td>
+                    <td>{{ $servei->nom }}</td>
+                    <td>{{ $servei->durada }}</td>
+                    <td>{{ $servei->prioritat }}</td>
+                    <td>{{ $servei->recomanacions }}</td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+
+    {{-- ── SECCIÓ 2: Reserves ────────────────────────────────────────── --}}
+    <h2>📋 Reserves registrades</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuari</th>
+                <th>Correu</th>
+                <th>Servei</th>
+                <th>Estat</th>
+                <th>Data</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($reserves as $reserva)
+                <tr>
+                    <td>{{ $reserva->id }}</td>
+
+                    {{-- $reserva->user és la relació carregada amb eager loading.
+                         Gràcies a with(['user']), ja tenim l'objecte User disponible
+                         sense fer una consulta addicional. --}}
+                    <td>{{ $reserva->user->name }}</td>
+                    <td>{{ $reserva->user->email }}</td>
+
+                    {{-- $reserva->servei és la relació amb el model Servei --}}
+                    <td>{{ $reserva->servei->nom }}</td>
+
+                    {{-- Mostrem un badge de color diferent segons l'estat --}}
+                    <td>
+                        <span class="badge {{ str_contains($reserva->estat, 'Pendent') ? 'pendent' : '' }}">
+                            {{ $reserva->estat }}
+                        </span>
+                    </td>
+
+                    {{-- created_at és un objecte Carbon; format() el converteix a text llegible --}}
+                    <td>{{ $reserva->created_at->format('d/m/Y H:i') }}</td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+
+</body>
+</html>
