@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Reserva extends Model
 {
+    // $table força Eloquent a usar 'reserves' en lloc de 'reservas' (plural anglès per defecte)
+    protected $table = 'reserves';
+
     // Camps que es poden omplir massivament (assignació massiva segura)
     protected $fillable = [
         'user_id',
