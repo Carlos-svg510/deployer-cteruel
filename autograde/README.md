@@ -8,6 +8,7 @@
 
 | Data | Microrepte | Nota | Revisió docent | Commit | Resultat | JSON |
 |---|---|---:|---|---|---|---|
+| 2026-11-16 10:27:34.822Z | `r3-s02-persistencia-minima-migrations-seeders` | 8.1/10 | Sí | `a8713cd1acd3` | [Markdown](history/2026-11-16T10-27-34-822Z__r3-s02-persistencia-minima-migrations-seeders__a8713cd1acd3__openai.md) | [JSON](history/2026-11-16T10-27-34-822Z__r3-s02-persistencia-minima-migrations-seeders__a8713cd1acd3__openai.json) |
 | 2026-11-12 15:18:02.489Z | `r3-s01-arrencada-nou-projecte` | 7.05/10 | Sí | `96b2548e0335` | [Markdown](history/2026-11-12T15-18-02-489Z__r3-s01-arrencada-nou-projecte__96b2548e0335__openai.md) | [JSON](history/2026-11-12T15-18-02-489Z__r3-s01-arrencada-nou-projecte__96b2548e0335__openai.json) |
 | 2026-11-02 13:55:52.347Z | `r2-s09-persistencia-minima-bbdd-php` | 9.25/10 | Sí | `cf4dbe9465e9` | [Markdown](history/2026-11-02T13-55-52-347Z__r2-s09-persistencia-minima-bbdd-php__cf4dbe9465e9__openai.md) | [JSON](history/2026-11-02T13-55-52-347Z__r2-s09-persistencia-minima-bbdd-php__cf4dbe9465e9__openai.json) |
 | 2026-10-29 15:09:58.261Z | `r2-s08-primera-peca-testable-poo-composer` | 10/10 | No | `9f108c60753b` | [Markdown](history/2026-10-29T15-09-58-261Z__r2-s08-primera-peca-testable-poo-composer__9f108c60753b__openai.md) | [JSON](history/2026-10-29T15-09-58-261Z__r2-s08-primera-peca-testable-poo-composer__9f108c60753b__openai.json) |

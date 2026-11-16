@@ -3,58 +3,52 @@
 - Repositori: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Alumne: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Grup: `2DAW-A`
-- Autocorrecció: `r3-s01-arrencada-nou-projecte`
-- Commit avaluat: `96b2548e03359e3d40a5b95f03c2941fc45e8d98`
+- Autocorrecció: `r3-s02-persistencia-minima-migrations-seeders`
+- Commit avaluat: `a8713cd1acd3ab0d750dbbba0e89a078eb237c4f`
 - Motor: `openai`
-- Nota provisional: **7.05/10**
-- Suma de dimensions: **7.05/10**
-- Límit aplicat: **8/10**
-- Confiança: **0.72**
+- Nota provisional: **8.1/10**
+- Suma de dimensions: **8.1/10**
+- Confiança: **0.82**
 - Requereix revisió docent: **Sí**
 
 ## Feedback
 
-La documentació i la traçabilitat de R3M1 són bones, i descriuen un Laravel amb Sail, ruta inicial, comparativa, esquema R2→R3 i dos casos d’ús. La valoració és provisional perquè el payload no permet inspeccionar els fitxers actuals de `r3/`; cal revisió docent per confirmar `r3/compose.yaml`, `r3/.env.example`, la ruta `/recorregut` i l’arrencada real. També convé aclarir la diferència entre el port 80 indicat i el `8115:80` del compose visible a l’arrel.
+**Resultat provisional: 8,1/10.** La documentació, l’evidència i els commits descriuen una solució completa de persistència mínima amb Laravel: migracions, seeders, lectura Eloquent i llistat server-rendered. No s’aplica cap hard rule. La principal limitació és de recollida: el payload no inclou el codi actiu de `r3/`, de manera que cal revisió docent per confirmar l’execució real de la connexió, migracions, seeders i ruta de lectura.
 
 ## Puntuació per dimensions
 
 | Dimensió | Punts | Comentari |
 |---|---:|---|
-| functional_resolution | 3.5/5 | Hi ha evidència textual d’un projecte Laravel, Docker Sail i la ruta `/recorregut`, però el payload no inclou els fitxers actuals de `r3/routes`, controlador, servei ni vista per verificar-ne l’arrencada real. |
-| verification | 0.5/1 | `evidence/r3m1/verificacio.txt` descriu una prova manual reproduïble i un resultat observat, però no aporta log d’execució ni permet contrastar el codi de la ruta en la recollida actual. |
-| traceability | 0.45/0.5 | La seqüència de commits R3M1 inclou documentació, pujada del projecte, evidència i integració, amb dates i missatges prou descriptius. |
-| documentation | 0.9/1 | `README.md` documenta Laravel davant Node/Express, l’abans/després respecte de R2, dos casos d’ús, el cas server-rendered i les instruccions bàsiques; queda pendent inspeccionar directament el `.env.example` i la configuració Laravel. |
-| ai_usage | 0.5/0.5 | `docs/ai-log.md` registra la consulta R3M1, l’ajuda rebuda, les decisions acceptades i la comprovació de la ruta. |
-| code_quality | 1.2/2 | La documentació descriu una separació Ruta-Controlador-Servei-Vista i un abast inicial acotat, però el codi actiu de Laravel no està inclòs en els fragments inspeccionables; el `docker-compose.yml` visible correspon al projecte PHP anterior i no permet confirmar la configuració efectiva de R3. |
+| functional_resolution | 4.2/5 | README.md, evidence/r3m2/verificacio.txt i els commits actius documenten Laravel Sail/MySQL, migracions, seeders i una lectura Eloquent cap a una vista. La implementació dels fitxers r3/app i r3/database no està inclosa en els fragments inspeccionables, per tant la funcionalitat queda pendent de confirmació docent. |
+| verification | 0.75/1 | evidence/r3m2/verificacio.txt descriu la prova reproduïble amb `migrate:fresh --seed` i la ruta `/historial-demo`, incloent resultat esperat. No hi ha log d’execució ni captura disponible al payload. |
+| traceability | 0.5/0.5 | Els commits actius separen model i migracions, seeders i ruta de lectura, i una correcció/documentació final; els missatges són específics i inclouen dates i temps aproximats. |
+| documentation | 0.95/1 | README.md identifica R3M2, enllaça els fitxers principals i dona les ordres per arrancar, reconstruir la BBDD i provar el llistat. La documentació és suficient, encara que la configuració efectiva de r3 no ha pogut inspeccionar-se directament. |
+| ai_usage | 0.5/0.5 | docs/ai-log.md registra la consulta específica de R3M2, l’ajuda rebuda, les decisions acceptades i la comprovació amb `migrate:fresh --seed` i `/historial-demo`. |
+| code_quality | 1.2/2 | La proposta descrita és coherent: models Eloquent relacionats, migracions separades, seeders i controlador de lectura. La puntuació es limita perquè els models, migracions, seeders, controlador i vista de r3 només apareixen en l’historial i la documentació, no com a codi inspeccionable en els fragments recollits. |
 
 ## Puntuació per RA
 
 | RA | Nota | CA | Comentari |
 |---|---:|---|---|
-| RA5 | 7.05/10 | RA5.a, RA5.b, RA5.c, RA5.d, RA5.e | La proposta documenta l’elecció i l’arrencada d’un framework, l’entorn Docker, la ruta inicial, la comparativa, l’esquema R2-R3, els casos d’ús i l’ús d’IA. La nota queda limitada per la manca d’inspecció directa dels fitxers actuals de `r3/` en el payload. |
+| RA6 | 8.1/10 | RA6.a, RA6.b, RA6.c, RA6.d, RA6.e | Les evidències del microrepte acrediten documentalment connexió/configuració, reconstrucció amb migracions, càrrega amb seeders, lectura Eloquent i preparació d’un llistat server-rendered. Cal revisió docent per confirmar el codi executable de r3 i el resultat real. |
 
 ## Punts forts
 
-- README.md identifica clarament el microrepte R3M1 i enllaça l’evidència específica.
-- La comparativa Laravel davant Node/Express aporta avantatges concrets de convencions MVC, ORM i autenticació.
-- L’abast està ben delimitat: es prepara l’arquitectura inicial i es deixa la persistència per a R3M2.
-- Hi ha registre d’IA específic i una verificació manual de la ruta inicial.
+- Entrega clarament vinculada a R3M2 en README.md, commits i evidence/r3m2/verificacio.txt.
+- Inclou una seqüència reproduïble de reconstrucció i càrrega amb `migrate:fresh --seed`.
+- La traçabilitat mostra evolució separada de migracions, seeders, lectura i correccions.
+- El registre d’IA actual és específic i inclou la validació pròpia declarada.
 
 ## Millores recomanades
 
-- Els fitxers actius de Laravel sota `r3/` apareixen en l’historial, però no en els fragments inspeccionables del commit final.
-- La prova declara Sail al port 80, mentre que el projecte Docker visible al repositori arrel exposa el port 8115; cal confirmar quina configuració és la correcta per a R3.
-- No hi ha un log d’execució de Docker o una prova automatitzada del healthcheck.
-
-## Com millorar les bones pràctiques de programació
-
-- **Prioritat alta — README.md, apartat `Com executar-lo`:** Les instruccions indiquen copiar `.env.example` a `.env`, però no mostren l’ordre concreta ni una comprovació de `docker compose ps` o dels logs si l’arrencada falla. Afegir les ordres completes de preparació i una comprovació observable, per exemple copiar l’entorn, arrencar el servei i consultar la ruta amb el port definit per `r3/`.
-- **Prioritat mitjana — README.md, taula `Evidències i fitxers a revisar`:** La referència a `.env.example` no inclou el path `r3/.env.example`, i pot confondre’l amb el `.env.example` de l’arrel que consta com a present però no inspeccionat. Enllaçar explícitament `r3/.env.example`, `r3/compose.yaml` i els fitxers de la ruta inicial perquè la documentació siga traçable amb l’estructura real.
+- Els fitxers actius de Laravel sota `r3/` no han sigut inclosos en els fragments de codi inspeccionables; cal confirmar que migracions, seeders, controlador, models i vista compilen i funcionen.
+- No s’aporten captures ni un log d’execució independent; la verificació funcional depén principalment del text de `evidence/r3m2/verificacio.txt`.
+- La configuració efectiva de Laravel Sail i la connexió MySQL no es pot contrastar completament amb els fitxers recollits.
 
 ## Bloquejos detectats
 
-- El codi actual de Laravel sota `r3/` no ha estat inclòs en la recollida inspeccionable.
-- La configuració Docker visible directament correspon al projecte PHP anterior i no confirma l’entorn Laravel descrit al README.
+- Revisar docentment els fitxers r3/app, r3/database i r3/routes, que apareixen en els commits però no han estat inclosos en la inspecció de codi.
+- Confirmar executant `./vendor/bin/sail artisan migrate:fresh --seed` i `/historial-demo` que la BBDD es reconstrueix i que la vista mostra dades persistides.
 
 ---
 
