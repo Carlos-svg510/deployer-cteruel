@@ -25,6 +25,13 @@
     <h1>📊 Historial Demo — R3M2</h1>
     <p>Dades llegides directament de la base de dades amb Eloquent ORM.</p>
 
+    {{-- Missatge flash: apareix quan venim d'un redirect()->with('success', '...') --}}
+    @if (session('success'))
+        <div style="background:#dcfce7; border:1px solid #86efac; color:#166534; padding:12px 16px; border-radius:6px; margin-bottom:20px;">
+            ✅ {{ session('success') }}
+        </div>
+    @endif
+
     {{-- ── SECCIÓ 1: Serveis ─────────────────────────────────────────── --}}
     <h2>🔧 Serveis disponibles</h2>
 

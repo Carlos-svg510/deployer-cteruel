@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 // Importem el controlador perquè Laravel sàpiga on trobar la classe
 use App\Http\Controllers\RecorregutController;
 use App\Http\Controllers\HistorialDemoController;
+use App\Http\Controllers\ReservaController;
 
 // Ruta per defecte de Laravel: mostra la pàgina de benvinguda
 Route::get('/', function () {
@@ -24,3 +25,9 @@ Route::get('/recorregut', [RecorregutController::class, 'index']);
 // GET /historial-demo → mostra els serveis i reserves llegits de la BBDD amb Eloquent
 // Prova-la a: http://localhost:8080/historial-demo
 Route::get('/historial-demo', [HistorialDemoController::class, 'index']);
+
+// Rutes del microrepte R3M3: formulari de reserva
+// GET  /reserva → mostra el formulari (ReservaController@create)
+// POST /reserva → processa el formulari i guarda la reserva (ReservaController@store)
+Route::get('/reserva',  [ReservaController::class, 'create']);
+Route::post('/reserva', [ReservaController::class, 'store']);
