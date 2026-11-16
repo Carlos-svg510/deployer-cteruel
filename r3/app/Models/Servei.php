@@ -3,14 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-// Els Models d'Eloquent representen una taula de la base de dades.
-// Cada instància del model = una fila de la taula.
-// Laravel relaciona automàticament el model 'Servei' amb la taula 'serveis'
-// (plural en minúscules). No cal especificar-ho si seguim la convenció.
+// El model Servei representa una fila de la taula 'serveis'.
+// HasFactory permet usar Servei::factory() als tests per crear dades de prova.
 
 class Servei extends Model
 {
+    // HasFactory connecta el model amb ServeiFactory (es detecta automàticament pel nom)
+    use HasFactory;
+
     // $table força Eloquent a usar 'serveis' en lloc de 'serveis' (en aquest cas coincideix,
     // però ho posem explícit per evitar sorpreses si Laravel intenta pluralitzar en anglès)
     protected $table = 'serveis';
@@ -34,3 +36,4 @@ class Servei extends Model
         return $this->hasMany(Reserva::class);
     }
 }
+
