@@ -1,0 +1,21 @@
+# Verificació R3M3 - Primer cas d'ús complet (Framework Laravel)
+
+## Prova Automatitzada (Tests Feature d'Eloquent i Enrutament)
+- Comandament executat: `./vendor/bin/sail test tests/Feature/ReservaTest.php`
+- Resultat (Log d'execució visible):
+  PASS  Tests\Feature\ReservaTest
+  ✓ pot crear reserva                                  0.64s  
+  ✓ valida dades buides                                0.02s  
+  Tests:  2 passed (7 assertions)
+  Duration: 0.94s
+
+## Prova Manual de Validació (Cas Negatiu)
+- Acció: Obrir `http://localhost:8080/reserva` i polsar el botó d'enviar amb els camps buits.
+- Resultat: El `ReservaController` atura la petició (`$request->validate()`) i retorna al formulari amb els missatges d'error (`@error`) generats pel framework. El token `@csrf` garanteix seguretat.
+- Imatge adjunta: `error-buit.png`.
+
+## Prova End-to-End de Creació (Cas Positiu)
+- Acció: Emplenar dades correctes i seleccionar un servei del catàleg carregat des de BBDD.
+- Resultat: El controlador valida, usa Eloquent per fer l'INSERT a BBDD (`user_id=1`), i redirigeix a `/historial-demo` amb un `session('success')`.
+- En l'historial, es mostra el banner verd de confirmació i la reserva recentment creada en MySQL.
+- Imatge adjunta: `reserva-ok.png`.
