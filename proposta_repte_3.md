@@ -37,6 +37,14 @@ El recorregut ha d'incloure catàleg real, formulari, validació de camps i fitx
 
 **Profunditat esperada:** el catàleg no pot estar duplicat entre formulari i regla. Si es guarda un fitxer i falla la BBDD, no pot quedar orfe. Cal provar alta correcta i fitxer o servici invàlid sense persistència parcial.
 
+### Orientació individual per continuar
+
+- **Abans d'ampliar:** tanca R3M2 amb una prova que carregue els seeders i comprove dades de servei i reserva en `/historial-demo`; guarda també l'eixida real de migració, càrrega i prova.
+- **Flux recomanat per a R3M3:** implementa **crear una reserva** sobre els models `Servei` i `Reserva` ja existents. Reutilitza el catàleg Eloquent i torna a l'historial després de guardar perquè el resultat es veja des de la BBDD.
+- **Comprovacions prioritàries:** servei existent, dades obligatòries, usuari associat i absència de persistència parcial. Incorpora l'adjunt només després que el flux sense fitxer estiga tancat.
+- **Ampliació de consolidació:** afegix filtres d'historial per servei i estat i compara la consulta amb i sense càrrega anticipada per explicar el problema N+1. Si uses fitxers, prova també la neteja davant d'un error de BBDD.
+- **No amplíes encara:** confirmació, cancel·lació i control d'ocupació complet corresponen a R3M4.
+
 ## R3M4 · Segon flux: confirmar o cancel·lar
 
 Una reserva pendent pot ser confirmada pel personal o cancel·lada pel seu propietari. El canvi queda persistent i visible en l'historial.
