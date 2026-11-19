@@ -1,0 +1,28 @@
+# Verificació R3M4 - Components de vista i manteniment d'un recurs (PATCH / DELETE)
+
+## 1. Component Blade reutilitzable (<x-estat-badge>)
+- S'ha creat `r3/resources/views/components/estat-badge.blade.php` amb `@props(['estat'])`.
+- Comprovat en 2 renderitzats reals: `http://localhost:8080/historial-demo` (llistat) i `http://localhost:8080/reserva/1/editar` (formulari d'edició).
+
+## 2. Actualització controlada (PATCH)
+- Cas positiu: `PATCH /reserva/{id}` amb servei vàlid i estat `Confirmada` -> Redirecció a `/historial-demo`, missatge flash verd i canvi verificat a la BBDD.
+- Cas negatiu: `PATCH /reserva/{id}` amb estat invàlid -> Error de validació visible, valors conservats i la BBDD no pateix cap canvi.
+
+## 3. Eliminació controlada (DELETE) i regla de domini
+- Cas permés: `DELETE /reserva/{id}` sobre reserva en estat `Pendent` -> Registre eliminat de la BBDD i missatge flash d'èxit.
+- Cas denegat: `DELETE /reserva/{id}` sobre reserva en estat `Confirmada` -> Bloquejat pel servidor, registre intacte a la BBDD i missatge flash d'error en roig.
+
+## 4. Recurs inexistent (404) i Regressió de R3M3
+- Peticions GET/PATCH/DELETE a `/reserva/9999` retornen HTTP 404 automàticament via Route Model Binding.
+- Execució de la suite completa (`./vendor/bin/sail test`): tant `ReservaMantenimentTest` (R3M4) com `ReservaTest` (R3M3, incloent `assertDatabaseCount` en cas invàlid) passen en verd sense regressions.
+
+## Log d'execució real (./vendor/bin/sail test)
+   PASS  Tests\Unit\ExampleTest (1 passed)
+   PASS  Tests\Feature\ExampleTest (1 passed)
+   PASS  Tests\Feature\ReservaMantenimentTest (6 passed)
+   PASS  Tests\Feature\ReservaTest (2 passed)
+
+  Tests:    10 passed (32 assertions)
+  Duration: 1.46s
+
+  

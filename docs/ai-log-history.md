@@ -177,3 +177,13 @@ L'històric s'arxiva a `docs/ai-log-history.md`.
 * **Ajuda rebuda:** L'agent ha construït el `ReservaController` amb validacions de Laravel (incloent-hi la verificació contra la BBDD `exists:serveis,id`), ha inserit la reserva a través d'Eloquent i ha creat la plantilla Blade amb la directiva `@csrf` i la gestió d'errors (`@error`). Totes les línies han sigut comentades en valenciano de manera didàctica per facilitar la defensa oral.
 * **Què he acceptat i què he descartat:** S'ha acceptat l'ús d'un `user_id` forçat (hardcoded a 1) per al mètode `store`, descartant temporalment l'autenticació real perquè això s'abordarà al microrepte R3M5. S'ha descartat pujar el fitxer adjunt fins tenir tancat el flux net sense arxius, seguint les directrius d'orientació del professorat.
 * **Com ho he comprovat:** Forçant l'enviament de dades buides per verificar els errors de retorn al formulari, i cursant una reserva d'èxit per comprovar l'aparició en l'historial amb missatge flash.
+
+### Consulta — R3M4 — Components Blade, PATCH, DELETE i proves de manteniment
+* **Data i ferramenta:** 19/11/2026, Antigravity (Agent IA).
+* **Dubte o objectiu:** Com crear un component Blade anònim reutilitzable en dues vistes, implementar les operacions `PATCH` i `DELETE` amb `@method` i `@csrf`, aplicar una regla que impedisca esborrar reserves confirmades i cobrir-ho amb proves Feature.
+* **Teoria o apunts consultats:** Guia d'R3M4 sobre mètodes HTTP (`PATCH` vs `PUT`, `DELETE`), components Blade i proves de regressió.
+* **Intent propi abans de preguntar:** Tenia clara la diferència entre editar un estat (`PATCH`) i esborrar un registre (`DELETE`), però necessitava la sintaxi exacta de `@props` als components Blade i del *Route Model Binding* per al 404 automàtic.
+* **Pregunta principal literal:** "Actúa como un desarrollador experto en Laravel... Implementar un componente Blade reutilizable, actualización con PATCH y eliminación controlada con DELETE sobre el recurso Reserva... Crear los tests Feature para R3M4 y reforzar la comprobación de BBDD de R3M3."
+* **Ajuda rebuda:** L'agent ha creat el component `estat-badge.blade.php`, els mètodes `edit`, `update` i `destroy` a `ReservaController`, la vista `reserva-editar.blade.php`, els enllaços a `historial-demo.blade.php` i els tests `ReservaMantenimentTest.php`, tot amb comentaris curts en valencià.
+* **Què he acceptat i què he descartat:** He acceptat usar `PATCH` (actualització parcial de servei i estat) i no `PUT` (substitució completa), i mantindre l'operació sense transacció artificial perquè només modifica una sola fila.
+* **Com ho he comprovat:** Executant `./vendor/bin/sail test` (tots els tests de R3M3 i R3M4 en verd) i provant manualment al navegador `http://localhost:8080/historial-demo`.
