@@ -8,7 +8,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Historial Demo - R3M2</title>
+    <title>Historial Demo</title>
     <style>
         body       { font-family: sans-serif; max-width: 900px; margin: 40px auto; background: #f8fafc; color: #1e293b; }
         h1, h2     { color: #0f172a; }
@@ -22,7 +22,7 @@
 </head>
 <body>
 
-    <h1>📊 Historial Demo — R3M2</h1>
+    <h1>📊 Historial Demo</h1>
     <p>Dades llegides directament de la base de dades amb Eloquent ORM.</p>
 
     {{-- Enllaç per anar al formulari de nova reserva (R3M3) --}}
@@ -35,6 +35,13 @@
     @if (session('success'))
         <div style="background:#dcfce7; border:1px solid #86efac; color:#166534; padding:12px 16px; border-radius:6px; margin-bottom:20px;">
             ✅ {{ session('success') }}
+        </div>
+    @endif
+
+    {{-- Missatge flash d'error: apareix quan destroy() impedeix esborrar una reserva confirmada --}}
+    @if (session('error'))
+        <div style="background:#fee2e2; border:1px solid #fca5a5; color:#991b1b; padding:12px 16px; border-radius:6px; margin-bottom:20px;">
+            ❌ {{ session('error') }}
         </div>
     @endif
 
@@ -78,6 +85,7 @@
                 <th>Servei</th>
                 <th>Estat</th>
                 <th>Data</th>
+                <th>Accions</th>
             </tr>
         </thead>
         <tbody>
@@ -94,15 +102,37 @@
                     {{-- $reserva->servei és la relació amb el model Servei --}}
                     <td>{{ $reserva->servei->nom }}</td>
 
-                    {{-- Mostrem un badge de color diferent segons l'estat --}}
-                    <td>
-                        <span class="badge {{ str_contains($reserva->estat, 'Pendent') ? 'pendent' : '' }}">
-                            {{ $reserva->estat }}
-                        </span>
-                    </td>
+                    {{-- Substituïm el <span> manual pel component reutilitzable.
+                         <x-estat-badge> és el component de resources/views/components/estat-badge.blade.php
+                         :estat="..." passa la variable dinàmicament (amb : davant és PHP, sense : és text fix) --}}
+                    <td><x-estat-badge :estat="$reserva->estat" /></td>
 
                     {{-- created_at és un objecte Carbon; format() el converteix a text llegible --}}
                     <td>{{ $reserva->created_at->format('d/m/Y H:i') }}</td>
+
+                    {{-- Columna d'accions: editar i eliminar --}}
+                    <td style="white-space:nowrap;">
+                        {{-- Enllaç d'edició: porta al formulari reserva-editar.blade.php --}}
+                        <a href="/reserva/{{ $reserva->id }}/editar"
+                           style="padding:4px 10px; background:#3b82f6; color:white; border-radius:4px; text-decoration:none; font-size:.8rem; margin-right:4px;">
+                            ✏️ Editar
+                        </a>
+
+                        {{-- Formulari d'eliminació.
+                             Els navegadors no suporten DELETE en formularis HTML;
+                             @method('DELETE') afegeix el camp ocult _method=DELETE
+                             perquè Laravel el detecte i cride destroy(). --}}
+                        <form action="/reserva/{{ $reserva->id }}" method="POST"
+                              style="display:inline;"
+                              onsubmit="return confirm('Segur que vols eliminar esta reserva?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit"
+                                    style="padding:4px 10px; background:#ef4444; color:white; border:none; border-radius:4px; cursor:pointer; font-size:.8rem;">
+                                🗑 Eliminar
+                            </button>
+                        </form>
+                    </td>
                 </tr>
             @endforeach
         </tbody>

@@ -6,65 +6,105 @@ use Illuminate\Http\Request;
 use App\Models\Servei;
 use App\Models\Reserva;
 
-// Este controlador gestiona el FORMULARI DE RESERVA (R3M3).
-// Té dos mètodes que corresponen a les dues rutes del formulari:
-//   create() → mostra el formulari (GET)
-//   store()  → processa l'enviament del formulari (POST)
+// Este controlador gestiona totes les operacions CRUD sobre Reserva.
+// R3M3: create() i store()   → crear reserva
+// R3M4: edit(), update(), destroy() → editar, actualitzar i eliminar
 
 class ReservaController extends Controller
 {
-    /**
-     * Mostra el formulari de nova reserva.
-     * Correspon a: GET /reserva
-     */
+    // Mostra el formulari de nova reserva. Correspon a: GET /reserva
     public function create()
     {
-        // Servei::all() fa un SELECT * FROM serveis i retorna tots els serveis.
-        // Els passem a la vista perquè el formulari puga mostrar-los en un <select>.
+        // Servei::all() fa SELECT * FROM serveis; els passem al <select>
         $serveis = Servei::all();
-
-        // view('reserva', compact('serveis')) busca resources/views/reserva.blade.php
-        // compact('serveis') és una drecera per a ['serveis' => $serveis]
         return view('reserva', compact('serveis'));
     }
 
-    /**
-     * Processa el formulari i guarda la reserva a la BBDD.
-     * Correspon a: POST /reserva
-     *
-     * $request conté totes les dades enviades pel formulari HTML.
-     */
+    // Processa el formulari i guarda la nova reserva. Correspon a: POST /reserva
     public function store(Request $request)
     {
-        // validate() comprova les dades del formulari ABANS de fer res.
-        // Si la validació falla, Laravel torna automàticament al formulari
-        // amb els errors i les dades introduïdes (sense perdre el que l'usuari ha escrit).
+        // validate() atura l'execució si les dades no compleixen les regles.
+        // Si falla, Laravel torna al formulari amb els errors automàticament.
         $request->validate([
-            // 'required' → el camp no pot estar buit
-            // 'string'   → ha de ser text
             'nom_ciclista' => ['required', 'string'],
-
-            // 'exists:serveis,id' → comprova que l'id enviat existeix a la taula 'serveis'
-            // Això evita que algú envie un servei_id inventat per hackear la BBDD
+            // exists:serveis,id → comprova que l'id existeix a la taula 'serveis'
             'servei_id'    => ['required', 'exists:serveis,id'],
         ]);
 
-        // Reserva::create() insereix una fila nova a la taula 'reserves'.
-        // Nota R3M3: user_id = 1 és provisional perquè encara no tenim sistema de login.
-        // A R3M5 substituirem això per auth()->id() (l'usuari autenticat real).
+        // Creem la reserva. user_id = 1 és provisional (R3M5 usarà auth()->id())
         Reserva::create([
-            'user_id'   => 1,
-            'servei_id' => $request->servei_id,
-            // nom_ciclista NO és a la taula reserves; l'estat resumeix la sol·licitud
-            'estat'     => 'Pendent',
+            'user_id'       => 1,
+            'servei_id'     => $request->servei_id,
+            'estat'         => 'Pendent',
             'fitxer_adjunt' => null,
         ]);
 
-        // redirect() fa una redirecció HTTP (codi 302) a una altra URL.
-        // with('success', '...') guarda un MISSATGE FLASH a la sessió:
-        //   - Existeix NOMÉS per a la pròxima petició (desapareix automàticament)
-        //   - La vista de destinació el pot llegir amb session('success')
         return redirect('/historial-demo')
             ->with('success', 'Reserva creada correctament!');
+    }
+
+    // ── R3M4 ─────────────────────────────────────────────────────────────────
+
+    /**
+     * Mostra el formulari d'edició d'una reserva existent.
+     * Correspon a: GET /reserva/{reserva}/editar
+     *
+     * Route Model Binding: Laravel injecta automàticament l'objecte Reserva
+     * corresponent a l'id de la URL. Si no existeix, retorna 404 automàticament.
+     */
+    public function edit(Reserva $reserva)
+    {
+        // Necessitem els serveis per al <select> del formulari d'edició
+        $serveis = Servei::all();
+
+        // Passem tant la reserva actual com la llista de serveis a la vista
+        return view('reserva-editar', compact('reserva', 'serveis'));
+    }
+
+    /**
+     * Actualitza les dades d'una reserva. Correspon a: PATCH /reserva/{reserva}
+     *
+     * PATCH s'usa per a actualitzacions parcials (no cal enviar tots els camps).
+     * Els navegadors no suporten PATCH de forma nativa; Blade usa @method('PATCH')
+     * per simular-ho amb un camp ocult _method.
+     */
+    public function update(Request $request, Reserva $reserva)
+    {
+        $request->validate([
+            'servei_id' => ['required', 'exists:serveis,id'],
+            // in: llista els valors permesos; qualsevol altre valor serà rebutjat
+            'estat'     => ['required', 'in:Pendent,Confirmada,Cancel·lada'],
+        ]);
+
+        // $reserva->update() fa un UPDATE SQL només amb els camps indicats
+        $reserva->update([
+            'servei_id' => $request->servei_id,
+            'estat'     => $request->estat,
+        ]);
+
+        return redirect('/historial-demo')
+            ->with('success', 'Reserva actualitzada correctament!');
+    }
+
+    /**
+     * Elimina una reserva. Correspon a: DELETE /reserva/{reserva}
+     *
+     * REGLA DE NEGOCI: no es pot eliminar una reserva ja confirmada.
+     * Això evita perdre reserves que ja s'han compromès amb l'usuari.
+     */
+    public function destroy(Reserva $reserva)
+    {
+        // str_contains() comprova si l'estat conté la paraula 'Confirm'
+        if (str_contains($reserva->estat, 'Confirm')) {
+            // Redirigim amb un missatge d'error (flash); NO esborrem res
+            return redirect('/historial-demo')
+                ->with('error', 'No es pot eliminar una reserva ja confirmada.');
+        }
+
+        // Si no és confirmada, l'esborrem definitivament de la BBDD
+        $reserva->delete();
+
+        return redirect('/historial-demo')
+            ->with('success', 'Reserva eliminada correctament!');
     }
 }

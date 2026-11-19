@@ -31,3 +31,10 @@ Route::get('/historial-demo', [HistorialDemoController::class, 'index']);
 // POST /reserva → processa el formulari i guarda la reserva (ReservaController@store)
 Route::get('/reserva',  [ReservaController::class, 'create']);
 Route::post('/reserva', [ReservaController::class, 'store']);
+
+// Rutes del microrepte R3M4: editar, actualitzar i eliminar
+// {reserva} és Route Model Binding: Laravel busca automàticament la Reserva per id
+// i retorna 404 si no existeix, sense que ho hàgem de gestionar al controlador.
+Route::get('/reserva/{reserva}/editar', [ReservaController::class, 'edit']);
+Route::patch('/reserva/{reserva}',      [ReservaController::class, 'update']);
+Route::delete('/reserva/{reserva}',     [ReservaController::class, 'destroy']);
