@@ -3,52 +3,60 @@
 - Repositori: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Alumne: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Grup: `2DAW-A`
-- Autocorrecció: `r3-s02-persistencia-minima-migrations-seeders`
-- Commit avaluat: `a8713cd1acd3ab0d750dbbba0e89a078eb237c4f`
+- Autocorrecció: `r3-s03-primer-cas-us-complet`
+- Commit avaluat: `cc0007757aaec32d1c8f2473ffbd0a5eeb3fe694`
 - Motor: `openai`
-- Nota provisional: **8.1/10**
-- Suma de dimensions: **8.1/10**
-- Confiança: **0.82**
+- Nota provisional: **7.7/10**
+- Suma de dimensions: **7.7/10**
+- Confiança: **0.74**
 - Requereix revisió docent: **Sí**
 
 ## Feedback
 
-**Resultat provisional: 8,1/10.** La documentació, l’evidència i els commits descriuen una solució completa de persistència mínima amb Laravel: migracions, seeders, lectura Eloquent i llistat server-rendered. No s’aplica cap hard rule. La principal limitació és de recollida: el payload no inclou el codi actiu de `r3/`, de manera que cal revisió docent per confirmar l’execució real de la connexió, migracions, seeders i ruta de lectura.
+### Resultat provisional: 7,7/10
+
+El lliurament documenta un flux R3M3 complet i aporta captures, registre de proves, traçabilitat i un AI log específic. La puntuació no és més alta perquè el payload no permet revisar els fitxers Laravel que sustenten el flux principal, i la no-modificació de la BBDD en el cas invàlid només queda declarada en el log. Cal una revisió docent del codi actiu i, si és possible, una prova amb estat de la BBDD abans i després.
 
 ## Puntuació per dimensions
 
 | Dimensió | Punts | Comentari |
 |---|---:|---|
-| functional_resolution | 4.2/5 | README.md, evidence/r3m2/verificacio.txt i els commits actius documenten Laravel Sail/MySQL, migracions, seeders i una lectura Eloquent cap a una vista. La implementació dels fitxers r3/app i r3/database no està inclosa en els fragments inspeccionables, per tant la funcionalitat queda pendent de confirmació docent. |
-| verification | 0.75/1 | evidence/r3m2/verificacio.txt descriu la prova reproduïble amb `migrate:fresh --seed` i la ruta `/historial-demo`, incloent resultat esperat. No hi ha log d’execució ni captura disponible al payload. |
-| traceability | 0.5/0.5 | Els commits actius separen model i migracions, seeders i ruta de lectura, i una correcció/documentació final; els missatges són específics i inclouen dates i temps aproximats. |
-| documentation | 0.95/1 | README.md identifica R3M2, enllaça els fitxers principals i dona les ordres per arrancar, reconstruir la BBDD i provar el llistat. La documentació és suficient, encara que la configuració efectiva de r3 no ha pogut inspeccionar-se directament. |
-| ai_usage | 0.5/0.5 | docs/ai-log.md registra la consulta específica de R3M2, l’ajuda rebuda, les decisions acceptades i la comprovació amb `migrate:fresh --seed` i `/historial-demo`. |
-| code_quality | 1.2/2 | La proposta descrita és coherent: models Eloquent relacionats, migracions separades, seeders i controlador de lectura. La puntuació es limita perquè els models, migracions, seeders, controlador i vista de r3 només apareixen en l’historial i la documentació, no com a codi inspeccionable en els fragments recollits. |
+| functional_resolution | 3.8/5 | README, verificacio.txt i les captures descriuen un flux server-rendered amb formulari, validació, CSRF, dades de BBDD, resposta visible i persistència; però els fitxers Laravel de ruta, controlador, model i vista citats no han quedat inspeccionables en el payload. |
+| verification | 0.7/1 | Hi ha un registre concret de dos tests Feature passats i captures dels casos positiu i invàlid, però no s'ha pogut revisar l'executable ReservaTest.php ni confirmar directament la comparació de la BBDD abans i després del cas invàlid. |
+| traceability | 0.5/0.5 | La seqüència de quatre commits actius separa orientació, rutes/controlador, formulari/proves i documentació final, amb dates i missatges útils. |
+| documentation | 0.9/1 | README.md identifica R3M3, explica l'herència de R2, l'execució, les dades, els errors i enllaça verificacio.txt i l'AI log; resta una xicoteta reserva perquè part de la documentació descriu fitxers que no s'han pogut inspeccionar. |
+| ai_usage | 0.5/0.5 | docs/ai-log.md registra la ferramenta, la pregunta, l'ajuda rebuda, les decisions acceptades o ajornades i la comprovació pròpia del flux. |
+| code_quality | 1.3/2 | En el codi PHP inspeccionable hi ha separació entre reserva.php, ReservaService.php, ReservaRepository.php i Database.php; tanmateix, el nucli Laravel de R3M3 no ha quedat disponible per verificar les responsabilitats que afirma el README. |
 
 ## Puntuació per RA
 
 | RA | Nota | CA | Comentari |
 |---|---:|---|---|
-| RA6 | 8.1/10 | RA6.a, RA6.b, RA6.c, RA6.d, RA6.e | Les evidències del microrepte acrediten documentalment connexió/configuració, reconstrucció amb migracions, càrrega amb seeders, lectura Eloquent i preparació d’un llistat server-rendered. Cal revisió docent per confirmar el codi executable de r3 i el resultat real. |
+| RA8 | 7.7/10 | RA8.d, RA8.e, RA8.g | Les evidències mostren una integració documentada de petició, validació, persistència, resposta i proves, però cal revisió docent per confirmar el codi Laravel i la prova directa dels efectes sobre la BBDD. |
 
 ## Punts forts
 
-- Entrega clarament vinculada a R3M2 en README.md, commits i evidence/r3m2/verificacio.txt.
-- Inclou una seqüència reproduïble de reconstrucció i càrrega amb `migrate:fresh --seed`.
-- La traçabilitat mostra evolució separada de migracions, seeders, lectura i correccions.
-- El registre d’IA actual és específic i inclou la validació pròpia declarada.
+- El README està clarament adaptat al microrepte R3M3 i localitza les evidències principals.
+- La traçabilitat mostra una evolució coherent des de les rutes i el controlador fins al formulari, les proves i el tancament documental.
+- Es documenten CSRF, retenció de valors, errors visibles, redirecció i persistència.
+- El registre d'IA és específic del microrepte i explica què s'ha comprovat.
 
 ## Millores recomanades
 
-- Els fitxers actius de Laravel sota `r3/` no han sigut inclosos en els fragments de codi inspeccionables; cal confirmar que migracions, seeders, controlador, models i vista compilen i funcionen.
-- No s’aporten captures ni un log d’execució independent; la verificació funcional depén principalment del text de `evidence/r3m2/verificacio.txt`.
-- La configuració efectiva de Laravel Sail i la connexió MySQL no es pot contrastar completament amb els fitxers recollits.
+- No s'han pogut inspeccionar en el payload els fitxers Laravel citats: r3/routes/web.php, ReservaController.php, les vistes Blade i ReservaTest.php.
+- La prova aportada declara el cas invàlid, però no mostra de manera directa una consulta o recompte de BBDD abans i després per demostrar que no hi ha efectes parcials.
+- La documentació actual descriu Laravel mentre els fitxers PHP inspeccionables corresponen a una arquitectura anterior; cal confirmar quina versió és la que es lliura en el commit corregit.
+
+## Com millorar les bones pràctiques de programació
+
+- **Prioritat alta — src/reserva.php: bloc de processament POST i renderització HTML:** El fitxer combina control d'accés, lectura de la petició, gestió de sessió, instanciació de serveis i tota la presentació HTML. Mantindre el controlador o punt d'entrada limitat a rebre la petició i delegar; traslladar la construcció de dependències i la presentació a capes o plantilles separades.
+- **Prioritat mitjana — src/clase/ReservaService.php: mètode processar:** El mètode valida camps, processa fitxers, calcula l'estat, persisteix i compensa l'arxiu si falla la BBDD. Separar la validació de la reserva i la gestió de fitxers en serveis menuts o objectes de validació, deixant processar centrat en coordinar el cas d'ús.
+- **Prioritat mitjana — src/clase/Database.php: RuntimeException amb $e->getMessage():** L'error de connexió incorpora directament el missatge de l'excepció de PDO, que pot exposar informació interna en un entorn visible. Registrar el detall tècnic en logs i retornar a l'usuari un missatge genèric de connexió o persistència fallida.
 
 ## Bloquejos detectats
 
-- Revisar docentment els fitxers r3/app, r3/database i r3/routes, que apareixen en els commits però no han estat inclosos en la inspecció de codi.
-- Confirmar executant `./vendor/bin/sail artisan migrate:fresh --seed` i `/historial-demo` que la BBDD es reconstrueix i que la vista mostra dades persistides.
+- Revisar docentment els fitxers Laravel del flux actiu, perquè no han quedat inspeccionables en el payload.
+- Confirmar amb una prova reproduïble que l'entrada invàlida no crea cap registre ni produeix modificacions parcials en la BBDD.
 
 ---
 
