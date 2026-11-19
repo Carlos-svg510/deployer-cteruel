@@ -28,9 +28,8 @@ class ReservaTest extends TestCase
      */
     public function test_pot_crear_reserva(): void
     {
-        // Creem un usuari de prova amb id garantit = 1 (el controlador usa user_id = 1)
-        // User::factory()->create() insereix un usuari fals a la BBDD de test
-        User::factory()->create();
+        // Guardem l'usuari per usar el seu id real (el AUTO_INCREMENT no es reinicia entre tests amb MySQL)
+        $user = User::factory()->create();
 
         // Creem un servei de prova amb ServeiFactory
         // Necessitem l'id real per enviar-lo al formulari
@@ -56,7 +55,9 @@ class ReservaTest extends TestCase
         // Comprova que la reserva s'ha guardat realment a la BBDD.
         $this->assertDatabaseHas('reserves', [
             'servei_id' => $servei->id,
-            'user_id'   => 1,
+            // Usem $user->id en lloc de 1 perquè el AUTO_INCREMENT de MySQL
+            // no es reinicia entre tests i l'id real pot no ser 1
+            'user_id'   => $user->id,
             'estat'     => 'Pendent',
         ]);
     }
@@ -76,5 +77,9 @@ class ReservaTest extends TestCase
         // per als camps indicats. Això significa que validate() ha rebutjat les dades
         // i Laravel ha tornat a l'usuari al formulari amb els missatges d'error.
         $resposta->assertSessionHasErrors(['nom_ciclista', 'servei_id']);
+
+        // assertDatabaseCount comprova que la taula 'reserves' té exactament 0 files.
+        // Demostra que una petició invàlida NO deixa cap registre parcial a la BBDD.
+        $this->assertDatabaseCount('reserves', 0);
     }
 }

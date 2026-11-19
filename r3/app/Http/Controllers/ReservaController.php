@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Servei;
 use App\Models\Reserva;
+use App\Models\User;
 
 // Este controlador gestiona totes les operacions CRUD sobre Reserva.
 // R3M3: create() i store()   → crear reserva
@@ -31,9 +32,12 @@ class ReservaController extends Controller
             'servei_id'    => ['required', 'exists:serveis,id'],
         ]);
 
-        // Creem la reserva. user_id = 1 és provisional (R3M5 usarà auth()->id())
+        // Creem la reserva.
+        // User::query()->value('id') retorna l'id del primer usuari existent a la BBDD.
+        // Més robust que hardcodejar 1: funciona tant en local com en tests amb MySQL,
+        // on el AUTO_INCREMENT no es reinicia entre tests.
         Reserva::create([
-            'user_id'       => 1,
+            'user_id'       => User::query()->value('id'),
             'servei_id'     => $request->servei_id,
             'estat'         => 'Pendent',
             'fitxer_adjunt' => null,
