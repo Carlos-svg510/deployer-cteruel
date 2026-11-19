@@ -45,11 +45,14 @@ El recorregut ha d'incloure catàleg real, formulari, validació de camps i fitx
 - **Ampliació de consolidació:** afegix filtres d'historial per servei i estat i compara la consulta amb i sense càrrega anticipada per explicar el problema N+1. Si uses fitxers, prova també la neteja davant d'un error de BBDD.
 - **No amplíes encara:** confirmació, cancel·lació i control d'ocupació complet corresponen a R3M4.
 
-## R3M4 · Segon flux: confirmar o cancel·lar
+## R3M4 · Recomanació: corregir i eliminar una reserva pendent
 
-Una reserva pendent pot ser confirmada pel personal o cancel·lada pel seu propietari. El canvi queda persistent i visible en l'historial.
+Continua amb `Reserva`, el recurs creat en R3M3. Afig un formulari d'edició i un `PATCH` per corregir el servici, la data/franja o les observacions d'una reserva pendent. El servici ha d'existir i qualsevol regla de disponibilitat s'ha de tornar a comprovar.
 
-**Profunditat esperada:** transicions permeses i prohibides, per exemple no confirmar una cancel·lada ni cancel·lar una completada. Si una franja queda ocupada en confirmar, la BBDD ha d'impedir la incoherència. També cal regressió de l'alta.
+- **Abans de començar:** decidix si `nom_ciclista` s'ha de persistir o s'ha de retirar del formulari; ara es valida però no forma part de la fila creada.
+- **Eliminació real:** `DELETE` pot esborrar una reserva introduïda per error només mentre estiga pendent. Cancel·lar una reserva és un canvi d'estat amb `PATCH`, no el `DELETE` que demana el microrepte.
+- **Component de vista:** reutilitza un resum o targeta de reserva en l'historial i en el detall/formulari d'edició.
+- **Comprovacions:** edició correcta, servici o dades invàlides sense canvis, eliminació permesa i denegada, `404`, CSRF i regressió de la creació d'R3M3.
 
 ## R3M5 · Acció protegida
 
