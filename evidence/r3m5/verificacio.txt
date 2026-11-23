@@ -1,0 +1,24 @@
+# Verificació R3M5 - Autenticació, autorització i middleware
+
+## 1. Usuaris demo reproduïbles (Seeder)
+- Reconstrucció amb `./vendor/bin/sail artisan migrate:fresh --seed`.
+- Usuari A (Propietari): `anna@exemple.com` / `password123`
+- Usuari B (No autoritzat sobre reserves d'Anna): `pere@exemple.com` / `password123`
+
+## 2. Comprovació dels 6 escenaris obligatoris
+1. **Convidat:** Accés a `/reserva` o `/reserva/1/editar` sense sessió -> Redirigit automàticament a `/login` pel middleware `auth`.
+2. **Login incorrecte:** `POST /login` amb contrasenya errònia -> Error controlat al formulari i sessió no iniciada.
+3. **Usuari autoritzat:** Login amb `anna@exemple.com` -> Crea reserves associades a `$request->user()->id` i pot editar/eliminar les seues pròpies reserves.
+4. **Usuari no autoritzat (403):** Login amb `pere@exemple.com` i accés directe a `GET /reserva/1/editar`, `PATCH /reserva/1` o `DELETE /reserva/1` -> `ReservaPolicy` retorna `403 Forbidden` i la BBDD queda intacta.
+5. **Logout:** `POST /logout` amb `@csrf` -> Invalida i regenera el token de sessió.
+6. **Nou accés després de logout:** Intent d'entrar a `/reserva` -> Torna a redirigir a `/login`.
+
+## 3. Log d'execució real (./vendor/bin/sail test)
+   PASS  Tests\Unit\ExampleTest (1 passed)
+   PASS  Tests\Feature\AuthAutoritzacioTest (6 passed)
+   PASS  Tests\Feature\ExampleTest (1 passed)
+   PASS  Tests\Feature\ReservaMantenimentTest (6 passed)
+   PASS  Tests\Feature\ReservaTest (2 passed)
+
+  Tests:    16 passed (58 assertions)
+  Duration: 1.73s

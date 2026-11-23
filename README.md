@@ -1,103 +1,62 @@
- # Centre de Biomecànica Ciclista — R3M4
-
+# Centre de Biomecànica Ciclista — R3M5
 
 El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a ciclistes.
 
-
 ## Microrepte actual
 
-
 | Camp | Valor |
-
 |---|---|
-
-| Microrepte | R3M4 — Components de vista i manteniment d'un recurs |
-
-| Què he fet | He implementat el manteniment complet del recurs `Reserva` reutilitzant un **component Blade anònim** (`<x-estat-badge>`) en dues vistes (`historial-demo.blade.php` i `reserva-editar.blade.php`), afegint l'edició parcial amb **PATCH** (`edit`/`update`) i l'eliminació controlada amb **DELETE** (`destroy`) protegida per regla de domini (no es poden esborrar reserves confirmades). Tot cobert amb **10 proves automàtiques** (6 noves d'R3M4 + regressió d'R3M3). |
-
-| Com provar-ho | Arrancar Sail a `r3/`, obrir `http://localhost:8080/historial-demo`, editar una reserva (`PATCH`), intentar eliminar una confirmada (error roig) i eliminar una pendent (èxit). Executar `./vendor/bin/sail test` dins de `r3/` per validar els 10 tests (32 assercions). |
-
-| Evidències i fitxers a revisar | Component a `r3/resources/views/components/estat-badge.blade.php`, Rutes a `r3/routes/web.php`, Controlador a `r3/app/Http/Controllers/ReservaController.php`, Vistes a `r3/resources/views/reserva-editar.blade.php` i `r3/resources/views/historial-demo.blade.php`, Tests a `r3/tests/Feature/ReservaMantenimentTest.php` i `r3/tests/Feature/ReservaTest.php`, [AI log actual](docs/ai-log.md), i [Log verificació i captures](evidence/r3m4/verificacio.txt). |
-
+| Microrepte | R3M5 — Autenticació, autorització i middleware |
+| Directori del projecte | `r3/` |
+| Què he fet | He eliminat la identitat provisional d'R3M3/R3M4 i he implementat **autenticació real** amb el guard de sessió de Laravel (`login` i `logout` per `POST`), **protecció de rutes** amb `middleware('auth')` i **autorització per registre** mitjançant `ReservaPolicy` (`Gate::authorize`), garantint que només el propietari puga editar o eliminar les seues reserves (HTTP 403 en cas contrari). També he netejat el formulari de reserva eliminant el camp redundant `nom_ciclista` en favor de la identitat autenticada. Tot cobert amb **16 proves automàtiques** (6 noves d'R3M5 + regressió d'R3M3 i R3M4). |
+| Com provar-ho | Arrancar Sail a `r3/`, reconstruir BBDD amb `migrate:fresh --seed`, provar accés sense login a `/reserva`, iniciar sessió amb els usuaris demo (`anna@exemple.com` i `pere@exemple.com`, contrasenya `password123`) i comprovar el 403 en intentar editar una reserva aliena. Executar `./vendor/bin/sail test` dins de `r3/`. |
+| Evidències i fitxers a revisar | Auth a [AuthController.php](r3/app/Http/Controllers/AuthController.php) i [login.blade.php](r3/resources/views/auth/login.blade.php), Policy a [ReservaPolicy.php](r3/app/Policies/ReservaPolicy.php), Rutes a [web.php](r3/routes/web.php), Controlador a [ReservaController.php](r3/app/Http/Controllers/ReservaController.php), Vistes a [reserva.blade.php](r3/resources/views/reserva.blade.php) i [historial-demo.blade.php](r3/resources/views/historial-demo.blade.php), Tests a [AuthAutoritzacioTest.php](r3/tests/Feature/AuthAutoritzacioTest.php), [ReservaMantenimentTest.php](r3/tests/Feature/ReservaMantenimentTest.php) i [ReservaTest.php](r3/tests/Feature/ReservaTest.php), [AI log actual](docs/ai-log.md), i [Log verificació i captures](evidence/r3m5/verificacio.txt). |
 
 ## Com executar-lo
 
-
 ```bash
-
 cd r3
-
 cp .env.example .env
-
 ./vendor/bin/sail up -d
-
 ./vendor/bin/sail artisan key:generate
-
 ```
-
 *Port configurat a `APP_PORT=8080` a l'arxiu `r3/.env` per evitar conflictes amb ports natius.*
 
-
 | Servei | Funció | Accés |
-
 |---|---|---|
-
 | **web** | Laravel Sail executa l'aplicació (MVC) | http://localhost:8080/ |
-
 | **db** | Base de dades MySQL (Sail) | Interna (xarxa Docker Sail) |
-
 
 Per aturar els serveis: `./vendor/bin/sail down`
 
+## Instruccions del Checkpoint d'Autenticació i Autorització (R3M5)
 
-## Instruccions del Checkpoint de Manteniment i Components (R3M4)
+Aquest microrepte protegeix en servidor les operacions d'escriptura (`POST /reserva`, `GET /reserva/{reserva}/editar`, `PATCH /reserva/{reserva}`, `DELETE /reserva/{reserva}`) diferenciant autenticació, middleware i autorització.
 
+**Usuaris demo reproduïbles (creats via Seeder, sense credencials personals):**
 
-Aquest microrepte amplia l'aplicació sobre el recurs existent `Reserva` reutilitzant l'estructura d'R3M3 i garantint la no regressió del primer flux.
-
+| Usuari | Correu | Contrasenya | Rol / Ús en proves |
+|---|---|---|---|
+| **Anna Martí** | `anna@exemple.com` | `password123` | Propietària de les seues reserves (cas autoritzat) |
+| **Pere Gómez** | `pere@exemple.com` | `password123` | Usuari autenticat sense permís sobre reserves d'Anna (cas denegat 403) |
 
 **Preparació de dades i execució de la suite completa de proves:**
-
 ```bash
-
 cd r3
-
 ./vendor/bin/sail artisan migrate:fresh --seed
-
 ./vendor/bin/sail test
-
 ```
 
-
-**Comprovacions realitzades (10 tests passats · 32 assercions):**
-
-    **Component reutilitzat en 2 vistes:** `<x-estat-badge :estat="$reserva->estat" />` rep l'estat explícitament via `@props(['estat'])` i es renderitza tant al llistat (`GET /historial-demo`) com a l'edició (`GET /reserva/{reserva}/editar`).
-    **Actualització parcial (`PATCH /reserva/{reserva}`):** Valida `servei_id` (`exists:serveis,id`) i `estat` (`in:Pendent,Confirmada,Cancel·lada`). En cas vàlid, actualitza la BBDD i redirigeix amb missatge flash; en cas invàlid, mostra errors conservant valors (`old()`) sense modificar la BBDD.
-    **Eliminació controlada (`DELETE /reserva/{reserva}`):** Permet eliminar reserves en estat `Pendent` o `Cancel·lada` (`assertDatabaseMissing`), però bloqueja al servidor l'eliminació de reserves en estat `Confirmada` retornant un missatge flash d'error i deixant la fila intacta.
-    **Recurs inexistent (HTTP 404):** Peticions `GET`, `PATCH` i `DELETE` a `/reserva/9999` retornen `404 Not Found` automàticament mitjançant *Route Model Binding*.
-    **Regressió d'R3M3:** `ReservaTest` torna a executar-se en verd verificant l'alta de reserves (`POST /reserva`) i demostrant amb `assertDatabaseCount('reserves', 0)` que una entrada invàlida no deixa registres parcials. 
-
-
-Tota la sortida real dels tests i les captures (`editar-patch.png`, `eliminar-denegat.png`) es troben a `evidence/r3m4/`.
-
-
-## Decisions tècniques i traçabilitat
-
-
-    **Semàntica HTTP (`PATCH` vs `PUT` i `DELETE`):** S'empra `PATCH` perquè l'edició modifica parcialment els camps editables (`servei_id` i `estat`) sense substituir la representació completa de la reserva. Els canvis d'estat (com passar a `Cancel·lada`) es fan amb `PATCH`, reservant `DELETE` exclusivament per eliminar físicament un recurs permés.
-    **Mecanisme Server-Rendered:** Com que els formularis HTML només envien `GET` i `POST`, s'usa el *method spoofing* natiu de Laravel amb `@method('PATCH')` i `@method('DELETE')` juntament amb la protecció obligatòria `@csrf`.
-    **Regla d'eliminació al servidor:** La restricció que impedix esborrar reserves confirmades s'aplica a `ReservaController@destroy` (`str_contains($reserva->estat, 'Confirm')`), garantint la integritat encara que algú envie una petició directa saltant-se la vista.
-    **Atomicitat sense transacció artificial:** Tant l'actualització (`update`) com l'eliminació (`delete`) afecten una única fila de la taula `reserves`, operació ja atòmica en MySQL, per la qual cosa no cal afegir una transacció manual innecessària.
-    **Identitat temporal robusta en tests:** A `ReservaController@store` s'ha substituït el `user_id = 1` fix per `User::query()->value('id')` per evitar errors de clau forana quan `RefreshDatabase` en MySQL no reinicia el `AUTO_INCREMENT` entre tests. 
-
+**Comprovacions realitzades (16 tests passats):**
+1. **Convidat (sense autenticar):** Intentar accedir a `/reserva` o `/reserva/1/editar` redirigeix automàticament a `/login` gràcies al `middleware('auth')`.
+2. **Login incorrecte:** Enviar credencials errònies a `POST /login` retorna error controlat sense iniciar sessió (`assertGuest`).
+3. **Cas autoritzat:** Autenticat com `anna@exemple.com`, pot crear reserves associades a `$request->user()->id` i editar/eliminar les seues pròpies reserves. 4. **Cas denegat (HTTP 403):** Autenticat com `pere@exemple.com`, intentar accedir a `/reserva/1/editar`, `PATCH /reserva/1` o `DELETE /reserva/1` (d'Anna) retorna `403 Forbidden` per `ReservaPolicy` i la BBDD no sofreix cap canvi. 5. **Logout i invalidació:** `POST /logout` (amb `@csrf`) tanca la sessió, invalida el token i torna a bloquejar l'accés a `/reserva`. 6. **Regressió d'R3M3 i R3M4:** `ReservaTest` (2 tests) i `ReservaMantenimentTest` (6 tests) adaptats amb `actingAs()` continuen passant en verd.  Tota la sortida real dels tests i les captures (`login-demo.png`, `acces-denegat-403.png`) es troben a `evidence/r3m5/`.  ## Decisions tècniques i traçabilitat  - **Tres capes separades:** Autenticació (`Auth::attempt` / `Auth::logout` amb sessió regenerada), protecció de ruta (`middleware('auth')` i `middleware('guest')` a `r3/routes/web.php`) i autorització sobre el recurs (`ReservaPolicy` invocada amb `Gate::authorize()` a `ReservaController`). - **Protecció real en servidor:** A `historial-demo.blade.php` s'usa `@can('update', $reserva)` i `@can('delete', $reserva)` per coherència visual, però la decisió real sempre s'executa al servidor abans de modificar la BBDD. - **Eliminació d'identitat provisional i camp redundant:** S'ha eliminat `User::query()->value('id')` a `ReservaController@store` (usant ara `$request->user()->id`) i s'ha retirat el camp `nom_ciclista` del formulari perquè el nom ja prové de l'usuari autenticat.
+- **Regressió verificada:** Les suites `ReservaTest` (R3M3) i `ReservaMantenimentTest` (R3M4) s'han adaptat amb `actingAs()` i continuen passant en verd juntament amb `AuthAutoritzacioTest`.
 
 ## Registre d'ús d'IA
 
-
 Registrat a `docs/ai-log.md`. L'històric acumulat de consultes anteriors es manté a `docs/ai-log-history.md`.
-
 
 ## Pròxim pas
 
-
-En la iteració R3M5 (Autenticació i autorització), substituirem la identitat temporal pel sistema real de login i logout de Laravel, protegint les rutes amb middleware i assegurant que cada usuari només puga consultar, editar o eliminar les seues pròpies reserves. 
+En la iteració R3M6 (Qualitat i estabilització), consolidarem les validacions, la gestió d'errors i la bateria completa de proves automàtiques per deixar el projecte llest per al tancament tècnic d'R3M7.
