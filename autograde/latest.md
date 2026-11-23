@@ -3,60 +3,56 @@
 - Repositori: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Alumne: `batoi-dwes-2026/microreptes-a-carlos-svg510`
 - Grup: `2DAW-A`
-- Autocorrecció: `r3-s03-primer-cas-us-complet`
-- Commit avaluat: `cc0007757aaec32d1c8f2473ffbd0a5eeb3fe694`
+- Autocorrecció: `r3-s04-segon-cas-us-ampliacio-funcional`
+- Commit avaluat: `d09ae7facdf9426c20631127db8b90599e876f0a`
 - Motor: `openai`
-- Nota provisional: **7.7/10**
-- Suma de dimensions: **7.7/10**
-- Confiança: **0.74**
+- Nota provisional: **8.8/10**
+- Suma de dimensions: **8.8/10**
+- Confiança: **0.82**
 - Requereix revisió docent: **Sí**
 
 ## Feedback
 
-### Resultat provisional: 7,7/10
+**Valoració provisional: 8,8/10.**
 
-El lliurament documenta un flux R3M3 complet i aporta captures, registre de proves, traçabilitat i un AI log específic. La puntuació no és més alta perquè el payload no permet revisar els fitxers Laravel que sustenten el flux principal, i la no-modificació de la BBDD en el cas invàlid només queda declarada en el log. Cal una revisió docent del codi actiu i, si és possible, una prova amb estat de la BBDD abans i després.
+La documentació i la traça presenten un R3M4 molt complet: component Blade reutilitzat, PATCH, DELETE, validació, CSRF, BBDD real, regla contra l’eliminació de reserves confirmades, 404 i regressió d’R3M3. També hi ha una seqüència de commits clara i un AI log correcte.
+
+La nota queda provisional perquè el payload no permet inspeccionar directament el controlador, les rutes, les vistes Blade ni els tests Feature de Laravel. Cal una revisió docent per confirmar en codi i execució les afirmacions de `README.md` i `evidence/r3m4/verificacio.txt`.
 
 ## Puntuació per dimensions
 
 | Dimensió | Punts | Comentari |
 |---|---:|---|
-| functional_resolution | 3.8/5 | README, verificacio.txt i les captures descriuen un flux server-rendered amb formulari, validació, CSRF, dades de BBDD, resposta visible i persistència; però els fitxers Laravel de ruta, controlador, model i vista citats no han quedat inspeccionables en el payload. |
-| verification | 0.7/1 | Hi ha un registre concret de dos tests Feature passats i captures dels casos positiu i invàlid, però no s'ha pogut revisar l'executable ReservaTest.php ni confirmar directament la comparació de la BBDD abans i després del cas invàlid. |
-| traceability | 0.5/0.5 | La seqüència de quatre commits actius separa orientació, rutes/controlador, formulari/proves i documentació final, amb dates i missatges útils. |
-| documentation | 0.9/1 | README.md identifica R3M3, explica l'herència de R2, l'execució, les dades, els errors i enllaça verificacio.txt i l'AI log; resta una xicoteta reserva perquè part de la documentació descriu fitxers que no s'han pogut inspeccionar. |
-| ai_usage | 0.5/0.5 | docs/ai-log.md registra la ferramenta, la pregunta, l'ajuda rebuda, les decisions acceptades o ajornades i la comprovació pròpia del flux. |
-| code_quality | 1.3/2 | En el codi PHP inspeccionable hi ha separació entre reserva.php, ReservaService.php, ReservaRepository.php i Database.php; tanmateix, el nucli Laravel de R3M3 no ha quedat disponible per verificar les responsabilitats que afirma el README. |
+| functional_resolution | 4.3/5 | README.md i evidence/r3m4/verificacio.txt documenten PATCH, DELETE, validació, CSRF, BBDD Eloquent, regla de bloqueig i 404; però els fitxers Laravel amb el codi dels controladors, rutes i tests no s’han inclòs en els fragments inspeccionables. |
+| verification | 0.9/1 | evidence/r3m4/verificacio.txt declara proves positives i negatives de PATCH i DELETE, 404, persistència i regressió d’R3M3, amb una sortida de 10 tests; cal confirmar els tests executables en revisió docent perquè no han estat aportats al payload. |
+| traceability | 0.5/0.5 | Hi ha tres commits actius amb seqüència de funcionalitat, proves i documentació, missatges específics de R3M4 i registre temporal aproximat del 19/11/2026. |
+| documentation | 0.95/1 | README.md identifica R3M4, explica el component, la semàntica PATCH/DELETE, el method spoofing, les rutes, els passos d’execució i enllaça les evidències principals. |
+| ai_usage | 0.5/0.5 | docs/ai-log.md registra la ferramenta, la pregunta literal, l’ajuda rebuda, les decisions acceptades i la verificació amb la suite i el navegador. |
+| code_quality | 1.65/2 | La documentació identifica el component Blade amb entrada explícita i dos usos, i justifica l’absència de transacció perquè cada operació afecta una sola fila; la qualitat del controlador, les rutes i els components no es pot verificar directament amb els fragments aportats. |
 
 ## Puntuació per RA
 
 | RA | Nota | CA | Comentari |
 |---|---:|---|---|
-| RA8 | 7.7/10 | RA8.d, RA8.e, RA8.g | Les evidències mostren una integració documentada de petició, validació, persistència, resposta i proves, però cal revisió docent per confirmar el codi Laravel i la prova directa dels efectes sobre la BBDD. |
+| RA8 | 8.8/10 | RA8.f, RA8.g | Les evidències documenten reutilització de vistes, manteniment persistent del recurs, validació, protecció CSRF, eliminació controlada, proves i regressió. La revisió docent ha de confirmar el codi Laravel i l’execució real perquè els fitxers actius no estan inspeccionables en el payload. |
 
 ## Punts forts
 
-- El README està clarament adaptat al microrepte R3M3 i localitza les evidències principals.
-- La traçabilitat mostra una evolució coherent des de les rutes i el controlador fins al formulari, les proves i el tancament documental.
-- Es documenten CSRF, retenció de valors, errors visibles, redirecció i persistència.
-- El registre d'IA és específic del microrepte i explica què s'ha comprovat.
+- Component Blade reutilitzable amb dades explícites i dos usos documentats.
+- Flux PATCH/DELETE amb validació, regla de domini, resposta basada en BBDD i control de 404 segons la documentació aportada.
+- Bona traçabilitat: commits diferenciats per funcionalitat, proves i documentació.
+- Registre d’IA actual complet i coherent amb els fitxers i decisions del microrepte.
 
 ## Millores recomanades
 
-- No s'han pogut inspeccionar en el payload els fitxers Laravel citats: r3/routes/web.php, ReservaController.php, les vistes Blade i ReservaTest.php.
-- La prova aportada declara el cas invàlid, però no mostra de manera directa una consulta o recompte de BBDD abans i després per demostrar que no hi ha efectes parcials.
-- La documentació actual descriu Laravel mentre els fitxers PHP inspeccionables corresponen a una arquitectura anterior; cal confirmar quina versió és la que es lliura en el commit corregit.
-
-## Com millorar les bones pràctiques de programació
-
-- **Prioritat alta — src/reserva.php: bloc de processament POST i renderització HTML:** El fitxer combina control d'accés, lectura de la petició, gestió de sessió, instanciació de serveis i tota la presentació HTML. Mantindre el controlador o punt d'entrada limitat a rebre la petició i delegar; traslladar la construcció de dependències i la presentació a capes o plantilles separades.
-- **Prioritat mitjana — src/clase/ReservaService.php: mètode processar:** El mètode valida camps, processa fitxers, calcula l'estat, persisteix i compensa l'arxiu si falla la BBDD. Separar la validació de la reserva i la gestió de fitxers en serveis menuts o objectes de validació, deixant processar centrat en coordinar el cas d'ús.
-- **Prioritat mitjana — src/clase/Database.php: RuntimeException amb $e->getMessage():** L'error de connexió incorpora directament el missatge de l'excepció de PDO, que pot exposar informació interna en un entorn visible. Registrar el detall tècnic en logs i retornar a l'usuari un missatge genèric de connexió o persistència fallida.
+- Els fitxers actius de Laravel —rutes, controlador, component i proves Feature— apareixen referenciats però no han estat inclosos en fragments inspeccionables.
+- La protecció CSRF, la validació i la persistència estan acreditades principalment per README.md i evidence/r3m4/verificacio.txt; cal confirmar-les en codi i execució docent.
+- No es pot revisar directament si les respostes després de cada operació lliguen sempre l’estat persistent ni si les proves declarades són repetibles.
 
 ## Bloquejos detectats
 
-- Revisar docentment els fitxers Laravel del flux actiu, perquè no han quedat inspeccionables en el payload.
-- Confirmar amb una prova reproduïble que l'entrada invàlida no crea cap registre ni produeix modificacions parcials en la BBDD.
+- Revisió docent necessària per inspeccionar r3/app/Http/Controllers/ReservaController.php, r3/routes/web.php, les vistes Blade i els tests Feature referenciats.
+- La suite declarada com a verda no està disponible com a fitxer o log executable dins dels fragments rebuts.
 
 ---
 

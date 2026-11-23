@@ -8,6 +8,7 @@
 
 | Data | Microrepte | Nota | Revisió docent | Commit | Resultat | JSON |
 |---|---|---:|---|---|---|---|
+| 2026-11-23 10:08:06.362Z | `r3-s04-segon-cas-us-ampliacio-funcional` | 8.8/10 | Sí | `d09ae7facdf9` | [Markdown](history/2026-11-23T10-08-06-362Z__r3-s04-segon-cas-us-ampliacio-funcional__d09ae7facdf9__openai.md) | [JSON](history/2026-11-23T10-08-06-362Z__r3-s04-segon-cas-us-ampliacio-funcional__d09ae7facdf9__openai.json) |
 | 2026-11-19 12:08:33.482Z | `r3-s03-primer-cas-us-complet` | 7.7/10 | Sí | `cc0007757aae` | [Markdown](history/2026-11-19T12-08-33-482Z__r3-s03-primer-cas-us-complet__cc0007757aae__openai.md) | [JSON](history/2026-11-19T12-08-33-482Z__r3-s03-primer-cas-us-complet__cc0007757aae__openai.json) |
 | 2026-11-16 10:27:34.822Z | `r3-s02-persistencia-minima-migrations-seeders` | 8.1/10 | Sí | `a8713cd1acd3` | [Markdown](history/2026-11-16T10-27-34-822Z__r3-s02-persistencia-minima-migrations-seeders__a8713cd1acd3__openai.md) | [JSON](history/2026-11-16T10-27-34-822Z__r3-s02-persistencia-minima-migrations-seeders__a8713cd1acd3__openai.json) |
 | 2026-11-12 15:18:02.489Z | `r3-s01-arrencada-nou-projecte` | 7.05/10 | Sí | `96b2548e0335` | [Markdown](history/2026-11-12T15-18-02-489Z__r3-s01-arrencada-nou-projecte__96b2548e0335__openai.md) | [JSON](history/2026-11-12T15-18-02-489Z__r3-s01-arrencada-nou-projecte__96b2548e0335__openai.json) |
