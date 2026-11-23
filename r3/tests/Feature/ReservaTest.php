@@ -26,9 +26,9 @@ class ReservaTest extends TestCase
 
         // actingAs($user) simula que $user ja ha iniciat sessió.
         // Cal perquè /reserva està protegida amb middleware('auth').
+        // Ja no enviem nom_ciclista: la reserva usa l'usuari autenticat
         $resposta = $this->actingAs($user)->post('/reserva', [
-            'nom_ciclista' => 'Prova',
-            'servei_id'    => $servei->id,
+            'servei_id' => $servei->id,
         ]);
 
         // Redirigeix a l'historial i guarda el missatge flash d'èxit
@@ -52,8 +52,8 @@ class ReservaTest extends TestCase
         // Enviem el formulari completament buit
         $resposta = $this->actingAs($user)->post('/reserva', []);
 
-        // Errors de validació en els dos camps obligatoris
-        $resposta->assertSessionHasErrors(['nom_ciclista', 'servei_id']);
+        // Error de validació en l'únic camp obligatori
+        $resposta->assertSessionHasErrors(['servei_id']);
 
         // Cap registre parcial a la BBDD
         $this->assertDatabaseCount('reserves', 0);

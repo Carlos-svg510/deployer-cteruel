@@ -31,27 +31,16 @@
         <div class="flash">✅ {{ session('success') }}</div>
     @endif
 
+    {{-- Text informatiu: la reserva s'associa a l'usuari autenticat (ja no cal escriure el nom).
+         auth()->user()->name és el nom de l'usuari de la sessió. --}}
+    <p>Reservant com a: <strong>{{ auth()->user()->name }}</strong></p>
+
     {{-- action="/reserva" → envia el formulari a POST /reserva (ReservaController@store)
          @csrf afegeix un camp ocult amb un token de seguretat.
          Laravel comprova aquest token en el POST per evitar atacs CSRF
          (un altre web no pot enviar formularis en nom de l'usuari sense el token). --}}
-    <form action="/reserva" method="POST">
+    <form action="{{ route('reserva.store') }}" method="POST">
         @csrf
-
-        {{-- Camp: nom del ciclista --}}
-        <label for="nom_ciclista">👤 Nom del ciclista</label>
-        {{-- old('nom_ciclista') recupera el valor que l'usuari havia escrit si la validació falla,
-             per evitar que haja de tornar-ho a escriure tot. --}}
-        <input type="text"
-               id="nom_ciclista"
-               name="nom_ciclista"
-               value="{{ old('nom_ciclista') }}"
-               placeholder="Ex: Anna Martí">
-
-        {{-- @error mostra el bloc si el camp 'nom_ciclista' ha fallat la validació --}}
-        @error('nom_ciclista')
-            <p class="error">⚠ {{ $message }}</p>
-        @enderror
 
         {{-- Camp: selecció de servei --}}
         <label for="servei_id">🔧 Servei</label>
@@ -76,7 +65,7 @@
     </form>
 
     <p style="margin-top:20px; font-size:.85rem; color:#64748b;">
-        <a href="/historial-demo">← Veure historial</a>
+        <a href="{{ route('historial-demo') }}">← Veure historial</a>
     </p>
 </div>
 </body>

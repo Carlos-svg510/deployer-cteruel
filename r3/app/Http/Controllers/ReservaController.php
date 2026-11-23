@@ -27,9 +27,8 @@ class ReservaController extends Controller
         // validate() atura l'execució si les dades no compleixen les regles.
         // Si falla, Laravel torna al formulari amb els errors automàticament.
         $request->validate([
-            'nom_ciclista' => ['required', 'string'],
             // exists:serveis,id → comprova que l'id existeix a la taula 'serveis'
-            'servei_id'    => ['required', 'exists:serveis,id'],
+            'servei_id' => ['required', 'exists:serveis,id'],
         ]);
 
         // Creem la reserva.

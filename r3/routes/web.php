@@ -21,7 +21,7 @@ Route::get('/', function () {
 Route::get('/recorregut', [RecorregutController::class, 'index']);
 
 // R3M2: GET /historial-demo → llistat públic (qualsevol pot veure'l)
-Route::get('/historial-demo', [HistorialDemoController::class, 'index']);
+Route::get('/historial-demo', [HistorialDemoController::class, 'index']) ->name('historial-demo');
 
 // R3M5 · Rutes d'INVITAT: només per a usuaris SENSE sessió.
 // middleware('guest') redirigeix fora si ja has iniciat sessió.
