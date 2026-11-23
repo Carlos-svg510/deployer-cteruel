@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Servei;
 use App\Models\Reserva;
-use App\Models\User;
+use Illuminate\Support\Facades\Gate;
 
 // Este controlador gestiona totes les operacions CRUD sobre Reserva.
 // R3M3: create() i store()   → crear reserva
@@ -33,11 +33,9 @@ class ReservaController extends Controller
         ]);
 
         // Creem la reserva.
-        // User::query()->value('id') retorna l'id del primer usuari existent a la BBDD.
-        // Més robust que hardcodejar 1: funciona tant en local com en tests amb MySQL,
-        // on el AUTO_INCREMENT no es reinicia entre tests.
+        // $request->user() és l'usuari autenticat de la sessió (identitat real, ja no fixa).
         Reserva::create([
-            'user_id'       => User::query()->value('id'),
+            'user_id'       => $request->user()->id,
             'servei_id'     => $request->servei_id,
             'estat'         => 'Pendent',
             'fitxer_adjunt' => null,
@@ -58,6 +56,9 @@ class ReservaController extends Controller
      */
     public function edit(Reserva $reserva)
     {
+        // Gate::authorize() crida ReservaPolicy::update; si no ets el dueño → error 403
+        Gate::authorize('update', $reserva);
+
         // Necessitem els serveis per al <select> del formulari d'edició
         $serveis = Servei::all();
 
@@ -74,6 +75,9 @@ class ReservaController extends Controller
      */
     public function update(Request $request, Reserva $reserva)
     {
+        // Només el propietari pot actualitzar (ReservaPolicy::update); si no → 403
+        Gate::authorize('update', $reserva);
+
         $request->validate([
             'servei_id' => ['required', 'exists:serveis,id'],
             // in: llista els valors permesos; qualsevol altre valor serà rebutjat
@@ -98,6 +102,9 @@ class ReservaController extends Controller
      */
     public function destroy(Reserva $reserva)
     {
+        // Primer comprovem el permís (ReservaPolicy::delete); si no ets el dueño → 403
+        Gate::authorize('delete', $reserva);
+
         // str_contains() comprova si l'estat conté la paraula 'Confirm'
         if (str_contains($reserva->estat, 'Confirm')) {
             // Redirigim amb un missatge d'error (flash); NO esborrem res

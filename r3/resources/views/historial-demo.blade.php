@@ -22,6 +22,22 @@
 </head>
 <body>
 
+    {{-- Barra de sessió: @auth només es mostra si hi ha usuari connectat, @guest si no --}}
+    <div style="display:flex; justify-content:flex-end; align-items:center; gap:12px; margin-bottom:16px; font-size:.9rem;">
+        @auth
+            {{-- auth()->user() és l'usuari de la sessió; ->name és el seu nom --}}
+            <span>👤 {{ auth()->user()->name }}</span>
+            {{-- Logout per POST amb @csrf (no es pot fer amb un simple enllaç) --}}
+            <form action="/logout" method="POST" style="display:inline;">
+                @csrf
+                <button type="submit" style="padding:4px 10px; background:#64748b; color:white; border:none; border-radius:4px; cursor:pointer;">Tancar sessió</button>
+            </form>
+        @endauth
+        @guest
+            <a href="/login">Iniciar sessió</a>
+        @endguest
+    </div>
+
     <h1>📊 Historial Demo</h1>
     <p>Dades llegides directament de la base de dades amb Eloquent ORM.</p>
 
@@ -112,12 +128,17 @@
 
                     {{-- Columna d'accions: editar i eliminar --}}
                     <td style="white-space:nowrap;">
+                        {{-- @can mostra l'enllaç només si la policy (update) ho permet --}}
+                        @can('update', $reserva)
                         {{-- Enllaç d'edició: porta al formulari reserva-editar.blade.php --}}
                         <a href="/reserva/{{ $reserva->id }}/editar"
                            style="padding:4px 10px; background:#3b82f6; color:white; border-radius:4px; text-decoration:none; font-size:.8rem; margin-right:4px;">
                             ✏️ Editar
                         </a>
+                        @endcan
 
+                        {{-- @can mostra el botó només si la policy (delete) ho permet --}}
+                        @can('delete', $reserva)
                         {{-- Formulari d'eliminació.
                              Els navegadors no suporten DELETE en formularis HTML;
                              @method('DELETE') afegeix el camp ocult _method=DELETE
@@ -132,6 +153,7 @@
                                 🗑 Eliminar
                             </button>
                         </form>
+                        @endcan
                     </td>
                 </tr>
             @endforeach
