@@ -12,74 +12,50 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class ReservaTest extends TestCase
 {
-    // RefreshDatabase esborra i recrea la BBDD de test abans de cada test.
-    // Això garanteix que cada test comença amb la BBDD buida i neta,
-    // sense que les dades d'un test afecten els altres.
+    // RefreshDatabase deixa la BBDD neta abans de cada test
     use RefreshDatabase;
 
-    /**
-     * Test 1: comprova que es pot crear una reserva correctament (flux feliç).
-     *
-     * Simula un usuari que omple el formulari i l'envia.
-     * Verifica que:
-     *   - La resposta redirigeix a /historial-demo
-     *   - La sessió té el missatge d'èxit
-     *   - La reserva ha quedat guardada a la BBDD
-     */
+    // Test 1: es pot crear una reserva correctament (flux feliç)
     public function test_pot_crear_reserva(): void
     {
-        // Guardem l'usuari per usar el seu id real (el AUTO_INCREMENT no es reinicia entre tests amb MySQL)
+        // Usuari de prova: serà el propietari de la reserva
         $user = User::factory()->create();
 
-        // Creem un servei de prova amb ServeiFactory
-        // Necessitem l'id real per enviar-lo al formulari
+        // Servei de prova (necessitem el seu id per al formulari)
         $servei = Servei::factory()->create();
 
-        // $this->post() simula un enviament de formulari POST a /reserva
-        // És com si l'usuari fes clic al botó "Confirmar reserva"
-        $resposta = $this->post('/reserva', [
+        // actingAs($user) simula que $user ja ha iniciat sessió.
+        // Cal perquè /reserva està protegida amb middleware('auth').
+        $resposta = $this->actingAs($user)->post('/reserva', [
             'nom_ciclista' => 'Prova',
             'servei_id'    => $servei->id,
         ]);
 
-        // assertRedirect verifica que el servidor ha respost amb un redirect (codi 302)
-        // cap a /historial-demo, tal com fa el nostre ReservaController
+        // Redirigeix a l'historial i guarda el missatge flash d'èxit
         $resposta->assertRedirect('/historial-demo');
-
-        // assertSessionHas comprova que la sessió conté la clau 'success'
-        // Això significa que el redirect()->with('success', '...') ha funcionat
         $resposta->assertSessionHas('success');
 
-        // assertDatabaseHas comprova que a la taula 'reserves' hi ha una fila
-        // que coincideix amb les condicions de l'array.
-        // Comprova que la reserva s'ha guardat realment a la BBDD.
+        // La reserva s'ha guardat a nom de l'usuari autenticat
         $this->assertDatabaseHas('reserves', [
             'servei_id' => $servei->id,
-            // Usem $user->id en lloc de 1 perquè el AUTO_INCREMENT de MySQL
-            // no es reinicia entre tests i l'id real pot no ser 1
             'user_id'   => $user->id,
             'estat'     => 'Pendent',
         ]);
     }
 
-    /**
-     * Test 2: comprova que la validació rebutja dades buides.
-     *
-     * Simula un usuari que envia el formulari sense omplir cap camp.
-     * Verifica que Laravel torna errors de validació per als camps obligatoris.
-     */
+    // Test 2: la validació rebutja dades buides
     public function test_valida_dades_buides(): void
     {
-        // Enviem el formulari completament buit (sense cap camp)
-        $resposta = $this->post('/reserva', []);
+        // Cal estar autenticat; si no, el middleware redirigiria a /login
+        $user = User::factory()->create();
 
-        // assertSessionHasErrors comprova que la sessió conté errors de validació
-        // per als camps indicats. Això significa que validate() ha rebutjat les dades
-        // i Laravel ha tornat a l'usuari al formulari amb els missatges d'error.
+        // Enviem el formulari completament buit
+        $resposta = $this->actingAs($user)->post('/reserva', []);
+
+        // Errors de validació en els dos camps obligatoris
         $resposta->assertSessionHasErrors(['nom_ciclista', 'servei_id']);
 
-        // assertDatabaseCount comprova que la taula 'reserves' té exactament 0 files.
-        // Demostra que una petició invàlida NO deixa cap registre parcial a la BBDD.
+        // Cap registre parcial a la BBDD
         $this->assertDatabaseCount('reserves', 0);
     }
 }
