@@ -58,4 +58,15 @@ class ReservaTest extends TestCase
         // Cap registre parcial a la BBDD
         $this->assertDatabaseCount('reserves', 0);
     }
+
+
+    // Test 3: l'usuari autenticat pot veure el formulari de reserva
+    public function test_pot_veure_formulari_reserva(): void
+    {
+        $user = User::factory()->create();
+
+        // GET /reserva renderitza la vista, que usa route('reserva.store').
+        // Si el nom de la ruta no existira, la vista llançaria un error 500.
+        $this->actingAs($user)->get('/reserva')->assertStatus(200);
+    }
 }
