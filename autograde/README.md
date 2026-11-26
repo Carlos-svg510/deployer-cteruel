@@ -8,6 +8,7 @@
 
 | Data | Microrepte | Nota | Revisió docent | Commit | Resultat | JSON |
 |---|---|---:|---|---|---|---|
+| 2026-11-26 13:33:31.616Z | `r3-s05-autenticacio-autoritzacio-middleware` | 8.15/10 | Sí | `d50930c3d4f2` | [Markdown](history/2026-11-26T13-33-31-616Z__r3-s05-autenticacio-autoritzacio-middleware__d50930c3d4f2__openai.md) | [JSON](history/2026-11-26T13-33-31-616Z__r3-s05-autenticacio-autoritzacio-middleware__d50930c3d4f2__openai.json) |
 | 2026-11-23 16:05:48.810Z | `r3-s04-segon-cas-us-ampliacio-funcional` | 8.4/10 | Sí | `19f161904852` | [Markdown](history/2026-11-23T16-05-48-810Z__r3-s04-segon-cas-us-ampliacio-funcional__19f161904852__openai.md) | [JSON](history/2026-11-23T16-05-48-810Z__r3-s04-segon-cas-us-ampliacio-funcional__19f161904852__openai.json) |
 | 2026-11-19 12:08:33.482Z | `r3-s03-primer-cas-us-complet` | 7.7/10 | Sí | `cc0007757aae` | [Markdown](history/2026-11-19T12-08-33-482Z__r3-s03-primer-cas-us-complet__cc0007757aae__openai.md) | [JSON](history/2026-11-19T12-08-33-482Z__r3-s03-primer-cas-us-complet__cc0007757aae__openai.json) |
 | 2026-11-16 10:27:34.822Z | `r3-s02-persistencia-minima-migrations-seeders` | 8.1/10 | Sí | `a8713cd1acd3` | [Markdown](history/2026-11-16T10-27-34-822Z__r3-s02-persistencia-minima-migrations-seeders__a8713cd1acd3__openai.md) | [JSON](history/2026-11-16T10-27-34-822Z__r3-s02-persistencia-minima-migrations-seeders__a8713cd1acd3__openai.json) |
