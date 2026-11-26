@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Servei;
 use App\Models\Reserva;
+use App\Events\ReservaActualitzada;
 use Illuminate\Support\Facades\Gate;
 
 // Este controlador gestiona totes les operacions CRUD sobre Reserva.
@@ -88,6 +89,10 @@ class ReservaController extends Controller
             'servei_id' => $request->servei_id,
             'estat'     => $request->estat,
         ]);
+
+        // R3M6: avisem a l'aplicació que la reserva ha canviat.
+        // El listener EnviaCorreuReservaActualitzada reacciona i envia el correu.
+        event(new ReservaActualitzada($reserva));
 
         return redirect('/historial-demo')
             ->with('success', 'Reserva actualitzada correctament!');

@@ -37,8 +37,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // R3M3: crear reserva
+    // name('reserva.store') és el nom que usa route('reserva.store') al formulari (reserva.blade.php)
     Route::get('/reserva',  [ReservaController::class, 'create']);
-    Route::post('/reserva', [ReservaController::class, 'store']);
+    Route::post('/reserva', [ReservaController::class, 'store'])->name('reserva.store');
 
     // R3M4: editar, actualitzar i eliminar.
     // {reserva} és Route Model Binding: Laravel busca la Reserva o retorna 404.
