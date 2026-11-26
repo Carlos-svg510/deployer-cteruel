@@ -1,0 +1,21 @@
+# Verificació R3M6 - Esdeveniments, Listener i Correu de prova
+
+## 1. Registre d'esdeveniment i listener (./vendor/bin/sail artisan event:list)
+  App\Events\ReservaActualitzada .........................................................
+  ⇂ App\Listeners\EnviaCorreuReservaActualitzada@handle
+
+## 2. Resultat dels 3 casos obligatoris (ReservaCorreuTest amb Mail::fake())
+1. **Cas d'èxit (propietari autoritzat):** `PATCH /reserva/{id}` amb estat `Confirmada` -> Canvi guardat a la BBDD, s'emet `ReservaActualitzada` i s'envia exactament 1 correu (`AvisReservaActualitzada`) al destinatari demo propietari (`Mail::assertSentCount(1)`).
+2. **Cas d'error de validació:** `PATCH /reserva/{id}` amb estat `EstatInvalid` -> Error de validació, BBDD intacta i 0 correus enviats (`Mail::assertNothingSent()`).
+3. **Cas d'accés denegat (HTTP 403):** Un segon usuari autenticat intenta `PATCH /reserva/{id}` sobre una reserva aliena -> `ReservaPolicy` retorna 403, BBDD intacta i 0 correus enviats (`Mail::assertNothingSent()`).
+
+## 3. Log d'execució real (./vendor/bin/sail test)
+   PASS  Tests\Unit\ExampleTest (1 passed)
+   PASS  Tests\Feature\AuthAutoritzacioTest (6 passed)
+   PASS  Tests\Feature\ExampleTest (1 passed)
+   PASS  Tests\Feature\ReservaCorreuTest (3 passed)
+   PASS  Tests\Feature\ReservaMantenimentTest (6 passed)
+   PASS  Tests\Feature\ReservaTest (3 passed)
+
+  Tests:    20 passed (69 assertions)
+  Duration: 1.58s

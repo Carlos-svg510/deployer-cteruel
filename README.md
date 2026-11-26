@@ -1,4 +1,4 @@
-# Centre de Biomecànica Ciclista — R3M5
+# Centre de Biomecànica Ciclista — R3M6
 
 El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a ciclistes.
 
@@ -6,11 +6,11 @@ El sistema vol facilitar la reserva d'estudis biomecànics i fisioteràpia per a
 
 | Camp | Valor |
 |---|---|
-| Microrepte | R3M5 — Autenticació, autorització i middleware |
+| Microrepte | R3M6 — Esdeveniments i correu |
 | Directori del projecte | `r3/` |
-| Què he fet | He eliminat la identitat provisional d'R3M3/R3M4 i he implementat **autenticació real** amb el guard de sessió de Laravel (`login` i `logout` per `POST`), **protecció de rutes** amb `middleware('auth')` i **autorització per registre** mitjançant `ReservaPolicy` (`Gate::authorize`), garantint que només el propietari puga editar o eliminar les seues reserves (HTTP 403 en cas contrari). També he netejat el formulari de reserva eliminant el camp redundant `nom_ciclista` en favor de la identitat autenticada. Tot cobert amb **16 proves automàtiques** (6 noves d'R3M5 + regressió d'R3M3 i R3M4). |
-| Com provar-ho | Arrancar Sail a `r3/`, reconstruir BBDD amb `migrate:fresh --seed`, provar accés sense login a `/reserva`, iniciar sessió amb els usuaris demo (`anna@exemple.com` i `pere@exemple.com`, contrasenya `password123`) i comprovar el 403 en intentar editar una reserva aliena. Executar `./vendor/bin/sail test` dins de `r3/`. |
-| Evidències i fitxers a revisar | Auth a [AuthController.php](r3/app/Http/Controllers/AuthController.php) i [login.blade.php](r3/resources/views/auth/login.blade.php), Policy a [ReservaPolicy.php](r3/app/Policies/ReservaPolicy.php), Rutes a [web.php](r3/routes/web.php), Controlador a [ReservaController.php](r3/app/Http/Controllers/ReservaController.php), Vistes a [reserva.blade.php](r3/resources/views/reserva.blade.php) i [historial-demo.blade.php](r3/resources/views/historial-demo.blade.php), Tests a [AuthAutoritzacioTest.php](r3/tests/Feature/AuthAutoritzacioTest.php), [ReservaMantenimentTest.php](r3/tests/Feature/ReservaMantenimentTest.php) i [ReservaTest.php](r3/tests/Feature/ReservaTest.php), [AI log actual](docs/ai-log.md), i [Log verificació i captures](evidence/r3m5/verificacio.txt). |
+| Què he fet | He ampliat l'acció protegida d'actualització de reserva (`PATCH /reserva/{reserva}`) emetent l'esdeveniment de domini `ReservaActualitzada` una vegada confirmat el canvi a la BBDD. Un listener (`EnviaCorreuReservaActualitzada`) reacciona enviant el correu Mailable `AvisReservaActualitzada` amb dades reals del domini al destinatari propietari. També he corregit el nom de ruta `reserva.store` pendent d'R3M5 i ho he cobert tot amb **20 proves automàtiques** (69 assercions). |
+| Com provar-ho | Arrancar Sail a `r3/`, comprovar el registre amb `./vendor/bin/sail artisan event:list` i executar `./vendor/bin/sail test` per validar els 3 casos de correu (`Mail::fake()`) i la regressió completa. Opcionalment, revisar la bústia local Mailpit a `http://localhost:8025/` en editar una reserva al navegador. |
+| Evidències i fitxers a revisar | Esdeveniment a [ReservaActualitzada.php](r3/app/Events/ReservaActualitzada.php), Listener a [EnviaCorreuReservaActualitzada.php](r3/app/Listeners/EnviaCorreuReservaActualitzada.php), Mailable a [AvisReservaActualitzada.php](r3/app/Mail/AvisReservaActualitzada.php), Vista correu a [reserva-actualitzada.blade.php](r3/resources/views/emails/reserva-actualitzada.blade.php), Controlador a [ReservaController.php](r3/app/Http/Controllers/ReservaController.php), Rutes a [web.php](r3/routes/web.php), Tests a [ReservaCorreuTest.php](r3/tests/Feature/ReservaCorreuTest.php) i [ReservaTest.php](r3/tests/Feature/ReservaTest.php), [AI log actual](docs/ai-log.md), i [Log verificació](evidence/r3m6/verificacio.txt). |
 
 ## Com executar-lo
 
@@ -26,32 +26,36 @@ cp .env.example .env
 |---|---|---|
 | **web** | Laravel Sail executa l'aplicació (MVC) | http://localhost:8080/ |
 | **db** | Base de dades MySQL (Sail) | Interna (xarxa Docker Sail) |
+| **mailpit** | Bústia local de correu per a proves | http://localhost:8025/ |
 
 Per aturar els serveis: `./vendor/bin/sail down`
 
-## Instruccions del Checkpoint d'Autenticació i Autorització (R3M5)
+## Instruccions del Checkpoint d'Esdeveniments i Correu (R3M6)
 
-Aquest microrepte protegeix en servidor les operacions d'escriptura (`POST /reserva`, `GET /reserva/{reserva}/editar`, `PATCH /reserva/{reserva}`, `DELETE /reserva/{reserva}`) diferenciant autenticació, middleware i autorització.
+Aquest microrepte desacobla la notificació per correu de la lògica del controlador mitjançant el flux **Event → Listener → Mailable** sobre l'operació protegida `PATCH /reserva/{reserva}`.
 
-**Usuaris demo reproduïbles (creats via Seeder, sense credencials personals):**
-
-| Usuari | Correu | Contrasenya | Rol / Ús en proves |
-|---|---|---|---|
-| **Anna Martí** | `anna@exemple.com` | `password123` | Propietària de les seues reserves (cas autoritzat) |
-| **Pere Gómez** | `pere@exemple.com` | `password123` | Usuari autenticat sense permís sobre reserves d'Anna (cas denegat 403) |
-
-**Preparació de dades i execució de la suite completa de proves:**
+**Comprovació del registre i execució de la suite completa:**
 ```bash
 cd r3
-./vendor/bin/sail artisan migrate:fresh --seed
+./vendor/bin/sail artisan event:list
 ./vendor/bin/sail test
 ```
 
-**Comprovacions realitzades (16 tests passats):**
-1. **Convidat (sense autenticar):** Intentar accedir a `/reserva` o `/reserva/1/editar` redirigeix automàticament a `/login` gràcies al `middleware('auth')`.
-2. **Login incorrecte:** Enviar credencials errònies a `POST /login` retorna error controlat sense iniciar sessió (`assertGuest`).
-3. **Cas autoritzat:** Autenticat com `anna@exemple.com`, pot crear reserves associades a `$request->user()->id` i editar/eliminar les seues pròpies reserves. 4. **Cas denegat (HTTP 403):** Autenticat com `pere@exemple.com`, intentar accedir a `/reserva/1/editar`, `PATCH /reserva/1` o `DELETE /reserva/1` (d'Anna) retorna `403 Forbidden` per `ReservaPolicy` i la BBDD no sofreix cap canvi. 5. **Logout i invalidació:** `POST /logout` (amb `@csrf`) tanca la sessió, invalida el token i torna a bloquejar l'accés a `/reserva`. 6. **Regressió d'R3M3 i R3M4:** `ReservaTest` (2 tests) i `ReservaMantenimentTest` (6 tests) adaptats amb `actingAs()` continuen passant en verd.  Tota la sortida real dels tests i les captures (`login-demo.png`, `acces-denegat-403.png`) es troben a `evidence/r3m5/`.  ## Decisions tècniques i traçabilitat  - **Tres capes separades:** Autenticació (`Auth::attempt` / `Auth::logout` amb sessió regenerada), protecció de ruta (`middleware('auth')` i `middleware('guest')` a `r3/routes/web.php`) i autorització sobre el recurs (`ReservaPolicy` invocada amb `Gate::authorize()` a `ReservaController`). - **Protecció real en servidor:** A `historial-demo.blade.php` s'usa `@can('update', $reserva)` i `@can('delete', $reserva)` per coherència visual, però la decisió real sempre s'executa al servidor abans de modificar la BBDD. - **Eliminació d'identitat provisional i camp redundant:** S'ha eliminat `User::query()->value('id')` a `ReservaController@store` (usant ara `$request->user()->id`) i s'ha retirat el camp `nom_ciclista` del formulari perquè el nom ja prové de l'usuari autenticat.
-- **Regressió verificada:** Les suites `ReservaTest` (R3M3) i `ReservaMantenimentTest` (R3M4) s'han adaptat amb `actingAs()` i continuen passant en verd juntament amb `AuthAutoritzacioTest`.
+**Comprovacions realitzades (20 tests passats · 69 assercions):**
+1. **Registre verificat (`event:list`):** `App\Events\ReservaActualitzada` apareix vinculat automàticament a `App\Listeners\EnviaCorreuReservaActualitzada@handle`.
+2. **Cas d'èxit (1 únic correu al destinatari esperat):** Quan el propietari actualitza la seua reserva (`PATCH /reserva/{id}`), la BBDD guarda el canvi i `Mail::fake()` confirma `Mail::assertSentCount(1)` cap a l'adreça del propietari amb el nou estat.
+3. **Cas d'error de validació (0 correus):** En enviar un estat invàlid, la validació atura l'operació abans d'emetre l'esdeveniment (`Mail::assertNothingSent()`).
+4. **Cas d'accés denegat 403 (0 correus):** Un usuari autenticat que no és propietari rep `403 Forbidden` per `ReservaPolicy`, la BBDD queda intacta i no s'envia cap correu (`Mail::assertNothingSent()`).
+5. **Regressió completa (R3M3, R3M4, R3M5):** `ReservaTest` (incloent `GET /reserva` verificant `route('reserva.store')`), `ReservaMantenimentTest` i `AuthAutoritzacioTest` passen tots en verd.
+
+Tota la sortida real d'`event:list` i `./vendor/bin/sail test` es troba a `evidence/r3m6/verificacio.txt`.
+
+## Decisions tècniques i traçabilitat
+
+- **Emissió després de confirmar el canvi:** `event(new ReservaActualitzada($reserva))` s'executa a `ReservaController@update` estrictament després de `Gate::authorize()`, `$request->validate()` i `$reserva->update()`, garantint que mai s'envia un correu si falla l'autorització o la validació.
+- **Auto-descobriment del Listener i càrrega segura:** Laravel vincula automàticament `EnviaCorreuReservaActualitzada` pel tipus de paràmetre a `handle(ReservaActualitzada $event)`. El listener empra `$event->reserva->loadMissing(['user', 'servei'])` per assegurar que les dades del domini estan disponibles a la plantilla del correu.
+- **Transport local / simulat sense secrets:** Les proves funcionals usen `Mail::fake()`, i en desenvolupament el projecte usa el driver local (`log` a `r3/.env.example` o Mailpit a Sail) sense credencials SMTP reals.
+- **Correcció d'R3M5:** S'ha afegit `->name('reserva.store')` a `Route::post('/reserva', ...)` a `r3/routes/web.php` i un test específic de `GET /reserva` perquè la vista `reserva.blade.php` resolga la ruta sense errors.
 
 ## Registre d'ús d'IA
 
@@ -59,4 +63,4 @@ Registrat a `docs/ai-log.md`. L'històric acumulat de consultes anteriors es man
 
 ## Pròxim pas
 
-En la iteració R3M6 (Qualitat i estabilització), consolidarem les validacions, la gestió d'errors i la bateria completa de proves automàtiques per deixar el projecte llest per al tancament tècnic d'R3M7.
+En la iteració R3M7 (Estabilització i tancament tècnic), consolidarem la documentació final del projecte, la demo reproduïble, el mapa del que queda pendent i la revisió general del Repte 3.
