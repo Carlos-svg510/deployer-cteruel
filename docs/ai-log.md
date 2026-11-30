@@ -2,12 +2,12 @@
 Consulta la [guia d’ús i emplenament](guia-ia.md). 
 L'històric s'arxiva a `docs/ai-log-history.md`.
 
-### Consulta — R3M6 — Esdeveniments, Listener, Mailable i proves amb Mail::fake()
-* **Data i ferramenta:** 26/11/2026, Antigravity (Agent IA).
-* **Dubte o objectiu:** Com emetre un esdeveniment de domini (`ReservaActualitzada`) en actualitzar una reserva, connectar un listener (`EnviaCorreuReservaActualitzada`) que envie un Mailable amb dades reals del domini i provar els tres casos obligatoris (èxit, error i 403) amb `Mail::fake()`.
-* **Teoria o apunts consultats:** Orientació tècnica d'R3M6 sobre Events, Listeners, Mailables, `event:list` i `Mail::fake()`.
-* **Intent propi abans de preguntar:** Tenia clar que l'esdeveniment havia d'anar a `ReservaController@update` després de guardar a BBDD, però necessitava estructurar el Mailable (`envelope()` i `content()`) i les assercions de `Mail::fake()` per al destinatari i recompte.
-* **Pregunta principal literal:** "Actúa como un desarrollador experto en Laravel... Arreglar el nombre de ruta de R3M5 e implementar un evento de dominio, un listener y un correo Mailable al actualizar una reserva... Crear los tests Feature de R3M6 con Mail::fake() para los 3 casos obligatorios y añadir la comprobación de GET /reserva."
-* **Ajuda rebuda:** L'agent ha creat `ReservaActualitzada`, `EnviaCorreuReservaActualitzada`, `AvisReservaActualitzada`, la vista `emails/reserva-actualitzada.blade.php`, ha afegit `->name('reserva.store')` a `web.php` i ha creat `ReservaCorreuTest.php` més `test_pot_veure_formulari_reserva()`.
-* **Què he acceptat i què he descartat:** He acceptat l'auto-descobriment del listener per tipus de paràmetre a `handle()` i usar `loadMissing(['user', 'servei'])` abans de renderitzar el correu. S'han descartat cues i SMTP real perquè queden fora d'abast d'R3M6.
-* **Com ho he comprovat:** Executant `./vendor/bin/sail artisan event:list` (confirmant l'enllaç Event → Listener) i `./vendor/bin/sail test` amb 20 tests passats i 69 assercions en verd.
+### Consulta — R3M7 — Localització (ca/es), proves d'idioma i tancament tècnic
+* **Data i ferramenta:** 30/11/2026, Antigravity (Agent IA).
+* **Dubte o objectiu:** Com localitzar el flux de creació de reserva (`GET /reserva` i `POST /reserva`) en valencià (`ca`) i castellà (`es`) usant els catàlegs natius de Laravel (`lang/`), i comprovar en un test executable tant els missatges d'error/èxit com l'estat de la BBDD en ambdós idiomes.
+* **Teoria o apunts consultats:** Enunciat i guia d'avaluació d'R3M7 (localització en dos idiomes, regressió des de còpia neta i tancament tècnic).
+* **Intent propi abans de preguntar:** Tenia el flux d'alta tancat i autenticat, però necessitava crear la carpeta `lang/` amb les claus equivalents en `ca` i `es` i passar els missatges personalitzats al segon paràmetre de `$request->validate()`.
+* **Pregunta principal literal:** "Actúa como un desarrollador experto en Laravel... Localizar el flujo de creación de reserva (GET /reserva y POST /reserva) en dos idiomas: valenciano (ca) y castellano (es)... Crear el test Feature de R3M7 que verifica el flujo localizado (título, botón, error de validación, confirmación de éxito y estado de la BBDD) en ambos idiomas."
+* **Ajuda rebuda:** L'agent ha creat `lang/ca/reserves.php` i `lang/es/reserves.php`, ha substituït els textos fixos de `reserva.blade.php` i `ReservaController@store` per crides a `__('reserves....')`, ha actualitzat `APP_LOCALE=ca` a `r3/.env.example` i ha creat `ReservaLocalitzacioTest.php`.
+* **Què he acceptat i què he descartat:** He acceptat traduir el flux de creació de reserva mantenint les mateixes 9 claus als dos catàlegs i descartant un selector visual d'idioma (opcional i fora del mínim obligatori).
+* **Com ho he comprovat:** Executant `./vendor/bin/sail artisan migrate:fresh --seed` i `./vendor/bin/sail test` amb 22 tests passats (89 assercions) en verd, incloent els dos idiomes i tota la regressió d'R3.

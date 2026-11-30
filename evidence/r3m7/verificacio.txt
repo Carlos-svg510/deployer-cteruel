@@ -1,0 +1,27 @@
+# Verificació R3M7 - Estabilització, Localització (ca/es) i Regressió Completa
+
+## 1. Reconstrucció de BBDD des de zero (./vendor/bin/sail artisan migrate:fresh --seed)
+- Dropping all tables ...................................................... 107.03ms DONE
+- Migrations executades (users, cache, jobs, serveis, reserves) ............ DONE
+- Seeders executats:
+  - Database\Seeders\ServeiSeeder .......................................... 21 ms DONE
+  - Database\Seeders\ReservaSeeder ......................................... 424 ms DONE
+
+## 2. Verificació de localització en dos idiomes (ReservaLocalitzacioTest)
+- **Valencià (`ca`):** `GET /reserva` mostra títol "Nova Reserva" i botó "Confirmar reserva"; `POST /reserva` buit retorna l'error traduït "Has de seleccionar un servei obligatòriament." amb 0 registres a `reserves`; `POST /reserva` vàlid redirigeix a `/historial-demo` amb "Reserva creada correctament!" i 1 registre a `reserves`.
+- **Castellà (`es`):** `GET /reserva` mostra títol "Nueva Reserva" i botó "Confirmar reserva"; `POST /reserva` buit retorna l'error traduït "Debes seleccionar un servicio obligatoriamente." amb 0 registres a `reserves`; `POST /reserva` vàlid redirigeix a `/historial-demo` amb "¡Reserva creada correctamente!" i 1 registre a `reserves`.
+
+## 3. Regressió completa i comprovació d'incidències
+- No s'han detectat incidències ni regressions en els fluxos d'R3M3 (alta), R3M4 (component Blade, PATCH, DELETE, 404), R3M5 (login, logout, middleware auth, ReservaPolicy 403) ni R3M6 (Event → Listener → Mailable amb Mail::fake()).
+
+## 4. Log d'execució real (./vendor/bin/sail test)
+   PASS  Tests\Unit\ExampleTest (1 passed)
+   PASS  Tests\Feature\AuthAutoritzacioTest (6 passed)
+   PASS  Tests\Feature\ExampleTest (1 passed)
+   PASS  Tests\Feature\ReservaCorreuTest (3 passed)
+   PASS  Tests\Feature\ReservaLocalitzacioTest (2 passed)
+   PASS  Tests\Feature\ReservaMantenimentTest (6 passed)
+   PASS  Tests\Feature\ReservaTest (3 passed)
+
+  Tests:    22 passed (89 assertions)
+  Duration: 1.86s
