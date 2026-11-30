@@ -7,7 +7,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nova Reserva - R3M3</title>
+    {{-- __('reserves.title') busca la clau 'title' a lang/{idioma}/reserves.php --}}
+    <title>{{ __('reserves.title') }}</title>
     <style>
         body        { font-family: sans-serif; max-width: 560px; margin: 50px auto; background: #f8fafc; color: #1e293b; }
         .targeta    { background: white; border-radius: 10px; padding: 36px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
@@ -24,7 +25,7 @@
 <body>
 <div class="targeta">
 
-    <h1>🚴 Nova Reserva</h1>
+    <h1>🚴 {{ __('reserves.title') }}</h1>
 
     {{-- Missatge flash d'èxit: session('success') existeix només si ve d'un redirect()->with('success') --}}
     @if (session('success'))
@@ -33,7 +34,7 @@
 
     {{-- Text informatiu: la reserva s'associa a l'usuari autenticat (ja no cal escriure el nom).
          auth()->user()->name és el nom de l'usuari de la sessió. --}}
-    <p>Reservant com a: <strong>{{ auth()->user()->name }}</strong></p>
+    <p>{{ __('reserves.booking_as') }} <strong>{{ auth()->user()->name }}</strong></p>
 
     {{-- action="/reserva" → envia el formulari a POST /reserva (ReservaController@store)
          @csrf afegeix un camp ocult amb un token de seguretat.
@@ -43,9 +44,9 @@
         @csrf
 
         {{-- Camp: selecció de servei --}}
-        <label for="servei_id">🔧 Servei</label>
+        <label for="servei_id">🔧 {{ __('reserves.service_label') }}</label>
         <select id="servei_id" name="servei_id">
-            <option value="">-- Selecciona un servei --</option>
+            <option value="">{{ __('reserves.service_placeholder') }}</option>
 
             {{-- @foreach recorre la col·lecció $serveis que ens ha passat el controlador --}}
             @foreach ($serveis as $servei)
@@ -61,11 +62,11 @@
             <p class="error">⚠ {{ $message }}</p>
         @enderror
 
-        <button type="submit" class="btn">Confirmar reserva</button>
+        <button type="submit" class="btn">{{ __('reserves.submit_button') }}</button>
     </form>
 
     <p style="margin-top:20px; font-size:.85rem; color:#64748b;">
-        <a href="{{ route('historial-demo') }}">← Veure historial</a>
+        <a href="{{ route('historial-demo') }}">← {{ __('reserves.back_link') }}</a>
     </p>
 </div>
 </body>

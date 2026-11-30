@@ -27,9 +27,13 @@ class ReservaController extends Controller
     {
         // validate() atura l'execució si les dades no compleixen les regles.
         // Si falla, Laravel torna al formulari amb els errors automàticament.
+        // El 2n paràmetre són missatges personalitzats, traduïts amb __() segons l'idioma actiu.
         $request->validate([
             // exists:serveis,id → comprova que l'id existeix a la taula 'serveis'
             'servei_id' => ['required', 'exists:serveis,id'],
+        ], [
+            'servei_id.required' => __('reserves.error_servei_required'),
+            'servei_id.exists'   => __('reserves.error_servei_exists'),
         ]);
 
         // Creem la reserva.
@@ -41,8 +45,9 @@ class ReservaController extends Controller
             'fitxer_adjunt' => null,
         ]);
 
+        // El missatge flash també està traduït (clau del catàleg lang/xx/reserves.php)
         return redirect('/historial-demo')
-            ->with('success', 'Reserva creada correctament!');
+            ->with('success', __('reserves.created_success'));
     }
 
     // ── R3M4 ─────────────────────────────────────────────────────────────────
