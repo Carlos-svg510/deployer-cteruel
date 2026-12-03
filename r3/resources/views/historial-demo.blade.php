@@ -160,5 +160,9 @@
         </tbody>
     </table>
 
+    <footer style="text-align:center; padding:20px; font-weight:bold;">
+    Desplegado por Carlos Teruel Sempere
+</footer>
+
 </body>
 </html>
